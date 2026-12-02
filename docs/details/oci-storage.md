@@ -229,15 +229,12 @@ storage:
 
 ### Use custom OCI regions and realms { #custom-regions-and-realms }
 
-Use region metadata to add regions the OCI SDK does not recognize. These
-settings support
-[Oracle Alloy :octicons-link-external-16:](https://docs.oracle.com/en-us/iaas/Content/dedicated/alloy/oracle-alloy-overview.htm){:target="_blank"}
-environments.
+Use region metadata to add regions the OCI SDK does not recognize. These settings support
+[Oracle Alloy :octicons-link-external-16:](https://docs.oracle.com/en-us/iaas/Content/dedicated/alloy/oracle-alloy-overview.htm){:target="_blank"} environments.
 
 - Add region metadata to `~/.oci/regions-config.json` or set it in
   `OCI_REGION_METADATA`.
-- On OCI Compute, set `storage.oci.enableIMDS: true` to retrieve metadata for
-  the instance's region.
+- On OCI Compute, set `storage.oci.enableIMDS: true` to retrieve metadata for the instance's region.
 - Set `storage.oci.endpointUrl` to specify the Object Storage endpoint directly.
 
 #### Before you begin
