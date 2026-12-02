@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/oplog-replay.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/oplog-replay.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/oplog-replay.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6515,7 +6515,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 
 <h1 id="replay-oplog-from-arbitrary-start-time">Replay oplog from arbitrary start time<a data-markdown-ignore class="headerlink" href="#replay-oplog-from-arbitrary-start-time" title="Permanent link">¶</a></h1>
 <p>You can have PBM save oplog slices without the mandatory base backup snapshot. This behavior is controlled by the <a href="../reference/pitr-options.html"><code>pitr.oplogOnly</code></a> configuration parameter:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">pitr</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">pitr</span><span class="p">:</span>
 <span class="w">   </span><span class="nt">oplogOnly</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 <p>You can then replay the <a href="../reference/glossary.html#oplog">oplog</a> for a specific period on top of any backup: logical, physical, storage-level snapshot (like <a href="../reference/glossary.html#ebs-snapshot">EBS-snapshot</a>). </p>
@@ -6555,12 +6555,12 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_1_1">Use timestamp</label><label for="__tabbed_1_2">Use <code>epoch,ordinal</code></label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>oplog-replay<span class="w"> </span>--start<span class="o">=</span><span class="s2">"2026-01-02T15:00:00"</span><span class="w"> </span>--end<span class="o">=</span><span class="s2">"2026-01-03T15:00:00"</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>oplog-replay<span class="w"> </span>--start<span class="o">=</span><span class="s2">"2026-01-02T15:00:00"</span><span class="w"> </span>--end<span class="o">=</span><span class="s2">"2026-01-03T15:00:00"</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <p>For a fine-grained precision which exactly operations within a second to include, specify the values for the <code>--start</code> and <code>--end</code> flags as <code>epoch,ordinal</code> tuples.</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>oplog-replay<span class="w"> </span>--end<span class="w"> </span>“1764576382,100”
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>oplog-replay<span class="w"> </span>--end<span class="w"> </span>“1764576382,100”
 </code></pre></div>
 </div>
 </div>
@@ -6582,12 +6582,12 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 <li>
 <p>Run the following command to resync the backup list with the storage:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--force-resync
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--force-resync
 </code></pre></div>
 </li>
 <li>
 <p>Run the <code>pbm oplog-replay</code> command and specify the <code>--start</code> and <code>--end</code> flags. Use the <code>last_write_time</code> from the output of <code>pbm describe-backup</code> as the start. See <a href="#ways-to-specify-time-for-oplog-replay">how you can specify the time</a>.</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>oplog-replay<span class="w"> </span>--start<span class="o">=</span><span class="s2">"2026-01-02T15:00:00"</span><span class="w"> </span>--end<span class="o">=</span><span class="s2">"2026-01-03T15:00:00"</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>oplog-replay<span class="w"> </span>--start<span class="o">=</span><span class="s2">"2026-01-02T15:00:00"</span><span class="w"> </span>--end<span class="o">=</span><span class="s2">"2026-01-03T15:00:00"</span>
 </code></pre></div>
 </li>
 <li>
@@ -6707,8 +6707,6 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

@@ -4,7 +4,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="documentation">
+        <meta name="description" content="Percona Backup for MongoDB, an open source tool for consistent backups and point-in-time restores of MongoDB sharded clusters and replica sets, with installation, configuration and command reference">
       
       
         <meta name="author" content="Percona LLC">
@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/restore-options.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/restore-options.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/restore-options.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6690,7 +6690,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 
 
 <h1 id="restore-options">Restore options<a data-markdown-ignore class="headerlink" href="#restore-options" title="Permanent link">¶</a></h1>
-<div class="highlight"><pre><span></span><code><span class="nt">restore</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">restore</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">batchSize</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;int&gt;</span>
 <span class="w">  </span><span class="nt">numInsertionWorkers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;int&gt;</span>
 <span class="w">  </span><span class="nt">numParallelCollections</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;int&gt;</span>
@@ -6739,13 +6739,13 @@ Available starting with version 2.7.0.</p>
 <em>Default</em>: 0 (unlimited)</p>
 <p>Defines the maximum time (in seconds) that PBM waits for the balancer to stop before starting a logical restore. If set to <code>0</code> or not set (default), PBM waits indefinitely until the balancer stops.</p>
 <p>PBM stops the balancer to ensure data consistency during restore operations in sharded clusters. The timeout starts when the stop request is issued. If the balancer remains active after the timeout, the restore is aborted.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">restore</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">restore</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">timeouts</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">balancerStop</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
 </code></pre></div>
 <details class="example">
 <summary>Example</summary>
-<div class="highlight"><pre><span></span><code><span class="nt">restore</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">restore</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">timeouts</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">balancerStop</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60</span>
 </code></pre></div>
@@ -6774,26 +6774,26 @@ Available starting with version 2.7.0.</p>
 <p><code>votingMembers</code> (Default): The primary waits for all data-bearing voting members to complete the index build.</p>
 <p><code>majority</code>: The primary commits the index as soon as a simple majority of data-bearing voting members have completed the build. This is recommended for large replica sets to prevent lagging nodes from delaying the restore process.</p>
 <p><code>&lt;int&gt;</code>: A specific number of data-bearing voting members (e.g., 3) that must complete the index build. The integer value must be between 1 and the number of data-bearing voting members. A value of 1 means the primary commits immediately after it finishes.</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>restore.indexCommitQuorum<span class="o">=</span>majority
+<div class="language-sh highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>restore.indexCommitQuorum<span class="o">=</span>majority
 </code></pre></div>
 <details class="example">
 <summary>Example</summary>
 <ol>
 <li>
 <p>Run the following command:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>restore.indexCommitQuorum<span class="o">=</span>majority
+<div class="language-sh highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>restore.indexCommitQuorum<span class="o">=</span>majority
 </code></pre></div>
 </li>
 <li>
 <p>Confirm the value was set:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>restore.indexCommitQuorum<span class="o">=</span>
+<div class="language-sh highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>restore.indexCommitQuorum<span class="o">=</span>
 majority
 <span class="o">[</span>restore.indexCommitQuorum<span class="o">=</span>majority<span class="o">]</span>
 </code></pre></div>
 </li>
 <li>
 <p>Confirm <code>indexCommitQuorum</code> appears in the PBM config with the following command:</p>
-<div class="highlight"><pre><span></span><code>$ pbm config
+<div class="language-text highlight"><pre><span></span><code>$ pbm config
 storage:
   type: s3
   s3:
@@ -6820,7 +6820,7 @@ restore:
 </li>
 <li>
 <p>Start the restore and wait for it to complete:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>-w<span class="w"> </span><span class="m">2026</span>-05-12T13:28:07Z
+<div class="language-sh highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>-w<span class="w"> </span><span class="m">2026</span>-05-12T13:28:07Z
 </code></pre></div>
 </li>
 </ol>
@@ -6934,8 +6934,6 @@ restore:
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

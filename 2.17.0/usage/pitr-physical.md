@@ -4,7 +4,7 @@
 
 ## Preconditions
 
-Run [`pbm status`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#pbm-status) or [`pbm list`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#pbm-list) commands to check that the full backup snapshot exists and there are oplog slices.
+Run [`pbm status`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#pbm-status) or [`pbm list`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#pbm-list) commands to check that the full backup snapshot exists and there are oplog slices.
 
 ## Before you start
 
@@ -15,25 +15,25 @@ Before restoring, prepare the cluster to prevent sharding metadata changes and e
 
 ## Procedure
 
-Version added: [2.2.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.2.0.html)
+Version added: [2.2.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.2.0.md)
 
 You can recover your database from a full or an incremental physical backup in the same automated fashion as from a logical one. Percona Backup for MongoDB restores the backup snapshot and automatically replays the oplog events on top of it up to the specified time, guaranteeing data consistency. This helps you prevent data loss during a disaster and gives you the same user experience when managing backups and restores.
 
-To restore a database from a physical backup, specify the time for the [`pbm restore`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#pbm-restore) command:
+To restore a database from a physical backup, specify the time for the [`pbm restore`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#pbm-restore) command:
 
-```
+```bash
 pbm restore --time <timestamp>
 ```
 
-Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.html)
+Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.md)
 
 Before a restore operation is executed you have to confirm the action (to bypass it, add the `-y` or `--yes` flag).
 
 Percona Backup for MongoDB uses a full or an incremental backup (if available) and restores the database from it up to the specified time.
 
-You can [track the restore progress](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-progress.html) using the `pbm describe-restore` command. Don’t run any other commands since they may interrupt the restore flow and cause the issues with the database.
+You can [track the restore progress](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-progress.md) using the `pbm describe-restore` command. Don’t run any other commands since they may interrupt the restore flow and cause the issues with the database.
 
-```
+```bash
 pbm describe-restore <restore_name> -c pbm_config.yaml
 ```
 
@@ -41,7 +41,7 @@ Note
 
 For PBM versions earlier than 2.3.0, the command for the point-in-time recovery is the following:
 
-```
+```bash
 pbm restore --base-snapshot=<backup_name> --time <timestamp>
 ```
 
@@ -57,7 +57,7 @@ After the point-in-time recovery is complete, perform these post-restore steps:
 
 1. Resync the backup list with the storage:
 
-   ```
+   ```bash
    pbm config --force-resync
    ```
 
@@ -65,7 +65,7 @@ After the point-in-time recovery is complete, perform these post-restore steps:
 
 1. Make a fresh backup to serve as the new base for future restores.
 
-1. [Enable point-in-time routine](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.html#enable-point-in-time-recovery) to resume saving oplog slices.
+1. [Enable point-in-time routine](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.md#enable-point-in-time-recovery) to resume saving oplog slices.
 
 Percona Backup for MongoDB version 2.1.0 and earlier
 
@@ -74,13 +74,13 @@ For Percona Backup for MongoDB version 2.1.0 and earlier, point-in-time recovery
 - Restore from the physical backup snapshot.
 - Manual replay of oplog events on top of this snapshot up to a specific timestamp.
 
-For how to replay oplog events on top of a backup, see [Oplog replay for physical backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/oplog-replay.html#oplog-replay-for-physical-backups).
+For how to replay oplog events on top of a backup, see [Oplog replay for physical backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/oplog-replay.md#oplog-replay-for-physical-backups).
 
 ### Implementation specifics
 
 During a physical restore with point-in-time recovery (PITR), PBM applies oplog entries to all nodes in each replica set. As a result, all nodes contain the same restored data files when the restore completes, allowing replica set members to be started in any order.
 
-Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.html)
+Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.md)
 
 Previously, PITR entries were applied only on the primary node, and secondary nodes received the updated data after startup through replication catchup. This required starting the former primary node first to ensure correct data propagation. This limitation no longer applies.
 
@@ -91,5 +91,5 @@ Previously, PITR entries were applied only on the primary node, and secondary no
 
 ## Useful links
 
-- [Restore a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore.html)
-- [Replay oplog from arbitrary start time](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/oplog-replay.html)
+- [Restore a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore.md)
+- [Replay oplog from arbitrary start time](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/oplog-replay.md)

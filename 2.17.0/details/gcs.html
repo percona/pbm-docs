@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/details/gcs.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/details/gcs.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/details/gcs.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6704,19 +6704,19 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 <li>
 <p>Create a bucket</p>
-<div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>storage<span class="w"> </span>buckets<span class="w"> </span>create<span class="w"> </span>my-gcs-bucket<span class="w"> </span>--location<span class="o">=</span>US
+<div class="language-bash highlight"><pre><span></span><code>gcloud<span class="w"> </span>storage<span class="w"> </span>buckets<span class="w"> </span>create<span class="w"> </span>my-gcs-bucket<span class="w"> </span>--location<span class="o">=</span>US
 </code></pre></div>
 </li>
 <li>
 <p>Verify the bucket creation</p>
-<div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>storage<span class="w"> </span>buckets<span class="w"> </span>list
+<div class="language-bash highlight"><pre><span></span><code>gcloud<span class="w"> </span>storage<span class="w"> </span>buckets<span class="w"> </span>list
 </code></pre></div>
 </li>
 </ol>
 <p>After the bucket is created, apply the proper <a href="storage-configuration.html#permissions-setup">permissions for PBM to use the bucket</a>.</p>
 <h2 id="configuration-example">Configuration example<a data-markdown-ignore class="headerlink" href="#configuration-example" title="Permanent link">¶</a></h2>
 <p>You can find <a href="https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml">the configuration file template <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and uncomment the required fields.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gcs</span>
 <span class="w"> </span><span class="nt">gcs</span><span class="p">:</span>
 <span class="w">     </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pbm-testing</span>
@@ -6751,7 +6751,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>Parallel uploads work with both service account credentials and Workload Identity authentication. Keep the authentication configuration already defined for your GCS storage. For Workload Identity configuration, see <a href="workload-identity-auth.html">Workload Identity authentication</a>.</p>
 <h3 id="configure-parallel-uploads">Configure parallel uploads<a data-markdown-ignore class="headerlink" href="#configure-parallel-uploads" title="Permanent link">¶</a></h3>
 <p>Set <code>clientType</code> to <code>grpc</code> and <code>parallelUploadConcurrency</code> to a value greater than <code>1</code>:</p>
-<p></p><div class="highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+<p></p><div class="language-yaml highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gcs</span>
 <span class="w">  </span><span class="nt">gcs</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;bucket-name&gt;</span>
@@ -6764,12 +6764,12 @@ In this example, <code>chunkSize</code> is omitted, so PBM uses the 16 MiB defau
 <ol>
 <li>
 <p>Apply the configuration:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span>pbm_config.yaml
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span>pbm_config.yaml
 </code></pre></div>
 </li>
 <li>
 <p>Check the active configuration:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--list
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--list
 </code></pre></div>
 </li>
 </ol>
@@ -6921,8 +6921,6 @@ In this example, <code>chunkSize</code> is omitted, so PBM uses the 16 MiB defau
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

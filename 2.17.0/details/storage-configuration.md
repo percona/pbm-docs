@@ -14,13 +14,13 @@ The backup storage serves several purposes:
 
 Percona Backup for MongoDB supports the following storage types:
 
-- [Amazon S3](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/s3-storage.html)
-- [Google Cloud storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/gcs.html)
-- [MinIO and S3-compatible storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/minio.html)
-- [Filesystem server storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/filesystem-storage.html)
-- [Microsoft Azure Blob storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/azure.html)
-- [Oracle Cloud Infrastructure Object Storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/oci-storage.html)
-- [Alibaba Cloud OSS storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/oss.html)
+- [Amazon S3](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/s3-storage.md)
+- [Google Cloud storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/gcs.md)
+- [MinIO and S3-compatible storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/minio.md)
+- [Filesystem server storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/filesystem-storage.md)
+- [Microsoft Azure Blob storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/azure.md)
+- [Oracle Cloud Infrastructure Object Storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/oci-storage.md)
+- [Alibaba Cloud OSS storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/oss.md)
 
 ### Considerations for choosing a backup storage type for s3-compatible storages
 
@@ -28,7 +28,7 @@ When configuring Percona Backup for MongoDB, choose the storage type based on yo
 
 - **AWS S3**: Use the `s3` storage type for native Amazon S3 storage.
 - **S3-compatible storage**: For S3-compatible storage services that support Signature Version 4 (SigV4) used in AWS SDK v2, use the `s3` storage type. If you encounter upload or download errors in the PBM logs, switch to the `minio` storage type.
-- **Google Cloud Storage**: Always use the dedicated `gcs` storage type. See [Google Cloud Storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/gcs.html) for configuration details.
+- **Google Cloud Storage**: Always use the dedicated `gcs` storage type. See [Google Cloud Storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/gcs.md) for configuration details.
 
 ## How PBM organizes backups on the storage
 
@@ -43,7 +43,7 @@ Each backup is prefixed with the UTC starting time for easy identification and c
 
 The oplog entries ensure backup consistency, and the end time of the oplog slice(s) is the data-consistent point in time of a backup snapshot.
 
-Using the [`pbm list`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#pbm-list) or [`pbm status`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#pbm-status) commands, you can scan the backup directory to find existing backups, even if you never used PBM on your computer before.
+Using the [`pbm list`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#pbm-list) or [`pbm status`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#pbm-status) commands, you can scan the backup directory to find existing backups, even if you never used PBM on your computer before.
 
 ## Permissions setup
 
@@ -51,7 +51,7 @@ Regardless of the remote backup storage you use, grant the `List/Get/Put/Delete`
 
 The following example shows the permissions configuration to the `pbm-testing` bucket on the AWS S3 storage.
 
-```
+```json
 {
     "Version": "2021-10-17",
     "Statement": [

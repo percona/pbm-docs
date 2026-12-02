@@ -4,7 +4,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="documentation">
+        <meta name="description" content="Percona Backup for MongoDB, an open source tool for consistent backups and point-in-time restores of MongoDB sharded clusters and replica sets, with installation, configuration and command reference">
       
       
         <meta name="author" content="Percona LLC">
@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-external.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-external.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-external.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6556,7 +6556,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>To make a snapshot-based backup, run the <a href="../reference/pbm-commands.html#pbm-backup"><code>pbm backup</code></a> command with the type <code>external</code>:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span>-t<span class="w"> </span>external
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span>-t<span class="w"> </span>external
 </code></pre></div>
 <p>When executing the command, PBM does the following:    </p>
 <ul>
@@ -6565,7 +6565,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>stores the backup metadata on the storage and adds it to the files to copy</li>
 <li>prints the prompt similar to the following:    </li>
 </ul>
-<div class="no-copy highlight"><pre><span></span><code>Ready to copy data from:
+<div class="language-text no-copy highlight"><pre><span></span><code>Ready to copy data from:
 &lt;node-list&gt;
 </code></pre></div>
 <p>In case of replica sets, <code>&lt;node-list&gt;</code> will include a single node.
@@ -6581,7 +6581,7 @@ Node <a href="backup-priority.html">priority</a> affects the nodes that are sele
 </li>
 <li>
 <p>After the copy/snapshot is complete, run the following command to close the <code>$backupCursor</code> and finish the backup:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>backup-finish<span class="w"> </span>&lt;backup_name&gt;
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>backup-finish<span class="w"> </span>&lt;backup_name&gt;
 </code></pre></div>
 </li>
 </ol>
@@ -6702,8 +6702,6 @@ Node <a href="backup-priority.html">priority</a> affects the nodes that are sele
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

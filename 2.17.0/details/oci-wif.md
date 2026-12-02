@@ -30,7 +30,7 @@ Follow these steps to set up OCI using **`instancePrincipal`:**
 
    OCI IAM policies cannot target individual instances directly. You must first add the instance to a dynamic group, then write a policy against that group.
 
-   ```
+   ```sh
    oci iam dynamic-group create \
    --region "$HOME_REGION" \
    --compartment-id "$TENANCY_OCID" \
@@ -52,7 +52,7 @@ Follow these steps to set up OCI using **`instancePrincipal`:**
 
    Grant the dynamic group permission to manage objects in the target bucket:
 
-   ```
+   ```sh
    export INSTANCE_POLICY_STATEMENT="Allow dynamic-group $INSTANCE_DYNAMIC_GROUP_NAME \
    to manage objects in compartment $COMPARTMENT_NAME \
    where target.bucket.name = '$BUCKET_NAME'"
@@ -77,7 +77,7 @@ Follow these steps to set up OCI using **`instancePrincipal`:**
 
    In your PBM configuration, set the storage type to `oci` and the credentials type to `instancePrincipal`. No key file or passphrase is needed.
 
-   ```
+   ```yaml
    storage:
      type: oci
      oci:
@@ -99,7 +99,7 @@ Your OKE cluster must be an **enhanced cluster** with Workload Identity enabled.
 
 In your PBM configuration, set the storage type to `oci` and the credentials type to `okeWorkloadIdentity`:
 
-```
+```yaml
 storage:
   type: oci
   oci:

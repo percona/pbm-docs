@@ -2,7 +2,7 @@
 
 # Backup options
 
-```
+```yaml
 backup:
   priority:
     "localhost:28019": 2.5
@@ -73,7 +73,7 @@ PBM stops the balancer before starting a backup to ensure consistency in sharded
 
 Example
 
-```
+```yaml
 backup:
   timeouts:
     balancerStop: 60
@@ -110,7 +110,7 @@ The 0 (zero) value resets the timeout to the default 33 seconds.
 
 *Type*: float64
 
-The duration (in minutes) of oplog slices saved with the logical backup snapshot. By default, the duration of backup oplog slices equals to the value defined for the [`pitr.oplogSpanMin`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pitr-options.html#pitroplogspanmin) option (default - 10 minutes). You can reduce the duration in heavy-loaded environments. Note that setting the duration to shorter periods may increase the overall backup execution time.
+The duration (in minutes) of oplog slices saved with the logical backup snapshot. By default, the duration of backup oplog slices equals to the value defined for the [`pitr.oplogSpanMin`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pitr-options.md#pitroplogspanmin) option (default - 10 minutes). You can reduce the duration in heavy-loaded environments. Note that setting the duration to shorter periods may increase the overall backup execution time.
 
 ## backup.numParallelCollections
 

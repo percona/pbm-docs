@@ -2,7 +2,7 @@
 
 # Manage large backup files upload
 
-Version added: [2.11.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.11.0.html)
+Version added: [2.11.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.11.0.md)
 
 As your database grows, so do your backups. Eventually, a collection or index may become so large that its backup file exceeds the maximum object size limit of your cloud or local storage. When this happens, Percona Backup for MongoDB (PBM) can’t upload the file, which can disrupt your backup strategy.
 
@@ -23,7 +23,7 @@ Define new limits with caution, only when you are absolutely sure in your action
 
 This is the configuration example for the AWS S3 storage:
 
-```
+```yaml
 storage:
   type: s3
   s3:

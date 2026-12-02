@@ -2,7 +2,7 @@
 
 # Multiple endpoints to the same storage
 
-Version added: [2.8.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.8.0.html)
+Version added: [2.8.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.8.0.md)
 
 In environments where `pbm-agents` run on servers that are distributed across several data centers, accessing the same remote backup storage can become challenging. This can be due to complex network configurations or strict policies that prevent direct connections to the outside world. As a result, `pbm-agents` can’t use the same URL to reach the storage, which is necessary for Percona Backup for MongoDB to work properly.
 
@@ -18,7 +18,7 @@ Here’s the example of the configuration file with the endpoint map:
 
 **AWS S3**
 
-```
+```yaml
 storage:
     type: s3
     s3:
@@ -31,7 +31,7 @@ storage:
 
 **MinIO and S3-compatible storage**
 
-```
+```yaml
 storage:
     type: minio
     minio:
@@ -44,7 +44,7 @@ storage:
 
 **Microsoft Azure Blob storage**
 
-```
+```yaml
 storage:
     type: azure
     azure:

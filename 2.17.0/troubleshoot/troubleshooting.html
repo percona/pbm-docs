@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/troubleshooting.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/troubleshooting.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/troubleshooting.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6563,11 +6563,11 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 run <strong>pbm-speed-test</strong> on a real collection, provide a valid MongoDB connection URI string for the <code>--mongodb-uri</code> flag.</p>
 <p>Run <strong>pbm-speed-test</strong> for the full set of available commands.</p>
 <h3 id="compression-test">Compression test<a data-markdown-ignore class="headerlink" href="#compression-test" title="Permanent link">¶</a></h3>
-<div class="highlight"><pre><span></span><code>pbm-speed-test<span class="w"> </span>compression<span class="w"> </span>--compression<span class="o">=</span>s2<span class="w"> </span>--size-gb<span class="w"> </span><span class="m">10</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm-speed-test<span class="w"> </span>compression<span class="w"> </span>--compression<span class="o">=</span>s2<span class="w"> </span>--size-gb<span class="w"> </span><span class="m">10</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Test<span class="w"> </span>started<span class="w"> </span>....
+<div class="language-bash no-copy highlight"><pre><span></span><code>Test<span class="w"> </span>started<span class="w"> </span>....
 <span class="m">10</span>.00GB<span class="w"> </span>sent<span class="w"> </span><span class="k">in</span><span class="w"> </span>8s.
 Avg<span class="w"> </span>upload<span class="w"> </span><span class="nv">rate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1217</span>.13MB/s.
 </code></pre></div>
@@ -6578,7 +6578,7 @@ black hole storage. (Use the <code>pbm config</code> command to change the compr
 <p>To test compression on a real collection, pass the
 <code>--sample-collection</code> flag with the <code>&lt;my_db.my_collection&gt;</code> value.</p>
 <p>Run <code>pbm-speed-test compression --help</code> for the full set of supported flags:</p>
-<div class="highlight"><pre><span></span><code>pbm-speed-test<span class="w"> </span>compression<span class="w"> </span>--help
+<div class="language-bash highlight"><pre><span></span><code>pbm-speed-test<span class="w"> </span>compression<span class="w"> </span>--help
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
@@ -6599,11 +6599,11 @@ usage: pbm-speed-test compression</p>
                                  <none>/<gzip>/<snappy>/<lz4>/<s2>/<pgzip>/<zstd></zstd></pgzip></s2></lz4></snappy></gzip></none></zstd></pgzip></s2></lz4></snappy></gzip></none></p>
 </details>
 <h3 id="upload-speed-test">Upload speed test<a data-markdown-ignore class="headerlink" href="#upload-speed-test" title="Permanent link">¶</a></h3>
-<div class="highlight"><pre><span></span><code>pbm-speed-test<span class="w"> </span>storage<span class="w"> </span>--compression<span class="o">=</span>s2
+<div class="language-bash highlight"><pre><span></span><code>pbm-speed-test<span class="w"> </span>storage<span class="w"> </span>--compression<span class="o">=</span>s2
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="highlight"><pre><span></span><code>Test started
+<div class="language-text highlight"><pre><span></span><code>Test started
 1.00GB sent in 1s.
 Avg upload rate = 1744.43MB/s.
 </code></pre></div>
@@ -6614,7 +6614,7 @@ data size.</p>
 <p>To run the test with the real collection’s data instead of the semi random data,
 pass the <code>--sample-collection</code> flag with the <code>&lt;my_db.my_collection&gt;</code> value.</p>
 <p>Run <code>pbm-speed-test storage --help</code> for the full set of available flags:</p>
-<div class="highlight"><pre><span></span><code>pbm-speed-test<span class="w"> </span>storage<span class="w"> </span>--help
+<div class="language-bash highlight"><pre><span></span><code>pbm-speed-test<span class="w"> </span>storage<span class="w"> </span>--help
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
@@ -6750,8 +6750,6 @@ usage: pbm-speed-test storage</p>
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

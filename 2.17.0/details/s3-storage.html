@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/details/s3-storage.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/details/s3-storage.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/details/s3-storage.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6763,12 +6763,12 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 <li>
 <p>Create an S3 bucket</p>
-<div class="highlight"><pre><span></span><code>aws<span class="w"> </span>s3api<span class="w"> </span>create-bucket<span class="w"> </span>--bucket<span class="w"> </span>my-s3-bucket<span class="w"> </span>--region<span class="w"> </span>us-east-1
+<div class="language-bash highlight"><pre><span></span><code>aws<span class="w"> </span>s3api<span class="w"> </span>create-bucket<span class="w"> </span>--bucket<span class="w"> </span>my-s3-bucket<span class="w"> </span>--region<span class="w"> </span>us-east-1
 </code></pre></div>
 </li>
 <li>
 <p>Verify the bucket creation</p>
-<div class="highlight"><pre><span></span><code>aws<span class="w"> </span>s3<span class="w"> </span>ls
+<div class="language-bash highlight"><pre><span></span><code>aws<span class="w"> </span>s3<span class="w"> </span>ls
 </code></pre></div>
 </li>
 </ol>
@@ -6779,7 +6779,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>Percona Backup for MongoDB (PBM) needs its own dedicated S3 bucket exclusively for backup-related files. Ensure that this <a href="#storage-bucket-creation">bucket is created</a> and managed solely by PBM.</p>
 </div>
 <p>This is the example for the basic configuration of AWS S3 storage in Percona Backup for MongoDB. You can find <a href="https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml">the configuration file template <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and uncomment the required fields.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3</span>
 <span class="w">  </span><span class="nt">s3</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">us-west-2</span>
@@ -6811,7 +6811,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </ul>
 <h4 id="using-aws-kms-keys-sse-kms">Using AWS KMS keys (SSE-KMS)<a data-markdown-ignore class="headerlink" href="#using-aws-kms-keys-sse-kms" title="Permanent link">¶</a></h4>
 <p>To use the SSE-KMS encryption, specify the following parameters in the Percona Backup for MongoDB configuration file: </p>
-<div class="highlight"><pre><span></span><code><span class="nt">serverSideEncryption</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">serverSideEncryption</span><span class="p">:</span>
 <span class="w">   </span><span class="nt">kmsKeyID</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;kms_key_ID&gt;</span>
 <span class="w">   </span><span class="nt">sseAlgorithm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">aws:kms</span>
 </code></pre></div>
@@ -6828,7 +6828,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </ol>
 </div>
 <p>To use the SSE-C encryption, specify the following parameters in the Percona Backup for MongoDB configuration file:    </p>
-<div class="highlight"><pre><span></span><code><span class="nt">serverSideEncryption</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">serverSideEncryption</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">sseCustomerAlgorithm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AES256</span>
 <span class="w">  </span><span class="nt">sseCustomerKey</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;your_encryption_key&gt;</span>
 </code></pre></div>
@@ -6838,7 +6838,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </div>
 <p>Percona Backup for MongoDB supports server-side encryption with Amazon S3 managed keys (SSE-S3), the default encryption method in Amazon AWS S3. Amazon S3 encrypts each object with a unique key. As an additional safeguard, it encrypts the key itself with a key that it rotates regularly. Amazon S3 server-side encryption uses 256-bit Advanced Encryption Standard Galois/Counter Mode (AES-GCM) to encrypt all uploaded objects.</p>
 <p>To use SSE-S3 encryption, specify the following parameters in the Percona Backup for the MongoDB configuration file:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">serverSideEncryption</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">serverSideEncryption</span><span class="p">:</span>
 <span class="w">   </span><span class="nt">sseAlgorithm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AES256</span>
 </code></pre></div>
 <h3 id="debug-logging">Debug logging<a data-markdown-ignore class="headerlink" href="#debug-logging" title="Permanent link">¶</a></h3>
@@ -6849,7 +6849,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h3 id="storage-classes">Storage classes<a data-markdown-ignore class="headerlink" href="#storage-classes" title="Permanent link">¶</a></h3>
 <p>Percona Backup for MongoDB supports <a href="https://aws.amazon.com/s3/storage-classes/">Amazon S3 storage classes <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>. Knowing your data access patterns, you can set the S3 storage class in Percona Backup for MongoDB configuration. When Percona Backup for MongoDB uploads data to S3, the data is distributed to the corresponding storage class. The support of S3 bucket storage types allows you to effectively manage S3 storage space and costs.</p>
 <p>To set the storage class, specify the <code>storage.s3.storageClass</code> option in Percona Backup for MongoDB configuration file:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3</span>
 <span class="w">  </span><span class="nt">s3</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">storageClass</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">INTELLIGENT_TIERING</span>
@@ -6857,7 +6857,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>When the option is undefined, the S3 Standard (<code>STANDARD</code>) storage type is used.</p>
 <h3 id="upload-retries">Upload retries<a data-markdown-ignore class="headerlink" href="#upload-retries" title="Permanent link">¶</a></h3>
 <p>You can set up the number of attempts for Percona Backup for MongoDB to upload data to S3 storage as well as the min and max time to wait for the next retry. Set the options <code>storage.s3.retryer.numMaxRetries</code>, <code>storage.s3.retryer.minRetryDelay</code> and <code>storage.s3.retryer.maxRetryDelay</code> in Percona Backup for MongoDB configuration.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">retryer</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">retryer</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">numMaxRetries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
 <span class="w">  </span><span class="nt">minRetryDelay</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30</span>
 <span class="w">  </span><span class="nt">maxRetryDelay</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
@@ -6882,12 +6882,12 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ul>
 <li>
 <p>For a single certificate file or bundle:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">SSL_CERT_FILE</span><span class="o">=</span>/etc/ssl/minio-ca.crt
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">SSL_CERT_FILE</span><span class="o">=</span>/etc/ssl/minio-ca.crt
 </code></pre></div>
 </li>
 <li>
 <p>For a directory containing multiple certificate files:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">SSL_CERT_DIR</span><span class="o">=</span>/etc/pbm/certificates
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">SSL_CERT_DIR</span><span class="o">=</span>/etc/pbm/certificates
 </code></pre></div>
 </li>
 </ul>
@@ -6896,10 +6896,10 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>
 <p>If <code>pbm-agent</code> runs as a <code>systemd</code> service, add the selected variable to the agent’s environment file. A shell <code>export</code> does not configure the service environment. See <a href="../install/configure-authentication.html#set-the-mongodb-connection-uri-for-pbm-agent">how to find the agent’s environment file</a>.</p>
 <p>For example, add this line to use the certificate directory:</p>
-<div class="highlight"><pre><span></span><code><span class="na">SSL_CERT_DIR</span><span class="o">=</span><span class="s">/etc/pbm/certificates</span>
+<div class="language-ini highlight"><pre><span></span><code><span class="na">SSL_CERT_DIR</span><span class="o">=</span><span class="s">/etc/pbm/certificates</span>
 </code></pre></div>
 <p>Restart the service to apply the change:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>pbm-agent
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>pbm-agent
 </code></pre></div>
 </li>
 <li>
@@ -6907,7 +6907,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 </ol>
 <p>Alternatively, you can disable the TLS verification of the S3 storage in Percona Backup for MongoDB configuration:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>storage.s3.insecureSkipTLSVerify<span class="o">=</span>True
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>storage.s3.insecureSkipTLSVerify<span class="o">=</span>True
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
@@ -7022,8 +7022,6 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

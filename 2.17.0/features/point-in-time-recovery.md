@@ -2,20 +2,20 @@
 
 # Point-in-time recovery
 
-Version added: [1.3.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.3.0.html)
+Version added: [1.3.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.3.0.md)
 
 Implementation history
 
 The following table lists the changes in the implementation of point-in-time recovery and the versions that introduced those changes:
 
-| Version                                                                                  | Description                                      |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| [1.3.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.3.0.html) | Initial implementation of point-in-time recovery |
-| [1.6.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.6.0.html) | Ability to change duration of an oplog span      |
-| [1.7.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.7.0.html) | Added compression to oplog slices                |
-| [2.3.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.3.0.html) | Support of any type of base backup               |
-| [2.4.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.4.0.html) | Oplog slicing in parallel with backups           |
-| [2.6.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.6.0.html) | Adjust node priority for oplog slices            |
+| Version                                                                                | Description                                      |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| [1.3.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.3.0.md) | Initial implementation of point-in-time recovery |
+| [1.6.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.6.0.md) | Ability to change duration of an oplog span      |
+| [1.7.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.7.0.md) | Added compression to oplog slices                |
+| [2.3.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.3.0.md) | Support of any type of base backup               |
+| [2.4.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.4.0.md) | Oplog slicing in parallel with backups           |
+| [2.6.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.6.0.md) | Adjust node priority for oplog slices            |
 
 Point-in-time recovery is restoring a database up to a specific timestamp. This includes restoring the data from a backup snapshot and replaying all events that occurred to this data up to a specified time from [oplog slices](#oplog-slicing).
 
@@ -29,13 +29,13 @@ Set the `pitr.enabled` configuration option to `true`.
 
 **Command line**
 
-```
+```bash
 pbm config --set pitr.enabled=true
 ```
 
 **Configuration file**
 
-```
+```yaml
 pitr:
   enabled: true
 ```
@@ -44,24 +44,24 @@ The `pbm-agent` starts [saving consecutive slices of the oplog](#oplog-slicing) 
 
 You can manage the `pbm-agent` election by assigning a priority value to the `mongod` nodes. See the [Adjust node priority for oplog slices](#adjust-node-priority-for-oplog-slices) for details.
 
-[Restore to a point-in-time](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-tutorial.html)
+[Restore to a point-in-time](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-tutorial.md)
 
 ## Oplog slicing
 
-To start saving [oplog slices](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/glossary.html#oplog), the following preconditions must be met:
+To start saving [oplog slices](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/glossary.md#oplog), the following preconditions must be met:
 
 **Logical backups**
 
-- A full backup snapshot is required. Starting with version [2.3.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.3.0.html), it can be a logical, a physical or an incremental backup. Make sure that a [backup exists](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/list-backup.html). See the [Make a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/start-backup.html) guide to make a backup snapshot.
+- A full backup snapshot is required. Starting with version [2.3.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.3.0.md), it can be a logical, a physical or an incremental backup. Make sure that a [backup exists](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/list-backup.md). See the [Make a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/start-backup.md) guide to make a backup snapshot.
 - Point-in-time recovery routine is [enabled](#enable-point-in-time-recovery).
 
 **Physical backups**
 
 Point-in-time recovery routine is [enabled](#enable-point-in-time-recovery).
 
-If you just enabled point-in-time recovery, it requires 10 minutes for the first slice to appear in the [`pbm list`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#pbm-list) output.
+If you just enabled point-in-time recovery, it requires 10 minutes for the first slice to appear in the [`pbm list`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#pbm-list) output.
 
-Starting with version [2.4.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.4.0.html), oplog slicing runs as follows:
+Starting with version [2.4.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.4.0.md), oplog slicing runs as follows:
 
 - **Logical backups**
 
@@ -73,11 +73,11 @@ Starting with version [2.4.0](https://docs.percona.com/percona-backup-mongodb/2.
 
 Thus, if a backup snapshot is large and takes hours to make, all oplog events are saved for it, ensuring point-in-time recovery to any timestamp.
 
-[Known limitations](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/known-limitations.html#oplog-slicing-for-point-in-time-recovery)
+[Known limitations](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/known-limitations.md#oplog-slicing-for-point-in-time-recovery)
 
 ### Oplog duration
 
-Version added: [1.6.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.6.0.html)
+Version added: [1.6.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.6.0.md)
 
 By default, a slice covers a 10-minute span of oplog events. It can be shorter if point-in-time recovery is disabled or interrupted by the start of a backup snapshot operation.
 
@@ -85,13 +85,13 @@ You can change the duration of an oplog span via the configuration file. Specify
 
 **Command line**
 
-```
+```bash
 pbm config --set pitr.oplogSpanMin=5
 ```
 
 **Configuration file**
 
-```
+```yaml
 pitr:
   oplogSpanMin: 5
 ```
@@ -102,13 +102,13 @@ If the new duration is shorter, this triggers the `pbm-agent` to make a new slic
 
 ### Adjust node priority for oplog slices
 
-Version added: [2.6.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.6.0.html)
+Version added: [2.6.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.6.0.md)
 
 Before version 2.6.0, the `pbm-agent` to save oplog slices is selected randomly across replica set members.
 
 Starting with version 2.6.0, you can control from what node to save oplog slices by assigning the priority to the desired nodes via the configuration file. For example, you can ensure that both backups and oplog slices are taken from the nodes in a specific data center as defined in the organization’s regulations. Or, you can reduce network latency by making backups and / or oplog slices from nodes in geographically closest locations.
 
-Node priority for oplog slices is handled similarly to the [node priority for making backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-priority.html), yet it is independent from it. Thus, you can assign a different priority for backups and oplog slices for the same node. Or, adjust only the priority for oplog slices, leaving the default one for backups.
+Node priority for oplog slices is handled similarly to the [node priority for making backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-priority.md), yet it is independent from it. Thus, you can assign a different priority for backups and oplog slices for the same node. Or, adjust only the priority for oplog slices, leaving the default one for backups.
 
 PBM then handles both processes according to their priority.
 
@@ -118,9 +118,9 @@ The default node priority for oplog slices is the same as for making backups:
 - secondary nodes - priority 1
 - primary node - priority 0.5
 
-To redefine it, specify the new priority for the [`pitr.priority`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pitr-options.html#pitrpriority) option in the configuration file:
+To redefine it, specify the new priority for the [`pitr.priority`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pitr-options.md#pitrpriority) option in the configuration file:
 
-```
+```yaml
 pitr:
   enabled: true
   priority:
@@ -141,7 +141,7 @@ To define priority in a sharded cluster, you can either list all nodes or specif
 
 Note that if you listed only specific nodes, the remaining nodes will be automatically assigned priority `1.0`. For example, you assigned priority `2.5` to only one secondary node in every shard and config server replica set of the sharded cluster.
 
-```
+```yaml
 pitr:
   enabled: true
   priority:
@@ -154,13 +154,13 @@ The remaining secondaries and the primary nodes in the cluster receive priority 
 
 To check the priorities, run the `pbm status` command with the `--priority` flag.
 
-```
+```bash
 pbm status --priority
 ```
 
 Sample output
 
-```
+```text
 Cluster:
 ========
 rs1:
@@ -173,26 +173,26 @@ PBM saves oplog slices from the node with the highest priority. If this node is 
 
 ### Compressed oplog slices
 
-Version added: [1.7.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.7.0.html)
+Version added: [1.7.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.7.0.md)
 
-The oplog slices are saved with the `s2` compression method by default. You can specify a different compression method via the configuration file. Specify the new value for the [`pitr.compression`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pitr-options.html#pitrcompression) option.
+The oplog slices are saved with the `s2` compression method by default. You can specify a different compression method via the configuration file. Specify the new value for the [`pitr.compression`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pitr-options.md#pitrcompression) option.
 
 **Command line**
 
-```
+```bash
 pbm config --set pitr.compression=gzip
 ```
 
 **Configuration file**
 
-```
+```yaml
 pitr:
   compression: gzip
 ```
 
 Supported compression methods are: `gzip`, `snappy`, `lz4`, `s2`, `pgzip`, `zstd`.
 
-Additionally, you can override the compression level used by the compression method by setting the [`pitr.compressionLevel`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pitr-options.html#pitrcompressionlevel) option. The default values differ for each compression level.
+Additionally, you can override the compression level used by the compression method by setting the [`pitr.compressionLevel`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pitr-options.md#pitrcompressionlevel) option. The default values differ for each compression level.
 
 Note that the higher value you specify, the more time and computing resources it will take to compress the data.
 
@@ -202,15 +202,15 @@ You can use different compression methods for backup snapshots and point-in-time
 
 ### View oplog slices
 
-The oplog slices are stored in the `pbmPitr` subdirectory in the [remote storage defined in the config](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/storage-configuration.html#supported-storage-types). A slice name reflects the start and end time this slice covers.
+The oplog slices are stored in the `pbmPitr` subdirectory in the [remote storage defined in the config](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/storage-configuration.md#supported-storage-types). A slice name reflects the start and end time this slice covers.
 
-The [`pbm list`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#pbm-list) output includes the following information:
+The [`pbm list`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#pbm-list) output includes the following information:
 
 - Backup snapshots. As of version 1.4.0, it also shows the completion time (renamed to the `restore_to_time` in version 2.0.0)
 - Valid time ranges for recovery
 - Point-in-time recovery status
 
-```
+```bash
 pbm list
 
   2021-08-04T13:00:58Z [restore_to_time: 2021-08-04T13:01:23Z]

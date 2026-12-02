@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/install/start-pbm-agent.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/install/start-pbm-agent.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/install/start-pbm-agent.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6521,14 +6521,14 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>We recommend to use the packaged service scripts to run <code>pbm-agent</code>.</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>pbm-agent
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>pbm-agent
 sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>pbm-agent
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <p>You can start a <code>pbm-agent</code> manually. You must start a <code>pbm-agent</code> as the <code>mongod</code> user because the <code>pbm-agent</code> requires write access to the MongoDB data directory to make physical restores. </p>
 <p>The following command starts the <code>pbm-agent</code>, redirects the output to a file and puts the process in the background:</p>
-<div class="highlight"><pre><span></span><code>su<span class="w"> </span>mongod<span class="w"> </span>nohup<span class="w"> </span>pbm-agent<span class="w"> </span>--mongodb-uri<span class="w"> </span><span class="s2">"mongodb://username:password@localhost:27018/"</span><span class="w"> </span>&gt;<span class="w"> </span>/data/mdb_node_xyz/pbm-agent.<span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span>.27018.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">&amp;</span>
+<div class="language-bash highlight"><pre><span></span><code>su<span class="w"> </span>mongod<span class="w"> </span>nohup<span class="w"> </span>pbm-agent<span class="w"> </span>--mongodb-uri<span class="w"> </span><span class="s2">"mongodb://username:password@localhost:27018/"</span><span class="w"> </span>&gt;<span class="w"> </span>/data/mdb_node_xyz/pbm-agent.<span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span>.27018.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">&amp;</span>
 </code></pre></div>
 <p>Replace <code>username</code> and <code>password</code> with those of your <code>pbm</code> user. <code>/data/mdb_node_xyz/</code> is the path where <code>pbm-agent</code> log files will be written. Make sure you have created this directory and granted write permissions to it for the <code>mongod</code> user.</p>
 <p>Alternatively, you can run <code>pbm-agent</code> on a shell terminal temporarily if you want to observe and/or debug the startup from the log messages.</p>
@@ -6546,18 +6546,18 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="
 <ol>
 <li>
 <p>Set the MongoDB connection string URI for each agent:</p>
-<div class="highlight"><pre><span></span><code>tee<span class="w"> </span>/etc/sysconfig/pbm-agent1<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
+<div class="language-bash highlight"><pre><span></span><code>tee<span class="w"> </span>/etc/sysconfig/pbm-agent1<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
 <span class="s">PBM_MONGODB_URI="mongodb://backupUser:backupPassword@localhost:27018/?authSource=admin"</span>
 <span class="s">EOF</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>tee<span class="w"> </span>/etc/sysconfig/pbm-agent2<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
+<div class="language-bash highlight"><pre><span></span><code>tee<span class="w"> </span>/etc/sysconfig/pbm-agent2<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
 <span class="s">PBM_MONGODB_URI="mongodb://backupUser:backupPassword@localhost:27019/?authSource=admin"</span>
 <span class="s">EOF</span>
 </code></pre></div>
 </li>
 <li>
 <p>Prepare service files for each agent:</p>
-<div class="highlight"><pre><span></span><code>tee<span class="w"> </span>/usr/lib/systemd/system/pbm-agent1.service<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
+<div class="language-bash highlight"><pre><span></span><code>tee<span class="w"> </span>/usr/lib/systemd/system/pbm-agent1.service<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
 <span class="s">[Unit]</span>
 <span class="s">Description=pbm-agent for mongod1</span>
 <span class="s">After=time-sync.target network.target    </span>
@@ -6574,7 +6574,7 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="
 <span class="s">WantedBy=multi-user.target</span>
 <span class="s">EOF</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>tee<span class="w"> </span>/usr/lib/systemd/system/pbm-agent2.service<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
+<div class="language-bash highlight"><pre><span></span><code>tee<span class="w"> </span>/usr/lib/systemd/system/pbm-agent2.service<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
 <span class="s">[Unit]</span>
 <span class="s">Description=pbm-agent for mongod2</span>
 <span class="s">After=time-sync.target network.target    </span>
@@ -6594,7 +6594,7 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="
 </li>
 <li>
 <p>Reload system units and start <code>pbm-agent</code> processes: </p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
 sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>pbm-agent1
 sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>pbm-agent2
 </code></pre></div>
@@ -6604,7 +6604,7 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w
 <p>With the packaged <code>systemd</code> service, the log output to <code>stdout</code> is captured by
 systemd’s default redirection to <code>systemd-journald</code>. You can view it with the
 command below. See <code>man journalctl</code> for useful options such as <code>--lines</code>, <code>--follow</code>, etc.</p>
-<div class="highlight"><pre><span></span><code>journalctl<span class="w"> </span>-u<span class="w"> </span>pbm-agent.service
+<div class="language-bash highlight"><pre><span></span><code>journalctl<span class="w"> </span>-u<span class="w"> </span>pbm-agent.service
 --<span class="w"> </span>Logs<span class="w"> </span>begin<span class="w"> </span>at<span class="w"> </span>Tue<span class="w"> </span><span class="m">2026</span>-01-22<span class="w"> </span><span class="m">09</span>:31:34<span class="w"> </span>JST.<span class="w"> </span>--
 Jan<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">15</span>:59:14<span class="w"> </span>:<span class="w"> </span>Started<span class="w"> </span>pbm-agent.
 Jan<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">15</span>:59:14<span class="w"> </span>pbm-agent<span class="o">[</span><span class="m">3579</span><span class="o">]</span>:<span class="w"> </span>pbm<span class="w"> </span>agent<span class="w"> </span>is<span class="w"> </span>listening<span class="w"> </span><span class="k">for</span><span class="w"> </span>the<span class="w"> </span>commands
@@ -6725,8 +6725,6 @@ Jan<span class="w"> </span><span class="m">22</span><span class="w"> </span><spa
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

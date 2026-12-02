@@ -5,7 +5,7 @@
 Percona Backup for MongoDB is compatible with:
 
 - MongoDB Community / Enterprise Edition with [MongoDB Replication](https://docs.mongodb.com/manual/replication/) enabled. Percona Backup for MongoDB supports only *logical backups*.
-- Percona Server for MongoDB for all [supported backup types](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/backup-types.html). For logical backups, make sure [MongoDB Replication](https://docs.mongodb.com/manual/replication/) is enabled. For physical and incremental backups, make sure WiredTiger is set as the storage engine.
+- Percona Server for MongoDB for all [supported backup types](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/backup-types.md). For logical backups, make sure [MongoDB Replication](https://docs.mongodb.com/manual/replication/) is enabled. For physical and incremental backups, make sure WiredTiger is set as the storage engine.
 
 Refer to the compatibility matrices below to check which MongoDB versions your current PBM release supports for backups and restores.
 

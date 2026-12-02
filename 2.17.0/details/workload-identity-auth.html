@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/details/workload-identity-auth.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/details/workload-identity-auth.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/details/workload-identity-auth.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6564,7 +6564,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 <li>
 <p>Enable Workload Identity in PBM’s GCS storage config:</p>
-<p></p><div class="highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+<p></p><div class="language-yaml highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gcs</span>
 <span class="w">  </span><span class="nt">gcs</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;YOUR_BUCKET_NAME&gt;</span>
@@ -6584,12 +6584,12 @@ PBM will then use the ADC credentials provided by the environment (rather than a
 <ol>
 <li>
 <p>Create a bucket.</p>
-<div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>storage<span class="w"> </span>buckets<span class="w"> </span>create<span class="w"> </span>gs://&lt;BUCKET_NAME&gt;<span class="w"> </span>--location<span class="o">=</span>&lt;REGION&gt;
+<div class="language-bash highlight"><pre><span></span><code>gcloud<span class="w"> </span>storage<span class="w"> </span>buckets<span class="w"> </span>create<span class="w"> </span>gs://&lt;BUCKET_NAME&gt;<span class="w"> </span>--location<span class="o">=</span>&lt;REGION&gt;
 </code></pre></div>
 </li>
 <li>
 <p>Create a Google service account (GSA).</p>
-<div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>iam<span class="w"> </span>service-accounts<span class="w"> </span>create<span class="w"> </span>&lt;GSA_NAME&gt;<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>gcloud<span class="w"> </span>iam<span class="w"> </span>service-accounts<span class="w"> </span>create<span class="w"> </span>&lt;GSA_NAME&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--project<span class="o">=</span>&lt;PROJECT_ID&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--display-name<span class="o">=</span><span class="s2">"&lt;GSA_NAME&gt;"</span>
 </code></pre></div>
@@ -6597,21 +6597,21 @@ PBM will then use the ADC credentials provided by the environment (rather than a
 <li>
 <p>Grant the GSA permissions on the bucket.</p>
 <p>For example, grant object read/write (choose the role that matches your needs/policy):</p>
-<div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>storage<span class="w"> </span>buckets<span class="w"> </span>add-iam-policy-binding<span class="w"> </span>gs://&lt;BUCKET_NAME&gt;<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>gcloud<span class="w"> </span>storage<span class="w"> </span>buckets<span class="w"> </span>add-iam-policy-binding<span class="w"> </span>gs://&lt;BUCKET_NAME&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w"> </span>--member<span class="o">=</span><span class="s2">"serviceAccount:&lt;GSA_NAME&gt;@&lt;PROJECT_ID&gt;.iam.gserviceaccount.com"</span><span class="w"> </span><span class="se">\</span>
 <span class="w"> </span>--role<span class="o">=</span><span class="s2">"roles/storage.objectUser"</span>
 </code></pre></div>
 </li>
 <li>
 <p>Create a VM with the GSA attached.</p>
-<p></p><div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>compute<span class="w"> </span>instances<span class="w"> </span>create<span class="w"> </span>&lt;VM_NAME&gt;<span class="w"> </span><span class="se">\</span>
+<p></p><div class="language-bash highlight"><pre><span></span><code>gcloud<span class="w"> </span>compute<span class="w"> </span>instances<span class="w"> </span>create<span class="w"> </span>&lt;VM_NAME&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--project<span class="o">=</span>&lt;PROJECT_ID&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--zone<span class="o">=</span>&lt;ZONE&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--service-account<span class="o">=</span>&lt;GSA_NAME&gt;@&lt;PROJECT_ID&gt;.iam.gserviceaccount.com<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--scopes<span class="o">=</span>cloud-platform
 </code></pre></div>
 5. Use the PBM config snippet below (note the workloadIdentity: <code>true</code> flag, and no JSON key):<p></p>
-<div class="highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gcs</span>
 <span class="w">  </span><span class="nt">gcs</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;BUCKET_NAME&gt;</span>
@@ -6630,15 +6630,15 @@ PBM will then use the ADC credentials provided by the environment (rather than a
 </li>
 <li>
 <p>Apply the config.</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span>pbm_config.yaml
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span>pbm_config.yaml
 </code></pre></div>
 </li>
 <li>
 <p>Verify authentication.</p>
 <p>On the VM, you can check that the identity is available through ADC by listing the bucket contents. Then, run a PBM backup to ensure that the uploads succeed.</p>
-<div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>storage<span class="w"> </span>ls<span class="w"> </span>gs://&lt;BUCKET_NAME&gt;
+<div class="language-bash highlight"><pre><span></span><code>gcloud<span class="w"> </span>storage<span class="w"> </span>ls<span class="w"> </span>gs://&lt;BUCKET_NAME&gt;
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>backup
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>backup
 </code></pre></div>
 </li>
 </ol>
@@ -6751,8 +6751,6 @@ PBM will then use the ADC credentials provided by the environment (rather than a
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

@@ -41,7 +41,7 @@ To use Workload Identity with GCS, you must have the following:
 
 1. Enable Workload Identity in PBM’s GCS storage config:
 
-   ```
+   ```yaml
    storage:
      type: gcs
      gcs:
@@ -63,13 +63,13 @@ On a GCE VM, Workload Identity is implemented by attaching a GSA to the VM and l
 
 1. Create a bucket.
 
-   ```
+   ```bash
    gcloud storage buckets create gs://<BUCKET_NAME> --location=<REGION>
    ```
 
 1. Create a Google service account (GSA).
 
-   ```
+   ```bash
    gcloud iam service-accounts create <GSA_NAME> \
      --project=<PROJECT_ID> \
      --display-name="<GSA_NAME>"
@@ -79,7 +79,7 @@ On a GCE VM, Workload Identity is implemented by attaching a GSA to the VM and l
 
    For example, grant object read/write (choose the role that matches your needs/policy):
 
-   ```
+   ```bash
    gcloud storage buckets add-iam-policy-binding gs://<BUCKET_NAME> \
     --member="serviceAccount:<GSA_NAME>@<PROJECT_ID>.iam.gserviceaccount.com" \
     --role="roles/storage.objectUser"
@@ -87,7 +87,7 @@ On a GCE VM, Workload Identity is implemented by attaching a GSA to the VM and l
 
 1. Create a VM with the GSA attached.
 
-   ```
+   ```bash
    gcloud compute instances create <VM_NAME> \
      --project=<PROJECT_ID> \
      --zone=<ZONE> \
@@ -97,7 +97,7 @@ On a GCE VM, Workload Identity is implemented by attaching a GSA to the VM and l
 
    5. Use the PBM config snippet below (note the workloadIdentity: `true` flag, and no JSON key):
 
-   ```
+   ```yaml
    storage:
      type: gcs
      gcs:
@@ -115,7 +115,7 @@ On a GCE VM, Workload Identity is implemented by attaching a GSA to the VM and l
 
 1. Apply the config.
 
-   ```
+   ```bash
    pbm config --file pbm_config.yaml
    ```
 
@@ -123,10 +123,10 @@ On a GCE VM, Workload Identity is implemented by attaching a GSA to the VM and l
 
    On the VM, you can check that the identity is available through ADC by listing the bucket contents. Then, run a PBM backup to ensure that the uploads succeed.
 
-   ```
+   ```bash
    gcloud storage ls gs://<BUCKET_NAME>
    ```
 
-   ```
+   ```bash
    pbm backup
    ```

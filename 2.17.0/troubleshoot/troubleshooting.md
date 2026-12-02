@@ -17,13 +17,13 @@ Run **pbm-speed-test** for the full set of available commands.
 
 ### Compression test
 
-```
+```bash
 pbm-speed-test compression --compression=s2 --size-gb 10
 ```
 
 Sample output
 
-```
+```bash
 Test started ....
 10.00GB sent in 8s.
 Avg upload rate = 1217.13MB/s.
@@ -35,13 +35,13 @@ To test compression on a real collection, pass the `--sample-collection` flag wi
 
 Run `pbm-speed-test compression --help` for the full set of supported flags:
 
-```
+```bash
 pbm-speed-test compression --help
 ```
 
 Sample output
 
-```{.text .no-copy}
+````{.text .no-copy}
 usage: pbm-speed-test compression
 
 Run compression test
@@ -61,38 +61,31 @@ Compression level (specific to the compression type)
 
 ### Upload speed test
 
-```
-
+```bash
 pbm-speed-test storage --compression=s2
-
-```
+````
 
 Sample output
 
+```text
+Test started
+1.00GB sent in 1s.
+Avg upload rate = 1744.43MB/s.
 ```
 
-Test started 1.00GB sent in 1s. Avg upload rate = 1744.43MB/s.
+`pbm-speed-test storage` sends the semi random data (1 GB by default) to the remote storage defined in the config file. Pass the `--size-gb` flag to change the data size.
 
-```
-
-`pbm-speed-test storage` sends the semi random data (1 GB by default) to the
-remote storage defined in the config file. Pass the `--size-gb` flag to change the
-data size.
-
-To run the test with the real collection’s data instead of the semi random data,
-pass the `--sample-collection` flag with the `<my_db.my_collection>` value.
+To run the test with the real collection’s data instead of the semi random data, pass the `--sample-collection` flag with the `<my_db.my_collection>` value.
 
 Run `pbm-speed-test storage --help` for the full set of available flags:
 
-```
-
+```bash
 pbm-speed-test storage --help
-
-`````
+```
 
 Sample output
 
-```{.text .no-copy}
+````{.text .no-copy}
 usage: pbm-speed-test storage
 
 Run storage test
@@ -117,5 +110,5 @@ If PBM does not use parallel uploads, check that:
 - `parallelUploadConcurrency` is greater than 1.
 - The updated configuration is active on the cluster.
 
-If an upload fails during cleanup, verify that the PBM credentials can delete objects and that the bucket does not have a retention policy or object hold preventing deletion.````
-`````
+If an upload fails during cleanup, verify that the PBM credentials can delete objects and that the bucket does not have a retention policy or object hold preventing deletion.```
+````

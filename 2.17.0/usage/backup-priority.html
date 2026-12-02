@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-priority.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-priority.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-priority.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6403,7 +6403,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h1 id="adjust-node-priority-for-backups">Adjust node priority for backups<a data-markdown-ignore class="headerlink" href="#adjust-node-priority-for-backups" title="Permanent link">¶</a></h1>
 <p>By default, the <code>pbm-agent</code> to do a backup is elected randomly among secondary nodes in a replica set. In sharded cluster deployments, the <code>pbm-agent</code> is elected among the secondary nodes in every shard and the config server replica sets. If no secondary node responds in a defined period, then the <code>pbm-agent</code> on the primary node is elected to do a backup.</p>
 <p>You can influence the <code>pbm-agent</code> election by assigning a priority to <code>mongod</code> nodes in the Percona Backup for MongoDB <a href="../reference/config.html">configuration file</a>.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">backup</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">backup</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">priority</span><span class="p">:</span>
 <span class="w">    </span><span class="s">"localhost:28019"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.5</span>
 <span class="w">    </span><span class="s">"localhost:27018"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.5</span>
@@ -6417,7 +6417,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </div>
 <p>To define priority in a sharded cluster, you can either list all nodes or specify priority for one node in each shard and config server replica set. The <code>hostname</code> and <code>port</code> uniquely identifies a node so that Percona Backup for MongoDB recognizes where it belongs to and grants the priority accordingly.</p>
 <p>Note that if you listed only specific nodes, the remaining nodes will be automatically assigned priority <code>1.0</code>. For example, you assigned priority <code>2.5</code> to only one secondary node in every shard and config server replica set of the sharded cluster.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">backup</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">backup</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">priority</span><span class="p">:</span>
 <span class="w">    </span><span class="s">"localhost:27027"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.5</span><span class="w">  </span><span class="c1"># config server replica set</span>
 <span class="w">    </span><span class="s">"localhost:27018"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.5</span><span class="w">  </span><span class="c1"># shard 1</span>
@@ -6547,8 +6547,6 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

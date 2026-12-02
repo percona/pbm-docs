@@ -4,9 +4,9 @@
 
 By default, the `pbm-agent` to do a backup is elected randomly among secondary nodes in a replica set. In sharded cluster deployments, the `pbm-agent` is elected among the secondary nodes in every shard and the config server replica sets. If no secondary node responds in a defined period, then the `pbm-agent` on the primary node is elected to do a backup.
 
-You can influence the `pbm-agent` election by assigning a priority to `mongod` nodes in the Percona Backup for MongoDB [configuration file](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/config.html).
+You can influence the `pbm-agent` election by assigning a priority to `mongod` nodes in the Percona Backup for MongoDB [configuration file](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/config.md).
 
-```
+```yaml
 backup:
   priority:
     "localhost:28019": 2.5
@@ -25,7 +25,7 @@ To define priority in a sharded cluster, you can either list all nodes or specif
 
 Note that if you listed only specific nodes, the remaining nodes will be automatically assigned priority `1.0`. For example, you assigned priority `2.5` to only one secondary node in every shard and config server replica set of the sharded cluster.
 
-```
+```yaml
 backup:
   priority:
     "localhost:27027": 2.5  # config server replica set

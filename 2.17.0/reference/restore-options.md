@@ -2,7 +2,7 @@
 
 # Restore options
 
-```
+```yaml
 restore:
   batchSize: <int>
   numInsertionWorkers: <int>
@@ -80,7 +80,7 @@ Defines the maximum time (in seconds) that PBM waits for the balancer to stop be
 
 PBM stops the balancer to ensure data consistency during restore operations in sharded clusters. The timeout starts when the stop request is issued. If the balancer remains active after the timeout, the restore is aborted.
 
-```
+```yaml
 restore:
   timeouts:
     balancerStop: 0
@@ -88,7 +88,7 @@ restore:
 
 Example
 
-```
+```yaml
 restore:
   timeouts:
     balancerStop: 60
@@ -131,7 +131,7 @@ The following values are supported:
 
 `<int>`: A specific number of data-bearing voting members (e.g., 3) that must complete the index build. The integer value must be between 1 and the number of data-bearing voting members. A value of 1 means the primary commits immediately after it finishes.
 
-```
+```sh
 pbm config --set restore.indexCommitQuorum=majority
 ```
 
@@ -139,13 +139,13 @@ Example
 
 1. Run the following command:
 
-   ```
+   ```sh
    pbm config --set restore.indexCommitQuorum=majority
    ```
 
 1. Confirm the value was set:
 
-   ```
+   ```sh
    pbm config restore.indexCommitQuorum=
    majority
    [restore.indexCommitQuorum=majority]
@@ -153,7 +153,7 @@ Example
 
 1. Confirm `indexCommitQuorum` appears in the PBM config with the following command:
 
-   ```
+   ```text
    $ pbm config
    storage:
      type: s3
@@ -181,6 +181,6 @@ Example
 
 1. Start the restore and wait for it to complete:
 
-   ```
+   ```sh
    pbm restore -w 2026-05-12T13:28:07Z
    ```

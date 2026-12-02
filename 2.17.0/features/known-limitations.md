@@ -8,7 +8,7 @@ PBM supports various backup and restore types. Some of them have known limitatio
 
 A logical restore, including point-in-time recovery, may fail if the backup contains a time series collection configured with `expireAfterSeconds`. During the restore, MongoDB’s TTL monitor can remove expired time series buckets that PBM still needs for oplog replay. The restore may fail with an error similar to:
 
-```
+```text
 (Location6781400) Time series bucket document is missing 'control' field
 ```
 
@@ -20,19 +20,19 @@ The [`ttlMonitorEnabled`](https://www.mongodb.com/docs/v8.0/reference/parameters
 
 1. Check and record the current setting:
 
-   ```
+   ```sh
    db.adminCommand({ getParameter: 1, ttlMonitorEnabled: 1 })
    ```
 
 1. Disable the TTL monitor:
 
-   ```
+   ```sh
    db.adminCommand({ setParameter: 1, ttlMonitorEnabled: false })
    ```
 
 1. When the restore ends, restore the recorded setting on each instance, even if the restore fails. For example, if the previous value was `true`, run:
 
-   ```
+   ```sh
    db.adminCommand({ setParameter: 1, ttlMonitorEnabled: true })
    ```
 
@@ -52,7 +52,7 @@ For details about time series expiration, see [Automatic removal for time series
 
 1. Sharded time series collections are not supported.
 
-1. Multi-collection transactions are not yet supported for selective restore. However, if you use them and attempt a selective restore, it may break [ACID](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/glossary.html#acid) because not all operations with this transaction are restored. PBM applies oplog events that relate only to the specified namespace(s). Thus, from the transaction’s point of view, the data consistency may be broken.
+1. Multi-collection transactions are not yet supported for selective restore. However, if you use them and attempt a selective restore, it may break [ACID](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/glossary.md#acid) because not all operations with this transaction are restored. PBM applies oplog events that relate only to the specified namespace(s). Thus, from the transaction’s point of view, the data consistency may be broken.
 
    For example, you have a transaction that involves collections A and B. When you restore collection A, PBM replays oplog events only for collection A and ignores those related to collection B. As a result, the state of collection B remains unchanged and is no longer consistent with collection A.
 
@@ -66,7 +66,7 @@ Physical restores are not supported for MongoDB instances running without authen
 
 ## Oplog slicing for point-in-time recovery
 
-Oplog slicing is an integral part of the point-in-time recovery routine that enables you to restore from a backup up to a specific moment. Read more about [point-in-time recovery](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.html).
+Oplog slicing is an integral part of the point-in-time recovery routine that enables you to restore from a backup up to a specific moment. Read more about [point-in-time recovery](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.md).
 
 **MongoDB 8.0 and higher versions**
 

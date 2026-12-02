@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6646,11 +6646,11 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>Since an interactive prompt is now printed, automation and scripts must use the <code>-y</code> or <code>--yes</code> flag to bypass this confirmation.</p>
 </div>
 <p>The <code>pbm restore</code> operation includes now an interactive confirmation prompt to reduce the risk of executing it accidentally. The command now requires explicit user approval before an operation is executed. With the new confirmation step, restores are safer and less prone to human error. See some examples below:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>--time<span class="w"> </span><span class="m">2026</span>-03-31T13:23:00
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>--time<span class="w"> </span><span class="m">2026</span>-03-31T13:23:00
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="highlight"><pre><span></span><code>Restore: 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:23:00 from '2026-03-31T13:22:06Z'&nbsp;
+<div class="language-text highlight"><pre><span></span><code>Restore: 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:23:00 from '2026-03-31T13:22:06Z'&nbsp;
 Are you sure you want to start the restore? [y/N] y&nbsp;
 Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:23:00 from '2026-03-31T13:22:06Z'................................&nbsp;
 </code></pre></div>
@@ -6829,8 +6829,6 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

@@ -8,7 +8,7 @@ Start `pbm-agent` on every server with the `mongod` node installed.
 
 We recommend to use the packaged service scripts to run `pbm-agent`.
 
-```
+```bash
 sudo systemctl start pbm-agent
 sudo systemctl status pbm-agent
 ```
@@ -19,7 +19,7 @@ You can start a `pbm-agent` manually. You must start a `pbm-agent` as the `mongo
 
 The following command starts the `pbm-agent`, redirects the output to a file and puts the process in the background:
 
-```
+```bash
 su mongod nohup pbm-agent --mongodb-uri "mongodb://username:password@localhost:27018/" > /data/mdb_node_xyz/pbm-agent.$(hostname -s).27018.log 2>&1 &
 ```
 
@@ -40,13 +40,13 @@ The steps below show how to achieve this:
 
 1. Set the MongoDB connection string URI for each agent:
 
-   ```
+   ```bash
    tee /etc/sysconfig/pbm-agent1 <<EOF
    PBM_MONGODB_URI="mongodb://backupUser:backupPassword@localhost:27018/?authSource=admin"
    EOF
    ```
 
-   ```
+   ```bash
    tee /etc/sysconfig/pbm-agent2 <<EOF
    PBM_MONGODB_URI="mongodb://backupUser:backupPassword@localhost:27019/?authSource=admin"
    EOF
@@ -54,7 +54,7 @@ The steps below show how to achieve this:
 
 1. Prepare service files for each agent:
 
-   ```
+   ```bash
    tee /usr/lib/systemd/system/pbm-agent1.service <<EOF
    [Unit]
    Description=pbm-agent for mongod1
@@ -73,7 +73,7 @@ The steps below show how to achieve this:
    EOF
    ```
 
-   ```
+   ```bash
    tee /usr/lib/systemd/system/pbm-agent2.service <<EOF
    [Unit]
    Description=pbm-agent for mongod2
@@ -94,7 +94,7 @@ The steps below show how to achieve this:
 
 1. Reload system units and start `pbm-agent` processes:
 
-   ```
+   ```bash
    sudo systemctl daemon-reload
    sudo systemctl start pbm-agent1
    sudo systemctl start pbm-agent2
@@ -104,7 +104,7 @@ The steps below show how to achieve this:
 
 With the packaged `systemd` service, the log output to `stdout` is captured by systemd’s default redirection to `systemd-journald`. You can view it with the command below. See `man journalctl` for useful options such as `--lines`, `--follow`, etc.
 
-```
+```bash
 journalctl -u pbm-agent.service
 -- Logs begin at Tue 2026-01-22 09:31:34 JST. --
 Jan 22 15:59:14 : Started pbm-agent.
@@ -119,4 +119,4 @@ When a message `pbm agent is listening for the commands` is printed to the `pbm-
 
 ## Next steps
 
-[Make a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-physical.html)
+[Make a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-physical.md)

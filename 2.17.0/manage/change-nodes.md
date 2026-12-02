@@ -8,23 +8,23 @@ If you adjusted any of these configurations, here’s what you need to do to ens
 
 ## Add a new replica set member
 
-1. [Install Percona Backup for MongoDB](https://docs.percona.com/percona-backup-mongodb/2.17.0/installation.html) on a new `mongod` node
+1. [Install Percona Backup for MongoDB](https://docs.percona.com/percona-backup-mongodb/2.17.0/installation.md) on a new `mongod` node
 
 1. Add a new `mongod` node to a replica set
 
-1. [Set up and start](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/initial-setup.html) `pbm-agent` on a new node.
+1. [Set up and start](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/initial-setup.md) `pbm-agent` on a new node.
 
    Before doing so, you may see the following error in `pbm status` output on your running replica set: `rs202:30202 [S]: pbm-agent [v2.17.0] FAILED status: ERROR with lost agent, last heartbeat: 1748531485`. This is expected behavior.
 
-1. Adjust PBM configuration for [node priorities for backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-priority.html), [oplog slices](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.html#adjust-node-priority-for-oplog-slices) or [define custom paths to mongod binaries](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-physical.html#define-a-mongod-binary-location) to include the new node.
+1. Adjust PBM configuration for [node priorities for backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-priority.md), [oplog slices](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.md#adjust-node-priority-for-oplog-slices) or [define custom paths to mongod binaries](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-physical.md#define-a-mongod-binary-location) to include the new node.
 
 ## Remove a replica set member
 
-1. Edit the PBM configuration for [node priorities for backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-priority.html), [oplog slices](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.html#adjust-node-priority-for-oplog-slices) or [define custom paths to mongod binaries](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-physical.html#define-a-mongod-binary-location) to exclude the node you plan to remove.
+1. Edit the PBM configuration for [node priorities for backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-priority.md), [oplog slices](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.md#adjust-node-priority-for-oplog-slices) or [define custom paths to mongod binaries](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-physical.md#define-a-mongod-binary-location) to exclude the node you plan to remove.
 
 1. Stop `pbm-agent` on the node you plan to remove:
 
-   ```
+   ```bash
    sudo systemctl stop pbm-agent
    ```
 

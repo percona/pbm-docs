@@ -4,7 +4,7 @@
 
 ## Preconditions
 
-Run [`pbm status`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#pbm-status) or [`pbm list`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#pbm-list) commands to check that the full backup snapshot exists and there are oplog slices.
+Run [`pbm status`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#pbm-status) or [`pbm list`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#pbm-list) commands to check that the full backup snapshot exists and there are oplog slices.
 
 ## Before you start
 
@@ -13,17 +13,17 @@ Before restoring, prepare the cluster to prevent sharding metadata changes and e
 1. Stop the balancer and `mongos` nodes.
 1. Make sure no writes are made to the database during restore.
 
-If your backup includes time series collections, refer to [Restore time series collections](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore.html#restore-time-series-collections) before you start. Collections with expiration need extra steps.
+If your backup includes time series collections, refer to [Restore time series collections](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore.md#restore-time-series-collections) before you start. Collections with expiration need extra steps.
 
 ## Procedure
 
-Run [`pbm restore`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#pbm-restore) and specify the timestamp from the valid range:
+Run [`pbm restore`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#pbm-restore) and specify the timestamp from the valid range:
 
-```
+```bash
 pbm restore --time="2022-12-14T14:27:04"
 ```
 
-Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.html)
+Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.md)
 
 Before a restore operation is executed you have to confirm the action (to bypass it, add the `-y` or `--yes` flag).
 
@@ -31,7 +31,7 @@ The timestamp you specify for the restore must be within the time ranges in the 
 
 To illustrate this behavior, let’s use the following `pbm list` output as the example.
 
-```
+```text
 $ pbm list    
 
   2025-03-04T13:00:58Z [restore_to_time: 2025-03-04T13:01:23]
@@ -52,7 +52,7 @@ If you [select a backup snapshot for the restore with the `–-base-snapshot` op
 
 See also
 
-[Restore a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore.html)
+[Restore a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore.md)
 
 ### Post-restore steps
 
@@ -60,13 +60,13 @@ A restore operation changes the time line of oplog events. Therefore, all oplog 
 
 1. Make a new backup to serve as the starting point for oplog updates:
 
-   ```
+   ```bash
    pbm backup
    ```
 
 1. Re-enable point-in-time recovery to resume saving oplog slices:
 
-   ```
+   ```bash
    pbm config --set pitr.enabled=true
    ```
 
@@ -78,5 +78,5 @@ To restore from any backup snapshot, Percona Backup for MongoDB requires continu
 
 ## Useful links
 
-- [Restore a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore.html)
-- [Replay oplog from arbitrary start time](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/oplog-replay.html)
+- [Restore a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore.md)
+- [Replay oplog from arbitrary start time](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/oplog-replay.md)

@@ -12,11 +12,11 @@ By default, Docker will pull the image from Docker Hub if it is not available lo
 
 ## Prerequisites
 
-- You need to deploy MongoDB or Percona Server for MongoDB. See [what MongoDB deployments are supported](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/deployments.html).
-- [Create the pbm user](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/configure-authentication.html#create-the-pbm-user) in your deployment. You will need this user credentials to start Percona Backup for MongoDB container.
+- You need to deploy MongoDB or Percona Server for MongoDB. See [what MongoDB deployments are supported](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/deployments.md).
+- [Create the pbm user](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/configure-authentication.md#create-the-pbm-user) in your deployment. You will need this user credentials to start Percona Backup for MongoDB container.
 - For physical backups, make sure to use a container that includes both the `mongod` binary as well as the PBM files. Here is an example Dockerfile:
 
-```
+```bash
 FROM percona/percona-server-mongodb:latest AS mdb
 FROM percona/percona-backup-mongodb:latest AS pbm 
 
@@ -34,14 +34,14 @@ COPY --from=pbm /usr/bin/pbm* /usr/bin/
 
 Start Percona Backup for MongoDB container with the following command:
 
-```
+```bash
 docker run --name <container-name> -e PBM_MONGODB_URI="mongodb://<PBM_USER>:<PBM_USER_PASSWORD>@<HOST>:<PORT>" -d percona/percona-backup-mongodb:<tag>
 ```
 
 Where:
 
 - `container-name` is the name you want to assign to your container.
-- `PBM_MONGODB_URI` is a [MongoDB Connection URI](https://docs.mongodb.com/manual/reference/connection-string/) string used to connect to MongoDB nodes. See the [Initial setup](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/initial-setup.html) how to create the PBM user.
+- `PBM_MONGODB_URI` is a [MongoDB Connection URI](https://docs.mongodb.com/manual/reference/connection-string/) string used to connect to MongoDB nodes. See the [Initial setup](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/initial-setup.md) how to create the PBM user.
 - `tag` is the tag specifying the version you need. For example, `2.17.0`. Docker identifies the architecture (x86_64 or ARM64) and pulls the respective image. See the [full list of tags](https://hub.docker.com/r/perconalab/percona-backup-mongodb/tags).
 
 Note that every MongoDB node (including replica set secondary members and config server replica set nodes) requires a separate instance of Percona Backup for MongoDB. Thus, a typical, 3-node MongoDB replica set requires three instances of Percona Backup for MongoDB.
@@ -52,19 +52,19 @@ Percona Backup for MongoDB requires the remote storage where to store data. Use 
 
 1. Start a Bash session:
 
-   ```
+   ```bash
    docker exec -it <container-name> bash
    ```
 
 1. Create a YAML configuration file:
 
-   ```
+   ```bash
    vi /tmp/pbm_config.yaml
    ```
 
-1. Specify remote storage parameters in the config file. The following example is for S3-compatible backup storage. Check what [other storages are supported](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/storage-configuration.html):
+1. Specify remote storage parameters in the config file. The following example is for S3-compatible backup storage. Check what [other storages are supported](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/storage-configuration.md):
 
-   ```
+   ```yaml
    storage:
        type: s3
        s3:
@@ -77,7 +77,7 @@ Percona Backup for MongoDB requires the remote storage where to store data. Use 
 
 1. Upload the config file:
 
-   ```
+   ```bash
    pbm config --file /tmp/pbm_config.yaml
    ```
 
@@ -89,7 +89,7 @@ Percona Backup for MongoDB command line utility (`pbm`) provides the set of comm
 
 For example, to start a backup, use the following command:
 
-```
+```bash
 docker exec -it <container-name> pbm backup
 ```
 
@@ -99,4 +99,4 @@ In the same way you can run other pbm commands. Find the full list of available 
 
 ## Next steps
 
-[List backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/list-backup.html)
+[List backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/list-backup.md)

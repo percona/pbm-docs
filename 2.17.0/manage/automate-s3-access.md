@@ -12,7 +12,7 @@ You can configure Percona Backup for MongoDB to assume an IAM role. To make this
 
    For example, if your target role is `arn:aws:iam::TARGET_ACCOUNT_ID:role/pbm-target-role`, create a policy with the following content and attach it to your EC2 instance role:
 
-   ```
+   ```json
    {
        "Version": "2012-10-17",
        "Statement": [
@@ -33,7 +33,7 @@ You can configure Percona Backup for MongoDB to assume an IAM role. To make this
 
      For example, if your EC2 instance role is `arn:aws:iam::EC2_ACCOUNT_ID:role/pbm-target-role`, use the following trust policy for your target role:
 
-     ```
+     ```json
      {
          "Version": "2012-10-17",
          "Statement": [
@@ -54,7 +54,7 @@ You can configure Percona Backup for MongoDB to assume an IAM role. To make this
 
      Here is an example policy that grants the required permissions. Attach it to your target role:
 
-     ```
+     ```json
      {
          "Version": "2012-10-17",
          "Statement": [
@@ -81,14 +81,14 @@ You can configure Percona Backup for MongoDB to assume an IAM role. To make this
 
 1. Set the `AWS_ROLE_ARN` environment variable to the ARN of the target role in the environment where you start the `pbm-agent` process. You can also set `AWS_SESSION_NAME` (optional, but recommended for audit trails).
 
-   ```
+   ```bash
    export AWS_ROLE_ARN=arn:aws:iam::ACCOUNT_ID:role/pbm-target-role
    export AWS_SESSION_NAME=pbm-session-$(hostname)
    ```
 
-1. In the [PBM in a config file](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/backup-storage.html) provide remote storage information, but leave the `s3.credentials` section empty. PBM will use the assumed role’s credentials.
+1. In the [PBM in a config file](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/backup-storage.md) provide remote storage information, but leave the `s3.credentials` section empty. PBM will use the assumed role’s credentials.
 
-   ```
+   ```yaml
    storage:
      type: s3
      s3:
@@ -120,13 +120,13 @@ IRSA requires an OpenID Connect (OIDC) provider to be associated with your clust
 
 First, check if you already have an OIDC provider. Replace `<cluster_name>` with your EKS cluster’s name.
 
-```
+```bash
 aws eks describe-cluster --name <cluster_name> --query "cluster.identity.oidc.issuer" --output text
 ```
 
 If the command returns a URL, your OIDC provider is already set up. If not, create one using `eksctl`. Replace `<region>` and `<cluster-name>` with your cluster’s region and name.
 
-```
+```bash
 eksctl utils associate-iam-oidc-provider --region <region> --cluster <cluster-name> --approve
 ```
 
@@ -136,7 +136,7 @@ This policy defines the permissions that PBM needs to access your S3 bucket.
 
 Create a JSON file (e.g., `pbm-s3-policy.json`) with the following content. Remember to replace `your-pbm-bucket` with your actual bucket name.
 
-```
+```json
 {
     "Version": "2012-10-17",
     "Statement": [
@@ -161,7 +161,7 @@ Create a JSON file (e.g., `pbm-s3-policy.json`) with the following content. Reme
 
 Now, create the IAM policy using the AWS CLI.
 
-```
+```bash
 aws iam create-policy --policy-name pbm-s3-access-policy --policy-document file://pbm-s3-policy.json
 ```
 
@@ -171,7 +171,7 @@ This role will be assumed by the Kubernetes service account used by your PBM pod
 
 First, create a trust policy JSON file (e.g., `pbm-trust-policy.json`). This policy allows your Kubernetes service account to assume the role. Replace `<account-id>`, `<region>`, and `<oidc-id>` with your AWS account ID, EKS cluster region, and the OIDC ID from step 1.
 
-```
+```json
 {
   "Version": "2012-10-17",
   "Statement": [
@@ -196,7 +196,7 @@ First, create a trust policy JSON file (e.g., `pbm-trust-policy.json`). This pol
 
 Create the IAM role:
 
-```
+```bash
 aws iam create-role --role-name pbm-s3-access-role --assume-role-policy-document file://pbm-trust-policy.json
 ```
 
@@ -204,7 +204,7 @@ aws iam create-role --role-name pbm-s3-access-role --assume-role-policy-document
 
 Attach the S3 access policy you created in step 2 to the role you created in step 3. Replace `<account-id>` with your AWS account ID.
 
-```
+```bash
 aws iam attach-role-policy --role-name pbm-s3-access-role --policy-arn arn:aws:iam::<account-id>:policy/pbm-s3-access-policy
 ```
 
@@ -214,13 +214,13 @@ Now, you need to associate the IAM role with the Kubernetes service account that
 
 First, get the ARN of the role you created:
 
-```
+```bash
 aws iam get-role --role-name pbm-s3-access-role --query "Role.Arn" --output text
 ```
 
 Then, annotate the service account. Replace `<namespace>`, `<service-account-name>`, and `<role_arn>` with the correct values.
 
-```
+```bash
 kubectl annotate serviceaccount <service-account-name> -n <namespace> \
     eks.amazonaws.com/role-arn="<role_arn>"
 ```
@@ -233,7 +233,7 @@ Finally, configure your PBM storage to use S3, but do not provide any credential
 
 Your storage configuration should look like this:
 
-```
+```yaml
 storage:
   type: s3
   s3:

@@ -2,13 +2,13 @@
 
 # View restore progress
 
-Version added: [2.0.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.0.0.html)
+Version added: [2.0.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.0.0.md)
 
 You can track the status of both physical and logical restores. This gives you a clear understanding of the restore progress so that you can react accordingly.
 
-To view the restore status, run the `pbm describe-restore` command and specify the restore name. To track a physical restore progress, specify the path to the Percona Backup for MongoDB (PBM) configuration file. Since `mongod` nodes are shut down during a physical restore, Percona Backup for MongoDB uses the configuration file to read the restore status on storage. PBM stores the restore metadata only in the main storage when [multiple backup storages](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.html) are configured.
+To view the restore status, run the `pbm describe-restore` command and specify the restore name. To track a physical restore progress, specify the path to the Percona Backup for MongoDB (PBM) configuration file. Since `mongod` nodes are shut down during a physical restore, Percona Backup for MongoDB uses the configuration file to read the restore status on storage. PBM stores the restore metadata only in the main storage when [multiple backup storages](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.md) are configured.
 
-```
+```bash
 pbm describe-restore 2022-08-15T11:14:55.683148162Z -c pbm_config.yaml
 ```
 
@@ -30,4 +30,4 @@ For physical backups only, the following additional information is provided:
 - Restore status on the node
 - Last transition time
 
-Check the [pbm describe-restore](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#output_1) for the full list of fields and their description.
+Check the [pbm describe-restore](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#output_1) for the full list of fields and their description.

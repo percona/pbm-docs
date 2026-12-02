@@ -4,7 +4,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="documentation">
+        <meta name="description" content="Percona Backup for MongoDB, an open source tool for consistent backups and point-in-time restores of MongoDB sharded clusters and replica sets, with installation, configuration and command reference">
       
       
         <meta name="author" content="Percona LLC">
@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/configuration-options.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/configuration-options.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/configuration-options.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -8940,7 +8940,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <em>Required</em>:     YES   </p>
 <p>Remote backup storage type. Supported values: <code>s3</code>, <code>minio</code>, <code>gcs</code>, <code>filesystem</code>, <code>azure</code>, <code>oci</code>, <code>oss</code>.</p>
 <h2 id="aws-s3-storage-options">AWS S3 storage options<a data-markdown-ignore class="headerlink" href="#aws-s3-storage-options" title="Permanent link">¶</a></h2>
-<div class="highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3</span>
 <span class="w">  </span><span class="nt">s3</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;string&gt;</span>
@@ -9085,14 +9085,14 @@ Use the <a href="https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_reg
 </table>
 <p><code>RequestEventMessage</code> and <code>ResponseEventMessage</code> are also unsupported. Use the supported values listed above.</p>
 <p>PBM rejects unsupported values when you apply a configuration file or set this option with <code>pbm config --set</code>. An existing unsupported value also prevents storage initialization. For example, <code>LogDebug</code> produces an error containing:</p>
-<div class="highlight"><pre><span></span><code>unsupported S3 client debug log level "LogDebug"
+<div class="language-text highlight"><pre><span></span><code>unsupported S3 client debug log level "LogDebug"
 </code></pre></div>
 <p>To replace <code>LogDebug</code> with request and response logging, run:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>storage.s3.debugLogLevels<span class="o">=</span><span class="s2">"Request,Response"</span>
+<div class="language-sh highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>storage.s3.debugLogLevels<span class="o">=</span><span class="s2">"Request,Response"</span>
 </code></pre></div>
 <h4 id="example">Example<a data-markdown-ignore class="headerlink" href="#example" title="Permanent link">¶</a></h4>
 <p>The following example logs request and response bodies when troubleshooting AWS S3 communication:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3</span>
 <span class="w">  </span><span class="nt">s3</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">debugLogLevels</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RequestWithBody, ResponseWithBody</span>
@@ -9148,7 +9148,7 @@ Use the <a href="https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_reg
 <p>The maximum file size to be stored on the backup storage. If the file to upload exceeds this limit, PBM splits it in pieces, each of which falls within the limit. Read more about <a href="../features/split-merge-backup.html">Managing large backup files</a>.</p>
 <h2 id="minio-type-storage-options">MinIO type storage options<a data-markdown-ignore class="headerlink" href="#minio-type-storage-options" title="Permanent link">¶</a></h2>
 <p>You can use this storage type for other S3-compatible storage services</p>
-<div class="highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">minio</span>
 <span class="w">  </span><span class="nt">minio</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;string&gt;</span>
@@ -9244,7 +9244,7 @@ Use the <a href="https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_reg
 <em>Required</em>: NO</p>
 <p>If set to <code>true</code>, outputs all http communication trace in PBM log. Default: false.</p>
 <h2 id="gcs-type-storage-options">GCS type storage options<a data-markdown-ignore class="headerlink" href="#gcs-type-storage-options" title="Permanent link">¶</a></h2>
-<div class="highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gcs</span>
 <span class="w"> </span><span class="nt">gcs</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pbm-testing</span>
@@ -9331,7 +9331,7 @@ Use the <a href="https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_reg
 <em>Default</em>: 5018</p>
 <p>The maximum file size to be stored on the backup storage. If the file to upload exceeds this limit, PBM splits it in pieces, each of which falls within the defined limit. Read more about <a href="../features/split-merge-backup.html">Managing large backup files</a>.</p>
 <h2 id="filesystem-storage-options">Filesystem storage options<a data-markdown-ignore class="headerlink" href="#filesystem-storage-options" title="Permanent link">¶</a></h2>
-<div class="highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">filesystem</span>
 <span class="w">  </span><span class="nt">filesystem</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;string&gt;</span>
@@ -9347,7 +9347,7 @@ Use the <a href="https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_reg
 <em>Default</em>: 5018</p>
 <p>The maximum file size to be stored on the backup storage. If the file to upload exceeds this limit, PBM splits it in pieces, each of which falls within the defined limit. Read more about <a href="../features/split-merge-backup.html">Managing large backup files</a>.</p>
 <h2 id="microsoft-azure-blob-storage-options">Microsoft Azure Blob storage options<a data-markdown-ignore class="headerlink" href="#microsoft-azure-blob-storage-options" title="Permanent link">¶</a></h2>
-<div class="highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">azure</span>
 <span class="w">  </span><span class="nt">azure</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">account</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;string&gt;</span>
@@ -9407,7 +9407,7 @@ Use the <a href="https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_reg
 <em>Default</em>: 60s</p>
 <p>The maximum time to wait before the next retry, specified as a <code>time.Duration</code>. Units like ms, s, etc., are supported. Defaults to nanoseconds if no unit is provided.</p>
 <h2 id="oci-object-storage-options">OCI Object Storage options<a data-markdown-ignore class="headerlink" href="#oci-object-storage-options" title="Permanent link">¶</a></h2>
-<div class="highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">oci</span>
 <span class="w">  </span><span class="nt">oci</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;string&gt;</span>
@@ -9471,7 +9471,7 @@ Use the <a href="https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_reg
 <em>Required</em>: NO</p>
 <p>Base64-encoded 256-bit key for SSE-C encryption. Do not set this together with <code>storage.oci.serverSideEncryption.kmsKeyID</code>.</p>
 <h2 id="alibaba-cloud-oss-storage-options">Alibaba Cloud OSS storage options<a data-markdown-ignore class="headerlink" href="#alibaba-cloud-oss-storage-options" title="Permanent link">¶</a></h2>
-<div class="highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">oss</span>
 <span class="w">  </span><span class="nt">oss</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;string&gt;</span>
@@ -9690,8 +9690,6 @@ Use the <a href="https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_reg
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

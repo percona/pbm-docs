@@ -2,9 +2,9 @@
 
 # Logging options
 
-The following options are for the pbm-agent configuration. Read more about it in the [Start pbm-agent using the configuration file](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/start-agent-with-config.html) chapter.
+The following options are for the pbm-agent configuration. Read more about it in the [Start pbm-agent using the configuration file](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/start-agent-with-config.md) chapter.
 
-```
+```yaml
 log:
   path: "/var/log/pbm.json"
   level: "info"

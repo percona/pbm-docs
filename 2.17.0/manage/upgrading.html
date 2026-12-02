@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/upgrading.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/upgrading.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/upgrading.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6553,7 +6553,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 <li>
 <p>Enable the repository</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>percona-release<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>pbm<span class="w"> </span>release
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>percona-release<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>pbm<span class="w"> </span>release
 </code></pre></div>
 </li>
 </ol>
@@ -6566,17 +6566,17 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Stop <code>pbm-agent</code></p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>pbm-agent
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>pbm-agent
 </code></pre></div>
 </li>
 <li>
 <p>Install new packages</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>percona-backup-mongodb
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>percona-backup-mongodb
 </code></pre></div>
 </li>
 <li>
 <p>Reload the <code>systemd</code> process</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
 </code></pre></div>
 </li>
 <li>
@@ -6585,7 +6585,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 <li>
 <p>Start <code>pbm-agent</code></p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>pbm-agent
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>pbm-agent
 </code></pre></div>
 </li>
 </ol>
@@ -6595,12 +6595,12 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Stop <code>pbm-agent</code></p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>pbm-agent
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>pbm-agent
 </code></pre></div>
 </li>
 <li>
 <p>Install new packages</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>percona-backup-mongodb
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>percona-backup-mongodb
 </code></pre></div>
 </li>
 <li>
@@ -6608,7 +6608,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 </ol>
 <p>Starting from v1.7.0, reload the <code>systemd</code> process to update the unit file with the following command:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
 </code></pre></div>
 <ol>
 <li>
@@ -6617,7 +6617,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 <li>
 <p>Start <code>pbm-agent</code></p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>pbm-agent
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>pbm-agent
 </code></pre></div>
 </li>
 </ol>
@@ -6632,11 +6632,11 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>List available versions</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt-cache<span class="w"> </span>madison<span class="w"> </span>percona-backup-mongodb
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>apt-cache<span class="w"> </span>madison<span class="w"> </span>percona-backup-mongodb
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>percona-backup-mongodb | 2.8.0-1.stretch | http://repo.percona.com/tools/apt stretch/main amd64 Packages
+<div class="language-text no-copy highlight"><pre><span></span><code>percona-backup-mongodb | 2.8.0-1.stretch | http://repo.percona.com/tools/apt stretch/main amd64 Packages
 percona-backup-mongodb | 2.7.0-1.stretch | http://repo.percona.com/tools/apt stretch/main amd64 Packages
 percona-backup-mongodb | 2.6.0-1.stretch | http://repo.percona.com/tools/apt stretch/main amd64 Packages
 percona-backup-mongodb | 2.5.0-1.stretch | http://repo.percona.com/tools/apt stretch/main amd64 Packages
@@ -6645,13 +6645,13 @@ percona-backup-mongodb | 2.5.0-1.stretch | http://repo.percona.com/tools/apt str
 </li>
 <li>
 <p>Stop <code>pbm-agent</code></p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>pbm-agent
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>pbm-agent
 </code></pre></div>
 </li>
 <li>
 <p>Install packages</p>
 <p>Install a specific version packages. For example, to upgrade to Percona Backup for MongoDB 1.7.0, run the following command:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>percona-backup-mongodb<span class="o">=</span><span class="m">1</span>.7.0-1.stretch
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>percona-backup-mongodb<span class="o">=</span><span class="m">1</span>.7.0-1.stretch
 </code></pre></div>
 </li>
 <li>
@@ -6662,7 +6662,7 @@ percona-backup-mongodb | 2.5.0-1.stretch | http://repo.percona.com/tools/apt str
 <ol>
 <li>
 <p>Start <code>pbm-agent</code></p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>pbm-agent
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>pbm-agent
 </code></pre></div>
 </li>
 </ol>
@@ -6672,11 +6672,11 @@ percona-backup-mongodb | 2.5.0-1.stretch | http://repo.percona.com/tools/apt str
 <ol>
 <li>
 <p>List available versions</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>yum<span class="w"> </span>list<span class="w"> </span>percona-backup-mongodb<span class="w"> </span>--showduplicates
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>yum<span class="w"> </span>list<span class="w"> </span>percona-backup-mongodb<span class="w"> </span>--showduplicates
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Available Packages
+<div class="language-text no-copy highlight"><pre><span></span><code>Available Packages
 percona-backup-mongodb.x86_64    1.8-1.el7            pbm-release-x86_64
 percona-backup-mongodb.x86_64    1.8.0-1.el7          pbm-release-x86_64
 percona-backup-mongodb.x86_64    1.7.0-1.el7          pbm-release-x86_64
@@ -6688,13 +6688,13 @@ percona-backup-mongodb.x86_64    1.5.0-1.el7          pbm-release-x86_64
 </li>
 <li>
 <p>Stop <code>pbm-agent</code></p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>pbm-agent
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>pbm-agent
 </code></pre></div>
 </li>
 <li>
 <p>Install packages</p>
 <p>Install a specific version packages. For example, to upgrade to Percona Backup for MongoDB 1.7.1, run the following command:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>percona-backup-mongodb-1.7.1-1.el7
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>percona-backup-mongodb-1.7.1-1.el7
 </code></pre></div>
 </li>
 <li>
@@ -6703,7 +6703,7 @@ percona-backup-mongodb.x86_64    1.5.0-1.el7          pbm-release-x86_64
 </li>
 <li>
 <p>Start <code>pbm-agent</code></p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>pbm-agent
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>pbm-agent
 </code></pre></div>
 </li>
 </ol>
@@ -6820,8 +6820,6 @@ percona-backup-mongodb.x86_64    1.5.0-1.el7          pbm-release-x86_64
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

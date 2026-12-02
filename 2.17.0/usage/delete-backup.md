@@ -2,13 +2,13 @@
 
 # Delete backups
 
-Use [`pbm delete-backup`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#pbm-delete-backup) to delete backup snapshots and [`pbm delete-pitr`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#pbm-delete-pitr) to delete point-in-time recovery oplog slices. Use the `pbm cleanup --older-than` command to [automate backup storage cleanup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/schedule-backup.html#backup-storage-cleanup).
+Use [`pbm delete-backup`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#pbm-delete-backup) to delete backup snapshots and [`pbm delete-pitr`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#pbm-delete-pitr) to delete point-in-time recovery oplog slices. Use the `pbm cleanup --older-than` command to [automate backup storage cleanup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/schedule-backup.md#backup-storage-cleanup).
 
 ## Delete outdated data
 
-Version added: [2.1.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.1.0.html)
+Version added: [2.1.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.1.0.md)
 
-You can use the `pbm cleanup --older-than` command to delete both outdated backup snapshots and point-in-time recovery oplog slices. This simplifies the [automation of the backup rotation](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/schedule-backup.html#backup-storage-cleanup).
+You can use the `pbm cleanup --older-than` command to delete both outdated backup snapshots and point-in-time recovery oplog slices. This simplifies the [automation of the backup rotation](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/schedule-backup.md#backup-storage-cleanup).
 
 The timestamp you specify for the `--older-than` flag must be in the following format:
 
@@ -18,15 +18,15 @@ The timestamp you specify for the `--older-than` flag must be in the following f
 
 Before the execution of the cleanup, you are asked to confirm the action. Then, you can see backup and oplog slices to be deleted.
 
-```
+```bash
 pbm cleanup --older-than="2023-04-20"
 ```
 
 You can bypass the confirmation prompt by adding the `-y` or `--yes` flag.
 
-Starting with version 2.13.0, you can clean up backups from [external storages](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.html) by specifying the `--profile` flag:
+Starting with version 2.13.0, you can clean up backups from [external storages](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.md) by specifying the `--profile` flag:
 
-```
+```bash
 pbm cleanup --older-than 30d --profile=minio
 ```
 
@@ -44,7 +44,7 @@ Here’s how the cleanup works:
 
   For example, you have the following list of backups:
 
-  ```
+  ```bash
   Snapshots:
       2023-04-14T19:34:52Z 520.86MB <incremental> [restore_to_time: 2023-04-14T19:34:54Z]
       2023-04-14T08:12:50Z 576.63MB <incremental, base> [restore_to_time: 2023-04-14T08:12:52Z]
@@ -55,7 +55,7 @@ Here’s how the cleanup works:
 
   You wish to delete all backups that are older than 2023-04-14T15:00:00
 
-  ```
+  ```bash
   pbm cleanup --older-than="2023-04-14T15:00:00"
   ```
 
@@ -63,7 +63,7 @@ Here’s how the cleanup works:
 
   Sample output
 
-  ```
+  ```text
   S3 us-east-1 s3://http://192.168.56.1:9000/bcp/pbme2etest
     Snapshots:
       2023-04-14T19:34:52Z 520.86MB <incremental> [restore_to_time: 2023-04-14T19:34:54Z]
@@ -76,7 +76,7 @@ Here’s how the cleanup works:
 
   To illustrate, let’s say you have the following backup list:
 
-  ```
+  ```text
   Snapshots:
       2023-04-13T13:26:58Z 147.29MB <logical> [restore_to_time: 2023-04-13T13:27:15Z]
       2023-04-13T10:12:08Z 147.29MB <logical> [restore_to_time: 2023-04-13T10:12:27Z]
@@ -91,7 +91,7 @@ Here’s how the cleanup works:
 
   Sample output:
 
-  ```
+  ```text
   Snapshots:
       2023-04-13T13:26:58Z 147.29MB <logical> [restore_to_time: 2023-04-13T13:27:15Z]
       2023-04-13T10:12:08Z 147.29MB <logical> [restore_to_time: 2023-04-13T10:12:27Z]
@@ -106,11 +106,11 @@ Here’s how the cleanup works:
 
 ### Considerations
 
-1. You can only delete a backup that is not running (has the “done” or the “error” state). To check the backup state, run the [`pbm status`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#pbm-status) command.
+1. You can only delete a backup that is not running (has the “done” or the “error” state). To check the backup state, run the [`pbm status`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#pbm-status) command.
 
 1. You can only delete the whole incremental backup chain, not a single increment. When you specify the increment name of the timestamp for a single increment, the backup deletion fails.
 
-1. To ensure oplog continuity for [point-in-time restore](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-tutorial.html), the `pbm delete-backup` command deletes any backup(s) except the following:
+1. To ensure oplog continuity for [point-in-time restore](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-tutorial.md), the `pbm delete-backup` command deletes any backup(s) except the following:
 
    **Version 2.4.0 and higher**
 
@@ -123,7 +123,7 @@ Here’s how the cleanup works:
 
    To illustrate this, let’s take the following `pbm list` output:
 
-   ```
+   ```bash
    Backup snapshots:
      2022-10-05T14:13:50Z <logical> [restore_to_time: 2022-10-05T14:13:55Z]
      2022-10-06T14:52:42Z <logical> [restore_to_time: 2022-10-06T14:52:47Z]
@@ -138,7 +138,7 @@ Here’s how the cleanup works:
    - `2022-10-05T14:13:50Z` because it is the base for recovery to any point in time from the PITR time range `2022-10-05T14:13:56Z - 2022-10-05T18:52:21Z`
    - `2022-10-07T14:57:17Z` because PITR is enabled and there are no oplog slices following it yet.
 
-1. Starting with version [2.4.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.4.0.html), you can delete any backup snapshot regardless the point-in-time recovery slices deriving from it. Such slices are then marked as “no base backup” in the `pbm status` output. However, at least one valid base backup must remain to ensure point-in-time recovery.
+1. Starting with version [2.4.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.4.0.md), you can delete any backup snapshot regardless the point-in-time recovery slices deriving from it. Such slices are then marked as “no base backup” in the `pbm status` output. However, at least one valid base backup must remain to ensure point-in-time recovery.
 
 Such a backup is the valid base for point-in-time recovery if:
 
@@ -147,13 +147,13 @@ Such a backup is the valid base for point-in-time recovery if:
 
 ### Behavior
 
-You can delete either a specified backup snapshot or all backup snapshots older than the specified time. Starting with version 2.0.0, you can also delete [selective backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/selective-backup.html). Starting with version 2.13.0, you can delete backup snapshots older than the specified time from external storages.
+You can delete either a specified backup snapshot or all backup snapshots older than the specified time. Starting with version 2.0.0, you can also delete [selective backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/selective-backup.md). Starting with version 2.13.0, you can delete backup snapshots older than the specified time from external storages.
 
 **Specified backup**
 
 To delete a backup, specify the `<backup_name>` as an argument.
 
-```
+```bash
 pbm delete-backup <backup_name>
 ```
 
@@ -161,7 +161,7 @@ Before a delete operation is executed you have to confirm the action (to bypass 
 
 **Backups older than the specified time**
 
-To delete backups that were created before the specified time, pass the `--older-than` flag to the `pbm delete-backup` command. Include the `--profile` flag to delete backups from an [external storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.html).
+To delete backups that were created before the specified time, pass the `--older-than` flag to the `pbm delete-backup` command. Include the `--profile` flag to delete backups from an [external storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.md).
 
 Specify the timestamp as an argument for `pbm delete-backup` in the following format:
 
@@ -172,13 +172,13 @@ Specify the timestamp as an argument for `pbm delete-backup` in the following fo
 
 View backups:
 
-```
+```bash
 pbm list
 ```
 
 Sample output
 
-```
+```text
 Backup snapshots:
   2021-04-20T20:55:42Z
   2021-04-20T23:47:34Z
@@ -188,24 +188,24 @@ Backup snapshots:
 
 Delete backups created before the specified timestamp
 
-```
+```bash
 pbm delete-backup -f --older-than 2021-04-21
 ```
 
 Sample output
 
-```
+```text
 Backup snapshots:
   2021-04-21T02:16:33Z
 ```
 
 To delete backups created before the specified time from external storages, use the `--older-than` and the `--profile` flags:
 
-```
+```bash
 pbm delete-backup --older-than 30d --profile=minio
 ```
 
-Read more about deleting backups from external storages in the [Delete backups from external storages](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.html#delete-backups) section.
+Read more about deleting backups from external storages in the [Delete backups from external storages](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.md#delete-backups) section.
 
 **Specific types of backups**
 
@@ -217,7 +217,7 @@ Note that you must specify both flags to delete backups of the desired type.
 
 You have the following list of backups:
 
-```
+```text
 Backups:
   Snapshots:
     2024-02-26T10:11:05Z 905.92MB <physical> [restore_to_time: 2024-02-26T10:11:07Z]
@@ -232,13 +232,13 @@ Backups:
 
 You wish to delete all physical backups that are older than 10:00 a.m.
 
-```
+```bash
 pbm delete-backup --older-than="2024-02-26T10:00:00" -t physical
 ```
 
 There are two physical backup snapshots, but only `2024-02-26T09:56:18Z 961.68MB <physical> [restore_to_time: 2024-02-26T09:56:20Z]` snapshot passes in the specified timestamp. Therefore, PBM deletes this one only:
 
-```
+```text
 Snapshots:
  - "2024-02-26T09:56:18Z" [size: 961.68MB type: <physical>, restore time: 2024-02-26T09:56:20Z]
 Waiting for delete to be done .[done]
@@ -248,7 +248,7 @@ The resulting list of backups looks like this:
 
 Sample output
 
-```
+```text
 Backups:
   Snapshots:
     2024-02-26T10:11:05Z 905.92MB <physical> [restore_to_time: 2024-02-26T10:11:07Z]
@@ -262,7 +262,7 @@ Backups:
 
 To delete backups of the specified type from an external storage, add the `--profile` flag:
 
-```
+```bash
 pbm delete-backup --older-than="2024-02-26T10:00:00" -t physical  --profile=minio
 ```
 
@@ -272,13 +272,13 @@ You can delete oplog slices saved before the specified time or all slices altoge
 
 ### Behavior
 
-To view oplog slices, run the [`pbm list`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#pbm-list) command. If you have [deleted the snapshot](#delete-backup-snapshots) and want to delete the respective oplog slices, run the `pbm list --unbacked` command to view them.
+To view oplog slices, run the [`pbm list`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#pbm-list) command. If you have [deleted the snapshot](#delete-backup-snapshots) and want to delete the respective oplog slices, run the `pbm list --unbacked` command to view them.
 
 **Delete all oplog slices**
 
 Run the `pbm delete-pitr` and pass the `--all` flag:
 
-```
+```bash
 pbm delete-pitr --all
 ```
 
@@ -291,8 +291,8 @@ To delete slices that are made earlier than the specified time, run the `pbm del
 - `%Y-%M-%DT%H:%M:%S` (for example, 2021-07-20T10:01:18) or
 - `%Y-%M-%D` (2021-07-20).
 
-```
+```bash
 pbm delete-pitr --older-than 2021-07-20T10:01:18
 ```
 
-To enable [point-in-time recovery](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-tutorial.html) from the most recent backup snapshot, Percona Backup for MongoDB does not delete slices that were made after that snapshot. For example, if the most recent snapshot is `2021-07-20T07:05:23Z [restore_to_time: 2021-07-21T07:05:44]` and you specify the timestamp `2021-07-20T07:05:44`, Percona Backup for MongoDB deletes only slices that were made before `2021-07-20T07:05:23Z`.
+To enable [point-in-time recovery](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-tutorial.md) from the most recent backup snapshot, Percona Backup for MongoDB does not delete slices that were made after that snapshot. For example, if the most recent snapshot is `2021-07-20T07:05:23Z [restore_to_time: 2021-07-21T07:05:44]` and you specify the timestamp `2021-07-20T07:05:44`, Percona Backup for MongoDB deletes only slices that were made before `2021-07-20T07:05:23Z`.

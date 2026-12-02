@@ -4,7 +4,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="documentation">
+        <meta name="description" content="Percona Backup for MongoDB, an open source tool for consistent backups and point-in-time restores of MongoDB sharded clusters and replica sets, with installation, configuration and command reference">
       
       
         <meta name="author" content="Percona LLC">
@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-selective.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-selective.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-selective.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6614,10 +6614,10 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </div>
 <p>Before you start, read about <a href="../features/known-limitations.html#selective-backups-and-restores">selective backups known limitations</a>.</p>
 <p>To make a selective backup, run the pbm backup command and provide the value for the –ns flag in the format <database.collection>. The –ns flag value is case sensitive. For example, to back up the “Payments” collection, run the following command:</database.collection></p>
-<p></p><div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span>--ns<span class="o">=</span>customers.payments
+<p></p><div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span>--ns<span class="o">=</span>customers.payments
 </code></pre></div>
 To back up the <strong>Invoices</strong> database and all collections that it includes, run the <code>pbm backup</code> command as follows:<p></p>
-<p></p><div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span>--ns<span class="o">=</span>invoices.*
+<p></p><div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span>--ns<span class="o">=</span>invoices.*
 </code></pre></div>
 To back up multiple namespaces, specify them as a comma-separated list for the –ns flag: <code>&lt;db1.col1&gt;,&lt;db2.*&gt;,&lt;db3.*&gt;</code>. The number of namespaces to specify is unlimited.<p></p>
 <h2 id="selective-backup-with-users-and-roles">Selective backup with users and roles<a data-markdown-ignore class="headerlink" href="#selective-backup-with-users-and-roles" title="Permanent link">¶</a></h2>
@@ -6631,7 +6631,7 @@ To back up multiple namespaces, specify them as a comma-separated list for the �
 <p class="admonition-title">Warning</p>
 <p>Including users and roles (<code>--with-users-and-roles</code>) isn’t supported for collection-level backups (for example, <code>--ns="db.collection"</code>). To include users and roles, you must back up entire databases only, using <code>--ns="db.*"</code>. As a result, mixed patterns like <code>--ns="db1.*,db2.*,db3.col"</code> will fail because <code>db3.col</code> targets a single collection.</p>
 </div>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span>--ns<span class="o">=</span><span class="s2">"mydb.*"</span><span class="w"> </span>--with-users-and-roles
+<div class="language-sh highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span>--ns<span class="o">=</span><span class="s2">"mydb.*"</span><span class="w"> </span>--with-users-and-roles
 </code></pre></div>
 <p><strong>Where:</strong></p>
 <ul>
@@ -6767,8 +6767,6 @@ To back up multiple namespaces, specify them as a comma-separated list for the �
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

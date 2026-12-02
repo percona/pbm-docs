@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/details/oss.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/details/oss.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/details/oss.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6698,19 +6698,19 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li><a href="https://www.alibabacloud.com/help/en/oss/developer-reference/install-ossutil2#DAS">Install</a> and configure the Alibaba Cloud OSS client. After the installation, the <code>ossutil</code> command line tool is available for you.</li>
 <li>
 <p>Specify the region:</p>
-<div class="highlight"><pre><span></span><code>ossutil<span class="w"> </span>config
+<div class="language-bash highlight"><pre><span></span><code>ossutil<span class="w"> </span>config
 </code></pre></div>
 <p>Press Enter until you see the prompt <code>Please enter Region [cn-hangzhou]:</code> and specify the desired region.</p>
 </li>
 <li>
 <p>Create a bucket:</p>
-<div class="highlight"><pre><span></span><code>ossutil<span class="w"> </span>mb<span class="w"> </span>oss://your-bucket-name
+<div class="language-bash highlight"><pre><span></span><code>ossutil<span class="w"> </span>mb<span class="w"> </span>oss://your-bucket-name
 </code></pre></div>
 <p>Replace <code>your-bucket-name</code> with the desired name for your bucket.</p>
 </li>
 <li>
 <p>Verify that the bucket is created:</p>
-<div class="highlight"><pre><span></span><code>ossutil<span class="w"> </span>ls
+<div class="language-bash highlight"><pre><span></span><code>ossutil<span class="w"> </span>ls
 </code></pre></div>
 </li>
 </ol>
@@ -6735,7 +6735,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_2_1">using AccessKey pair</label><label for="__tabbed_2_2">using a RAM role</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">oss</span>
 <span class="nt">oss</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eu-central-1</span>
@@ -6747,7 +6747,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">oss</span>
 <span class="nt">oss</span><span class="p">:</span>
 <span class="w">   </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eu-central-1</span>
@@ -6806,7 +6806,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h4 id="using-oss-managed-encryption-keys-sse-oss">Using OSS-managed encryption keys (SSE-OSS)<a data-markdown-ignore class="headerlink" href="#using-oss-managed-encryption-keys-sse-oss" title="Permanent link">¶</a></h4>
 <p>Server-side encryption with OSS-managed keys (SSE-OSS) is the default encryption method for Alibaba Cloud OSS. Alibaba Cloud OSS automatically generates  encryption keys for each object. It also creates a master key to encrypt encryption keys. </p>
 <p>To configure PBM to use SSE-OSS, add the following options to the <code>oss</code> configuration block:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">serverSideEncryption</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">serverSideEncryption</span><span class="p">:</span>
 <span class="w">   </span><span class="nt">sseAlgorithm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AES256</span>
 </code></pre></div>
 <h4 id="using-customer-master-keys-managed-by-key-management-service-sse-kms">Using customer master keys managed by Key Management Service (SSE-KMS)<a data-markdown-ignore class="headerlink" href="#using-customer-master-keys-managed-by-key-management-service-sse-kms" title="Permanent link">¶</a></h4>
@@ -6817,7 +6817,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>generate your own customer master key using the KMS console. OSS uses this specified key to encrypt data.</li>
 </ul>
 <p>To configure PBM to use SSE-KMS, add the following options to the <code>oss</code> configuration block:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">serverSideEncryption</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">serverSideEncryption</span><span class="p">:</span>
 <span class="w">   </span><span class="nt">sseAlgorithm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">KMS</span>
 <span class="w">   </span><span class="nt">kmsMasterKeyID</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">your-kms-key-id</span><span class="w"> </span><span class="c1"># when using a custom KMS key</span>
 <span class="w">   </span><span class="nt">kmsDataEncryption</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AES256</span>
@@ -6825,7 +6825,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h3 id="upload-retries">Upload retries<a data-markdown-ignore class="headerlink" href="#upload-retries" title="Permanent link">¶</a></h3>
 <p>You can set up the number of attempts for Percona Backup for MongoDB to upload data to Alibaba Cloud OSS as well as the min and max time to wait for the next retry. </p>
 <p>Set the following options in Percona Backup for MongoDB configuration.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">retryer</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">retryer</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">maxAttempts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
 <span class="w">  </span><span class="nt">maxBackoff</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30</span>
 <span class="w">  </span><span class="nt">baseDelay</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30</span>
@@ -6940,8 +6940,6 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

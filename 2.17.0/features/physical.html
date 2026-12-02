@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/features/physical.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/features/physical.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/features/physical.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6750,13 +6750,13 @@ By default, PBM picks the node from where it made the incremental base backup wh
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Specify the following option in the PBM configuration file:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">restore</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">restore</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">fallbackEnabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <p>You can start the restore with a fallback directory directly using the <code>--fallback-enabled</code> flag:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>--time<span class="w"> </span>&lt;time&gt;<span class="w"> </span>--fallback-enabled<span class="o">=</span><span class="nb">true</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>--time<span class="w"> </span>&lt;time&gt;<span class="w"> </span>--fallback-enabled<span class="o">=</span><span class="nb">true</span>
 </code></pre></div>
 </div>
 </div>
@@ -6765,12 +6765,12 @@ By default, PBM picks the node from where it made the incremental base backup wh
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_2_1"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 3a2 2 0 0 1 2-2h9.982a2 2 0 0 1 1.414.586l4.018 4.018A2 2 0 0 1 21 7.018V21a2 2 0 0 1-2 2H4.75a.75.75 0 0 1 0-1.5H19a.5.5 0 0 0 .5-.5V8.5h-4a2 2 0 0 1-2-2v-4H5a.5.5 0 0 0-.5.5v6.25a.75.75 0 0 1-1.5 0Zm12-.5v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 0-.146-.336l-4.018-4.018A.5.5 0 0 0 15 2.5"></path><path d="M4.53 12.24a.75.75 0 0 1-.039 1.06l-2.639 2.45 2.64 2.45a.75.75 0 1 1-1.022 1.1l-3.23-3a.75.75 0 0 1 0-1.1l3.23-3a.75.75 0 0 1 1.06.04m3.979 1.06a.75.75 0 1 1 1.02-1.1l3.231 3a.75.75 0 0 1 0 1.1l-3.23 3a.75.75 0 1 1-1.021-1.1l2.639-2.45-2.64-2.45Z"></path></svg></span> Configuration file</label><label for="__tabbed_2_2"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 19V7H4v12zm0-16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-7 14v-2h5v2zm-3.42-4L5.57 9H8.4l3.3 3.3c.39.39.39 1.03 0 1.42L8.42 17H5.59z"></path></svg></span> Command line</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="nt">restore</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">restore</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">allowPartlyDone</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>--time<span class="w"> </span>&lt;time&gt;<span class="w"> </span>--fallback-enabled<span class="o">=</span><span class="nb">true</span><span class="w"> </span>--allow-partly-done<span class="o">=</span><span class="nb">true</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>--time<span class="w"> </span>&lt;time&gt;<span class="w"> </span>--fallback-enabled<span class="o">=</span><span class="nb">true</span><span class="w"> </span>--allow-partly-done<span class="o">=</span><span class="nb">true</span>
 </code></pre></div>
 </div>
 </div>
@@ -6898,8 +6898,6 @@ By default, PBM picks the node from where it made the incremental base backup wh
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

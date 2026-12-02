@@ -4,7 +4,7 @@
 
 Percona Backup for MongoDB (PBM) works with both AWS S3 and other S3-compatible storage services. We test S3-compatible storage services with PBM using [MinIO](https://min.io/) .
 
-This document provides an overview of MinIO as the closest S3-compatible storage. To use the native AWS S3 service, see [AWS S3 storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/s3-storage.html).
+This document provides an overview of MinIO as the closest S3-compatible storage. To use the native AWS S3 service, see [AWS S3 storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/s3-storage.md).
 
 [Configuration example](#configuration-example)
 
@@ -27,23 +27,23 @@ To create a bucket, do the following.
 
 1. Configure the `mc` command line tool with a MinIO Server
 
-   ```
+   ```bash
    mc alias set myminio http://127.0.0.1:9000 MINIO_ACCESS_KEY MINIO_SECRET_KEY
    ```
 
 1. Create a bucket
 
-   ```
+   ```bash
    mc mb myminio/my-minio-bucket
    ```
 
 1. Verify the bucket creation
 
-   ```
+   ```bash
    mc ls myminio
    ```
 
-After the bucket is created, apply the proper [permissions for PBM to use the bucket](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/storage-configuration.html#permissions-setup).
+After the bucket is created, apply the proper [permissions for PBM to use the bucket](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/storage-configuration.md#permissions-setup).
 
 ## Configuration example
 
@@ -53,7 +53,7 @@ Percona Backup for MongoDB (PBM) needs its own dedicated S3 bucket exclusively f
 
 This is the example for the basic configuration of MinIO and other S3-compatible storage services in Percona Backup for MongoDB. You can find [the configuration file template](https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields.
 
-```
+```yaml
 storage:
   type: minio
   minio:
@@ -65,7 +65,7 @@ storage:
       secret-access-key: <your-secret-key-here>
 ```
 
-For the description of configuration options, see [Configuration file options](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/configuration-options.html).
+For the description of configuration options, see [Configuration file options](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/configuration-options.md).
 
 ## Fine-tune storage configuration
 
@@ -74,7 +74,7 @@ The following sections describe how you can fine-tune your storage configuration
 - [debug logging](#debug-logging)
 - [upload retries](#upload-retries)
 - [data upload to storage with self-signed TLS certificates](#data-upload-to-storage-with-self-signed-tls-certificates)
-- [multiple endpoints to the same S3 storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/endpoint-map.html)
+- [multiple endpoints to the same S3 storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/endpoint-map.md)
 
 ### Debug logging
 
@@ -86,7 +86,7 @@ To enable debug logging, set the `storage.minio.debugTrace` option in Percona Ba
 
 You can set up the number of attempts for Percona Backup for MongoDB to upload data to S3 storage. Set the `storage.minio.retryer.numMaxRetries` option in Percona Backup for MongoDB configuration.
 
-```
+```yaml
 retryer:
   numMaxRetries: 3
 ```
@@ -97,7 +97,7 @@ This upload retry increases the chances of data upload completion in cases of un
 
 Percona Backup for MongoDB supports data upload to S3-compatible storage service over HTTPS with a self-signed or a private CA certificate. This feature is especially important when you use services like MinIO, Ceph, or internal S3 gateways that don’t use certificates signed by public Certificate Authorities (CAs).
 
-If your [storage profiles](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.html) use services with different certificates, PBM needs to trust all of them. You can provide the certificates in one of two ways:
+If your [storage profiles](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.md) use services with different certificates, PBM needs to trust all of them. You can provide the certificates in one of two ways:
 
 - Set `SSL_CERT_FILE` to a single PEM file that contains all the certificates.
 - Set `SSL_CERT_DIR` to a directory that contains separate PEM files.
@@ -117,37 +117,37 @@ Configure certificate trust on each host where `pbm-agent` or the PBM CLI runs:
 
    - For a single certificate file or bundle:
 
-     ```
+     ```bash
      export SSL_CERT_FILE=/etc/ssl/minio-ca.crt
      ```
 
    - For a directory containing multiple certificate files:
 
-     ```
+     ```bash
      export SSL_CERT_DIR=/etc/pbm/certificates
      ```
 
    These commands set the variable for the current shell and processes started from it, including the PBM CLI.
 
-1. If `pbm-agent` runs as a `systemd` service, add the selected variable to the agent’s environment file. A shell `export` does not configure the service environment. See [how to find the agent’s environment file](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/configure-authentication.html#set-the-mongodb-connection-uri-for-pbm-agent).
+1. If `pbm-agent` runs as a `systemd` service, add the selected variable to the agent’s environment file. A shell `export` does not configure the service environment. See [how to find the agent’s environment file](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/configure-authentication.md#set-the-mongodb-connection-uri-for-pbm-agent).
 
    For example, add this line to use the certificate directory:
 
-   ```
+   ```ini
    SSL_CERT_DIR=/etc/pbm/certificates
    ```
 
    Restart the service to apply the change:
 
-   ```
+   ```bash
    sudo systemctl restart pbm-agent
    ```
 
-1. Check [PBM logs](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#pbm-logs) for successful storage access.
+1. Check [PBM logs](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#pbm-logs) for successful storage access.
 
 Alternatively, you can turn off the TLS verification of the S3 storage in Percona Backup for MongoDB configuration:
 
-```
+```bash
 pbm config --set storage.minio.insecureSkipTLSVerify=True
 ```
 

@@ -4,21 +4,21 @@
 
 Use the `pbm list` command to view all completed backups.
 
-```
+```bash
 pbm list
 ```
 
 The output provides the following information:
 
 - Backup name
-- Backup type: [logical](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/logical.html), [physical](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/physical.html), [selective](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/selective-backup.html), [incremental](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/incremental-backup.html). Available starting with version 1.7.0
+- Backup type: [logical](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/logical.md), [physical](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/physical.md), [selective](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/selective-backup.md), [incremental](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/incremental-backup.md). Available starting with version 1.7.0
 - The time to which the sharded cluster / non-shared replica set will be returned to after the restore. Available starting with version 1.4.0.
 - The duration of the completed backup
-- If [point-in-time recovery](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.html) is enabled, its status and the valid time ranges for the restore
+- If [point-in-time recovery](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.md) is enabled, its status and the valid time ranges for the restore
 
 Sample output
 
-```
+```text
 Backup snapshots:
   NAME                      TYPE          PROFILE               SELECTIVE   BASE    RESTORE TIME         DURATION
   ---------------------------------------------------------------------------------------------------------------
@@ -34,5 +34,5 @@ In physical backups, the completion time is only a few seconds after the backup 
 
 ## Useful links
 
-- [View detailed information about a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/describe-backup.html)
-- [Restore to a point-in-time](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-physical.html)
+- [View detailed information about a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/describe-backup.md)
+- [Restore to a point-in-time](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-physical.md)

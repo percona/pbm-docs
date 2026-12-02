@@ -8,32 +8,31 @@ Supported only for replica sets. Available for logical backups.
 
 Before you start:
 
-1. Read [known limitations for selective backups and restores](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/known-limitations.html#selective-backups-and-restores).
-1. Check that you [have made a full backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-selective.html) because it serves as the base for point-in-time recovery. Any selective backup is ignored.
+1. Read [known limitations for selective backups and restores](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/known-limitations.md#selective-backups-and-restores).
+1. Check that you [have made a full backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-selective.md) because it serves as the base for point-in-time recovery. Any selective backup is ignored.
 
 ## Restore the specified database or collection to a designated point in time
 
 Run the restore command as follows:
 
-````
+````text
 ```bash
 pbm restore --base-snapshot <backup_name> --time <timestamp> \
 --ns <db.collection>
 ````
 
-```
+````
 
 To restore the desired database to a point in time, **along with users and roles** run:
 
-```
-
+```text
 ```bash
 pbm restore --time <timestamp> --ns "db.*" --with-users-and-roles
-```
+````
 
 ````
 
-Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.html)
+Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.md)
 
 Before a restore operation is executed you have to confirm the action (to bypass it, add the `-y` or `--yes` flag).
 

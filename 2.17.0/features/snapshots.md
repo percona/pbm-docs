@@ -2,7 +2,7 @@
 
 # Snapshot-based physical backups
 
-Version added: [2.2.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.2.0.html)
+Version added: [2.2.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.2.0.md)
 
 ## Considerations
 
@@ -19,4 +19,4 @@ The snapshot-based physical backup / restore flow consists of three distinct sta
 - Copying files — done by the user / client app
 - Completing the backup / restore — done by PBM.
 
-[Make a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-external.html) [Restore from a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-external.html)
+[Make a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-external.md) [Restore from a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-external.md)

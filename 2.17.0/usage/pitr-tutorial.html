@@ -4,7 +4,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="documentation">
+        <meta name="description" content="Percona Backup for MongoDB, an open source tool for consistent backups and point-in-time restores of MongoDB sharded clusters and replica sets, with installation, configuration and command reference">
       
       
         <meta name="author" content="Percona LLC">
@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-tutorial.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-tutorial.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-tutorial.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6605,7 +6605,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>If your backup includes time series collections, refer to <a href="restore.html#restore-time-series-collections">Restore time series collections</a> before you start. Collections with expiration need extra steps.</p>
 <h2 id="procedure">Procedure<a data-markdown-ignore class="headerlink" href="#procedure" title="Permanent link">¶</a></h2>
 <p>Run <a href="../reference/pbm-commands.html#pbm-restore"><code>pbm restore</code></a> and specify the timestamp from the valid range:    </p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>--time<span class="o">=</span><span class="s2">"2022-12-14T14:27:04"</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>--time<span class="o">=</span><span class="s2">"2022-12-14T14:27:04"</span>
 </code></pre></div>
 <div class="admonition admonition">
 <p class="admonition-title">Version added: <a href="../release-notes/2.14.0.html">2.14.0</a></p>
@@ -6613,7 +6613,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </div>
 <p>The timestamp you specify for the restore must be within the time ranges in the PITR section of <code>pbm list</code> output. Percona Backup for MongoDB automatically selects the most recent backup among logical, physical and incremental in relation to the specified timestamp and uses that as the base for the restore.    </p>
 <p>To illustrate this behavior, let’s use the following <code>pbm list</code> output as the example.     </p>
-<div class="no-copy highlight"><pre><span></span><code>$ pbm list    
+<div class="language-text no-copy highlight"><pre><span></span><code>$ pbm list    
 
   2025-03-04T13:00:58Z [restore_to_time: 2025-03-04T13:01:23]
   2025-03-05T13:00:47Z [restore_to_time: 2025-03-05T13:01:11]
@@ -6637,12 +6637,12 @@ PITR &lt;off&gt;:
 <ol>
 <li>
 <p>Make a new backup to serve as the starting point for oplog updates:    </p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>backup
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>backup
 </code></pre></div>
 </li>
 <li>
 <p>Re-enable point-in-time recovery to resume saving oplog slices:    </p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>pitr.enabled<span class="o">=</span><span class="nb">true</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>pitr.enabled<span class="o">=</span><span class="nb">true</span>
 </code></pre></div>
 </li>
 </ol>
@@ -6763,8 +6763,6 @@ PITR &lt;off&gt;:
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

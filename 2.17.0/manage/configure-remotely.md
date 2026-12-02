@@ -14,7 +14,7 @@ Here’s how to do it:
 
 1. Create an environment variable for the path to the configuration file
 
-   ```
+   ```bash
    export CONFIG_PATH="/etc/pbm_config.yaml"
    ```
 
@@ -22,7 +22,7 @@ Here’s how to do it:
 
    - Connect to the existing container and pass the configuration:
 
-     ```
+     ```bash
      cat "$CONFIG_PATH" | docker compose exec -T $SERVICE_NAME pbm config --file="-"
      ```
 
@@ -30,7 +30,7 @@ Here’s how to do it:
 
    - Create a new container to pass the configuration and exit:
 
-     ```
+     ```bash
      cat "$CONFIG_PATH" | docker run -i --env PBM_MONGODB_URI="mongodb://<PBM_USER>:<PBM_USER_PASSWORD>@<HOST>:<PORT>" --network=$NET_ID $CONTAINER_ID pbm config --file="-"
      ```
 

@@ -16,7 +16,7 @@ Percona Backup for MongoDB requires a dedicated database user holding a specific
 
 ### `readWrite` (on `admin` db)
 
-PBM stores its operational metadata — backup status, restore progress, configuration, and agent coordination — in the PBM control collections in the `admin` database (for example, `admin.pbmConfig`, `admin.pbmBackups`, `admin.pbmAgents`, and others; see [PBM control collections](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/control-collections.html)). The `readWrite` role grants PBM the ability to read from and write to these collections so all agents in a cluster can share state and coordinate operations. This role is scoped to the `admin` database only. It does not grant read or write access to application databases.
+PBM stores its operational metadata — backup status, restore progress, configuration, and agent coordination — in the PBM control collections in the `admin` database (for example, `admin.pbmConfig`, `admin.pbmBackups`, `admin.pbmAgents`, and others; see [PBM control collections](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/control-collections.md)). The `readWrite` role grants PBM the ability to read from and write to these collections so all agents in a cluster can share state and coordinate operations. This role is scoped to the `admin` database only. It does not grant read or write access to application databases.
 
 ### `backup`
 

@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-progress.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-progress.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-progress.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6406,7 +6406,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </div>
 <p>You can track the status of both physical and logical restores. This gives you a clear understanding of the restore progress so that you can react accordingly. </p>
 <p>To view the restore status, run the <code>pbm describe-restore</code> command and specify the restore name. To track a physical restore progress, specify the path to the Percona Backup for MongoDB (PBM) configuration file. Since <code>mongod</code> nodes are shut down during a physical restore, Percona Backup for MongoDB uses the configuration file to read the restore status on storage. PBM stores the restore metadata only in the main storage when <a href="../features/multi-storage.html">multiple backup storages</a> are configured. </p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>describe-restore<span class="w"> </span><span class="m">2022</span>-08-15T11:14:55.683148162Z<span class="w"> </span>-c<span class="w"> </span>pbm_config.yaml
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>describe-restore<span class="w"> </span><span class="m">2022</span>-08-15T11:14:55.683148162Z<span class="w"> </span>-c<span class="w"> </span>pbm_config.yaml
 </code></pre></div>
 <p>The output provides the following information:</p>
 <ul>
@@ -6536,8 +6536,6 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

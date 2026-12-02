@@ -15,7 +15,7 @@ PBM 2.16.0 removes support for authenticating to GCS with HMAC keys. Before upgr
 To use GCS, you need the following:
 
 - [create a service account](https://cloud.google.com/iam/docs/service-accounts-create#iam-service-accounts-create-console)
-- For static service account authentication, [add JSON keys](https://cloud.google.com/iam/docs/keys-create-delete#creating) . Alternatively, configure [Workload Identity authentication](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/workload-identity-auth.html).
+- For static service account authentication, [add JSON keys](https://cloud.google.com/iam/docs/keys-create-delete#creating) . Alternatively, configure [Workload Identity authentication](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/workload-identity-auth.md).
 - [create a bucket](#create-a-bucket)
 - [add the GCS configuration to PBM](#configuration-example)
 
@@ -27,23 +27,23 @@ To create a bucket, follow these steps:
 
 1. Create a bucket
 
-   ```
+   ```bash
    gcloud storage buckets create my-gcs-bucket --location=US
    ```
 
 1. Verify the bucket creation
 
-   ```
+   ```bash
    gcloud storage buckets list
    ```
 
-After the bucket is created, apply the proper [permissions for PBM to use the bucket](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/storage-configuration.html#permissions-setup).
+After the bucket is created, apply the proper [permissions for PBM to use the bucket](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/storage-configuration.md#permissions-setup).
 
 ## Configuration example
 
 You can find [the configuration file template](https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields.
 
-```
+```yaml
 storage:
  type: gcs
  gcs:
@@ -83,13 +83,13 @@ Make sure that:
 - The credentials used by PBM can create, compose, and delete objects in the GCS bucket.
 - The destination bucket does not have settings that prevent PBM from deleting temporary objects.
 
-Parallel uploads work with both service account credentials and Workload Identity authentication. Keep the authentication configuration already defined for your GCS storage. For Workload Identity configuration, see [Workload Identity authentication](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/workload-identity-auth.html).
+Parallel uploads work with both service account credentials and Workload Identity authentication. Keep the authentication configuration already defined for your GCS storage. For Workload Identity configuration, see [Workload Identity authentication](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/workload-identity-auth.md).
 
 ### Configure parallel uploads
 
 Set `clientType` to `grpc` and `parallelUploadConcurrency` to a value greater than `1`:
 
-```
+```yaml
 storage:
   type: gcs
   gcs:
@@ -105,13 +105,13 @@ Keep your existing `credentials` section in the configuration file.
 
 1. Apply the configuration:
 
-   ```
+   ```bash
    pbm config --file pbm_config.yaml
    ```
 
 1. Check the active configuration:
 
-   ```
+   ```bash
    pbm config --list
    ```
 
@@ -123,7 +123,7 @@ Keep your existing `credentials` section in the configuration file.
 | `parallelUploadConcurrency` | Maximum number of parts PBM uploads concurrently. A value greater than 1 enables parallel uploads when `clientType` is `grpc`. | 0 (parallel uploads disabled)                                                              |
 | `chunkSize`                 | Size, in bytes, of each data chunk sent to GCS. If you omit this option, PBM selects the default based on the upload mode.     | 10485760 bytes (10 MiB) for standard uploads; 16777216 bytes (16 MiB) for parallel uploads |
 
-For the complete list of GCS settings, see [Remote backup storage options](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/configuration-options.html).
+For the complete list of GCS settings, see [Remote backup storage options](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/configuration-options.md).
 
 ### Choose a concurrency value
 

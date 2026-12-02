@@ -30,7 +30,7 @@ The examples below use [Trivy](https://trivy.dev/) . You can also use other Cycl
 
 ### Binary tarball
 
-```
+```bash
 # Confirm the SBOM is bundled
 tar tzf percona-backup-mongodb-2.17.0-x86_64.tar.gz | grep cdx.json
 
@@ -43,7 +43,7 @@ trivy sbom --severity HIGH,CRITICAL --ignore-unfixed \
 
 ### RPM package
 
-```
+```bash
 # Confirm the package installs the SBOM
 rpm -ql percona-backup-mongodb | grep cdx.json
 
@@ -54,7 +54,7 @@ trivy sbom --severity HIGH,CRITICAL --ignore-unfixed --distro redhat/9.x \
 
 ### DEB package
 
-```
+```bash
 # Confirm the package installs the SBOM
 dpkg -L percona-backup-mongodb | grep cdx.json
 
@@ -76,7 +76,7 @@ Each PBM Docker image (Docker Hub `percona/percona-backup-mongodb`, PerconaLab `
 
 `trivy image --sbom-sources oci` fetches the attached SBOM via the OCI Referrers API and scans it, without pulling the image:
 
-```
+```bash
 trivy image --severity HIGH,CRITICAL --ignore-unfixed --sbom-sources oci \
     docker.io/percona/percona-backup-mongodb:2.17.0
 ```
@@ -85,7 +85,7 @@ trivy image --severity HIGH,CRITICAL --ignore-unfixed --sbom-sources oci \
 
 To scan the embedded SBOM from inside the container image:
 
-```
+```bash
 docker run --rm -it --entrypoint cat \
     docker.io/percona/percona-backup-mongodb:2.17.0 \
     /usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.0.cdx.json \
@@ -96,7 +96,7 @@ docker run --rm -it --entrypoint cat \
 
 You can use the [ORAS CLI](https://oras.land/) to discover and download OCI-attached SBOMs.
 
-```
+```bash
 # Use the per-architecture tag to resolve directly to the image manifest
 oras discover --format tree \
     docker.io/percona/percona-backup-mongodb:2.17.0-amd64

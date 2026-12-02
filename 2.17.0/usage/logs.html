@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/logs.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/logs.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/logs.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6524,13 +6524,13 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h2 id="examples">Examples<a data-markdown-ignore class="headerlink" href="#examples" title="Permanent link">¶</a></h2>
 <p>The following are some examples of filtering logs:</p>
 <p><strong>Show logs for all backups</strong></p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>logs<span class="w"> </span>--event<span class="o">=</span>backup
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>logs<span class="w"> </span>--event<span class="o">=</span>backup
 </code></pre></div>
 <p><strong>Show the last 100 lines of the log about a specific backup 2020-10-15T17:42:54Z</strong></p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>logs<span class="w"> </span>--tail<span class="o">=</span><span class="m">100</span><span class="w"> </span>--event<span class="o">=</span>backup/2020-10-15T17:42:54Z
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>logs<span class="w"> </span>--tail<span class="o">=</span><span class="m">100</span><span class="w"> </span>--event<span class="o">=</span>backup/2020-10-15T17:42:54Z
 </code></pre></div>
 <p><strong>Include only errors from the specific replica set</strong></p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>logs<span class="w"> </span>-n<span class="w"> </span>rs1<span class="w"> </span>-s<span class="w"> </span>E
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>logs<span class="w"> </span>-n<span class="w"> </span>rs1<span class="w"> </span>-s<span class="w"> </span>E
 </code></pre></div>
 <p>The output includes log messages of the specified severity type and all higher levels. Thus, when <code>ERROR</code> is specified, both <code>ERROR</code> and <code>FATAL</code> messages are shown in the output.</p>
 <h2 id="implementation-details">Implementation details<a data-markdown-ignore class="headerlink" href="#implementation-details" title="Permanent link">¶</a></h2>
@@ -6648,8 +6648,6 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

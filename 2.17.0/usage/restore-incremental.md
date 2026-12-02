@@ -2,7 +2,7 @@
 
 # Restore from an incremental backup
 
-To restore a backup, use the [`pbm restore`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#pbm-restore) command supplying the backup name from which you intend to restore. Percona Backup for MongoDB identifies the type of the backup (physical, logical or [incremental](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/incremental-backup.html)) and restores the database up to the [restore_to_time](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/glossary.html#completion-time) timestamp (available in `pbm list` output starting with version 1.4.0).
+To restore a backup, use the [`pbm restore`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#pbm-restore) command supplying the backup name from which you intend to restore. Percona Backup for MongoDB identifies the type of the backup (physical, logical or [incremental](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/incremental-backup.md)) and restores the database up to the [restore_to_time](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/glossary.md#completion-time) timestamp (available in `pbm list` output starting with version 1.4.0).
 
 ## Considerations
 
@@ -16,13 +16,13 @@ To restore a backup, use the [`pbm restore`](https://docs.percona.com/percona-ba
 
 1. Check that the `systemctl` restart policy for the `pbm-agent.service` is not set to `always` or `on-success`:
 
-   ```
+   ```bash
    sudo systemctl show pbm-agent.service | grep Restart
    ```
 
    Sample output
 
-   ```
+   ```text
    Restart=no
    RestartUSec=100ms
    ```
@@ -33,11 +33,11 @@ To restore a backup, use the [`pbm restore`](https://docs.percona.com/percona-ba
 
 Restore flow from an incremental backup is the same as the restore from a full physical backup: specify the backup name for the `pbm restore` command:
 
-```
+```bash
 pbm restore 2022-11-25T14:13:43Z
 ```
 
-Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.html)
+Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.md)
 
 Before a restore operation is executed you have to confirm the action (to bypass it, add the `-y` or `--yes` flag).
 
@@ -53,7 +53,7 @@ After the restore is complete, do the following:
 
    You may see the following message in the `mongod` logs after the cluster restart:
 
-   ```
+   ```text
    "s":"I",  "c":"CONTROL",  "id":20712,   "ctx":"LogicalSessionCacheReap","msg":"Sessions collection is not set up; waiting until next sessions reap interval","attr":{"error":"NamespaceNotFound: config.system.sessions does not exist"}}}}
    ```
 
@@ -67,4 +67,4 @@ After the restore is complete, do the following:
 
 ## Useful links
 
-- [View restore progress](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-progress.html)
+- [View restore progress](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-progress.md)

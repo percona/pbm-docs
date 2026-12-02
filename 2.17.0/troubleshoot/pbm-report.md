@@ -2,7 +2,7 @@
 
 # Diagnostics report
 
-Version added: [2.8.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.8.0.html)
+Version added: [2.8.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.8.0.md)
 
 When troubleshooting issues with backups and restores, viewing logs and PBM status may sometimes not be enough to identify the root of the issue.
 
@@ -19,13 +19,13 @@ This data is stored in separate files in JSON format.
 
 To generate a report, run the `pbm diagnostics` command:
 
-```
+```bash
 pbm diagnostic --path=path --name=<backup-name>
 ```
 
 or you can use the OPID of the command:
 
-```
+```bash
 pbm diagnostic --path=path --opid=<OPID>
 ```
 
@@ -39,7 +39,7 @@ where:
 
 For example, your `pbm status` output has the following backup:
 
-```
+```text
 Backups:
 ========
 S3 us-east-1 http://minio:9000/mybackups
@@ -49,25 +49,25 @@ S3 us-east-1 http://minio:9000/mybackups
 
 To retrieve the OpID of the backup operation, run the `pbm describe-backup` command as follows:
 
-```
+```bash
 pbm describe-backup 2024-11-27T13:49:31Z | grep 'opid'
 ```
 
 The output returns the OpID:
 
-```
+```text
 opid: 6747236bfa98f6a85b9bd4e7
 ```
 
 Now you can generate the diagnostics report:
 
-```
+```bash
 pbm diagnostic --path=/tmp/backup_report --opid=6747236bfa98f6a85b9bd4e7
 ```
 
 Check the generated files:
 
-```
+```bash
 ls /tmp/backup_report
 6747236bfa98f6a85b9bd4e7.backup.json  6747236bfa98f6a85b9bd4e7.log  6747236bfa98f6a85b9bd4e7.report.json
 ```
@@ -76,7 +76,7 @@ You can use the OPID to generate a diagnostics report about other operations lik
 
 You can also output the report into an archive file as follows:
 
-```
+```bash
 pbm diagnostic --path=path --opid=<OPID> --archive
 ```
 

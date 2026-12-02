@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/install/configure-authentication.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/install/configure-authentication.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/install/configure-authentication.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6590,7 +6590,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Create the role that allows any action on any resource.</p>
-<div class="highlight"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">getSiblingDB</span><span class="p">(</span><span class="s2">"admin"</span><span class="p">).</span><span class="nx">createRole</span><span class="p">({</span><span class="w"> </span><span class="s2">"role"</span><span class="o">:</span><span class="w"> </span><span class="s2">"pbmAnyAction"</span><span class="p">,</span>
+<div class="language-javascript highlight"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">getSiblingDB</span><span class="p">(</span><span class="s2">"admin"</span><span class="p">).</span><span class="nx">createRole</span><span class="p">({</span><span class="w"> </span><span class="s2">"role"</span><span class="o">:</span><span class="w"> </span><span class="s2">"pbmAnyAction"</span><span class="p">,</span>
 <span class="w">      </span><span class="s2">"privileges"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">         </span><span class="p">{</span><span class="w"> </span><span class="s2">"resource"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"anyResource"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">},</span>
 <span class="w">           </span><span class="s2">"actions"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"anyAction"</span><span class="w"> </span><span class="p">]</span>
@@ -6602,7 +6602,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 <li>
 <p>Create the user and assign the role you created to it.</p>
-<div class="highlight"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">getSiblingDB</span><span class="p">(</span><span class="s2">"admin"</span><span class="p">).</span><span class="nx">createUser</span><span class="p">({</span><span class="nx">user</span><span class="o">:</span><span class="w"> </span><span class="s2">"pbmuser"</span><span class="p">,</span>
+<div class="language-javascript highlight"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">getSiblingDB</span><span class="p">(</span><span class="s2">"admin"</span><span class="p">).</span><span class="nx">createUser</span><span class="p">({</span><span class="nx">user</span><span class="o">:</span><span class="w"> </span><span class="s2">"pbmuser"</span><span class="p">,</span>
 <span class="w">       </span><span class="s2">"pwd"</span><span class="o">:</span><span class="w"> </span><span class="s2">"secretpwd"</span><span class="p">,</span>
 <span class="w">       </span><span class="s2">"roles"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">          </span><span class="p">{</span><span class="w"> </span><span class="s2">"db"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span><span class="w"> </span><span class="s2">"role"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">"readWrite"</span><span class="p">,</span><span class="w"> </span><span class="s2">"collection"</span><span class="o">:</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="p">},</span>
@@ -6620,7 +6620,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>To view all the host+port lists for the shard replica sets in a cluster, run the following command:</p>
-<div class="highlight"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">getSiblingDB</span><span class="p">(</span><span class="s2">"config"</span><span class="p">).</span><span class="nx">shards</span><span class="p">.</span><span class="nx">find</span><span class="p">({},</span><span class="w"> </span><span class="p">{</span><span class="nx">host</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">_id</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span><span class="p">})</span>
+<div class="language-javascript highlight"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">getSiblingDB</span><span class="p">(</span><span class="s2">"config"</span><span class="p">).</span><span class="nx">shards</span><span class="p">.</span><span class="nx">find</span><span class="p">({},</span><span class="w"> </span><span class="p">{</span><span class="nx">host</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">_id</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span><span class="p">})</span>
 </code></pre></div>
 </div>
 <h2 id="set-the-mongodb-connection-uri-for-pbm-agent">Set the MongoDB connection URI for <code>pbm-agent</code><a data-markdown-ignore class="headerlink" href="#set-the-mongodb-connection-uri-for-pbm-agent" title="Permanent link">¶</a></h2>
@@ -6638,7 +6638,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>In Ubuntu and Debian, the pbm-agent.service systemd unit file is at the path <code>/lib/systemd/system/pbm-agent.service</code>.</p>
 <p>In Red Hat and CentOS, the path to this file is <code>/usr/lib/systemd/system/pbm-agent.service</code>.</p>
 <p><strong>Example of pbm-agent.service systemd unit file</strong></p>
-<div class="highlight"><pre><span></span><code>[Unit]
+<div class="language-text highlight"><pre><span></span><code>[Unit]
 Description=pbm-agent
 After=time-sync.target network.target
 
@@ -6658,7 +6658,7 @@ WantedBy=multi-user.target
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Edit the environment file <code>/etc/default/pbm-agent</code>. Specify the MongoDB connection URI string using the credentials of the <code>pbm</code> user you created previously. Ensure that the pbm-agent connects only to its local mongod node by providing the URI in the following format:</p>
-<div class="highlight"><pre><span></span><code>PBM_MONGODB_URI="mongodb://pbmuser:secretpwd@localhost:27017/?authSource=admin"
+<div class="language-text highlight"><pre><span></span><code>PBM_MONGODB_URI="mongodb://pbmuser:secretpwd@localhost:27017/?authSource=admin"
 </code></pre></div>
 <ul>
 <li>Replace <pbmuser:secretpwd> with the actual credentials you assigned to the pbm user.</pbmuser:secretpwd></li>
@@ -6668,7 +6668,7 @@ WantedBy=multi-user.target
 </div>
 <div class="tabbed-block">
 <p>Edit the environment file <code>/etc/sysconfig/pbm-agent</code> Specify the MongoDB connection URI string using the credentials of the <code>pbm</code> user you created previously. Ensure that the pbm-agent connects only to its local mongod node by providing the URI in the following format:</p>
-<div class="highlight"><pre><span></span><code>PBM_MONGODB_URI="mongodb://pbmuser:secretpwd@localhost:27017/?authSource=admin"
+<div class="language-text highlight"><pre><span></span><code>PBM_MONGODB_URI="mongodb://pbmuser:secretpwd@localhost:27017/?authSource=admin"
 </code></pre></div>
 <ul>
 <li>Replace <pbmuser:secretpwd> with the actual credentials you assigned to the pbm user.</pbmuser:secretpwd></li>
@@ -6687,7 +6687,7 @@ WantedBy=multi-user.target
 </div>
 <h3 id="passwords-with-special-characters">Passwords with special characters<a data-markdown-ignore class="headerlink" href="#passwords-with-special-characters" title="Permanent link">¶</a></h3>
 <p>If the password includes special characters like <code>#</code>, <code>@</code>, <code>/</code> and so on, you must convert these characters using the <a href="https://datatracker.ietf.org/doc/html/rfc3986#section-2.1">percent-encoding mechanism</a> when passing them to Percona Backup for MongoDB. For example, the password <code>secret#pwd</code> should be passed as follows in <code>PBM_MONGODB_URI</code>:</p>
-<div class="highlight"><pre><span></span><code>PBM_MONGODB_URI="mongodb://pbmuser:secret%23pwd@localhost:27017/?authSource=admin"
+<div class="language-text highlight"><pre><span></span><code>PBM_MONGODB_URI="mongodb://pbmuser:secret%23pwd@localhost:27017/?authSource=admin"
 </code></pre></div>
 <h2 id="set-the-mongodb-connection-uri-for-pbm-cli">Set the MongoDB connection URI for <code>pbm CLI</code><a data-markdown-ignore class="headerlink" href="#set-the-mongodb-connection-uri-for-pbm-cli" title="Permanent link">¶</a></h2>
 <div class="admonition info">
@@ -6699,12 +6699,12 @@ WantedBy=multi-user.target
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>In a non-sharded replica set, point PBM CLI to the replica set. The following command is the example how to define the MongoDB URI connection string for a replica set with the replica set members <code>mongors1:27017</code>, <code>mongors2:27017</code> and <code>mongors3:27017</code>:</p>
-<div class="highlight"><pre><span></span><code>export PBM_MONGODB_URI="mongodb://pbmuser:secretpwd@mongors1:27017,mongors2:27017,mongors3:27017/?authSource=admin&amp;replSetName=xxxx"
+<div class="language-text highlight"><pre><span></span><code>export PBM_MONGODB_URI="mongodb://pbmuser:secretpwd@mongors1:27017,mongors2:27017,mongors3:27017/?authSource=admin&amp;replSetName=xxxx"
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <p>In a sharded cluster, point PBM CLI to the config server replica set. The following command is the example how to define the MongoDB URI connection string for a sharded cluster with the config servers <code>mongocfg1:27017</code>, <code>mongocfg2:27017</code> and <code>mongocfg3:27017</code>:</p>
-<div class="highlight"><pre><span></span><code>export PBM_MONGODB_URI="mongodb://pbmuser:secretpwd@mongocfg1:27017,mongocfg2:27017,mongocfg3:27017/?authSource=admin&amp;replSetName=xxxx"
+<div class="language-text highlight"><pre><span></span><code>export PBM_MONGODB_URI="mongodb://pbmuser:secretpwd@mongocfg1:27017,mongocfg2:27017,mongocfg3:27017/?authSource=admin&amp;replSetName=xxxx"
 </code></pre></div>
 </div>
 </div>
@@ -6826,8 +6826,6 @@ WantedBy=multi-user.target
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

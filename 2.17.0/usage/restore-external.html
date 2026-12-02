@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-external.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-external.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-external.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6618,14 +6618,14 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>To perform a restore, run the following command:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>--external<span class="w"> </span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>--external<span class="w"> </span>
 </code></pre></div>
 <div class="admonition admonition">
 <p class="admonition-title">Version added: <a href="../release-notes/2.14.0.html">2.14.0</a></p>
 <p>Before a restore operation is executed you have to confirm the action (to bypass it, add the <code>-y</code> or <code>--yes</code> flag).</p>
 </div>
 <p>Percona Backup for MongoDB stops the database, cleans up data directories on all nodes, provides the restore name and prompts you to copy the data:    </p>
-<div class="no-copy highlight"><pre><span></span><code>Starting restore &lt;restore_name&gt; from '[external]'.................................................................................................................................Ready to copy data to the nodes data directory.
+<div class="language-text no-copy highlight"><pre><span></span><code>Starting restore &lt;restore_name&gt; from '[external]'.................................................................................................................................Ready to copy data to the nodes data directory.
     After the copy is done, run: pbm restore-finish &lt;restore_name&gt; -c &lt;/path/to/pbm.conf.yaml&gt;
     Check restore status with: pbm describe-restore &lt;restore_name&gt; -c &lt;/path/to/pbm.conf.yaml&gt;
     No other pbm command is available while the restore is running!
@@ -6636,13 +6636,13 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 <li>
 <p>After you copied the files to the nodes, complete the restore with the following command:    </p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>restore-finish<span class="w"> </span>&lt;restore_name&gt;<span class="w"> </span>-c<span class="w"> </span>&lt;/path/to/pbm-config.yaml&gt;
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>restore-finish<span class="w"> </span>&lt;restore_name&gt;<span class="w"> </span>-c<span class="w"> </span>&lt;/path/to/pbm-config.yaml&gt;
 </code></pre></div>
 <p>At this stage, Percona Backup for MongoDB reads the metadata from the backup, prepares the data for the cluster / replica set start and ensures its consistency. The database is restored to the timestamp specified in the <code>last_write_time</code> of the metadata.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>If you use a filesystem as the remote backup storage, both <code>pbm-agent</code> and <code>pbm</code> CLI must have the same permissions to it. To achieve this, run the <code>pbm restore-finish</code> command as the <code>mongod</code> user:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>-u<span class="w"> </span>mongod<span class="w"> </span>-s<span class="w"> </span>pbm<span class="w"> </span>restore-finish<span class="w"> </span>&lt;restore_name&gt;<span class="w"> </span>-c<span class="w"> </span>&lt;/path/to/pbm-config.yaml&gt;<span class="w"> </span>--mongodb-uri<span class="o">=</span>MONGODB_URI
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>-u<span class="w"> </span>mongod<span class="w"> </span>-s<span class="w"> </span>pbm<span class="w"> </span>restore-finish<span class="w"> </span>&lt;restore_name&gt;<span class="w"> </span>-c<span class="w"> </span>&lt;/path/to/pbm-config.yaml&gt;<span class="w"> </span>--mongodb-uri<span class="o">=</span>MONGODB_URI
 </code></pre></div>
 </div>
 </li>
@@ -6661,12 +6661,12 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 <li>
 <p>Run the following command to resync the backup list with the storage:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--force-resync
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--force-resync
 </code></pre></div>
 </li>
 <li>
 <p>Optional. Perform point in time recovery by running <a href="oplog-replay.html#oplog-replay-for-storage-level-snapshots"><code>pbm oplog-replay</code></a> using the <code>last_write_time</code> as the start, for example:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>oplog-replay<span class="w"> </span>--start<span class="o">=</span><span class="s2">"2026-01-02T15:00:00"</span><span class="w"> </span>--end<span class="o">=</span><span class="s2">"2026-01-03T15:00:00"</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>oplog-replay<span class="w"> </span>--start<span class="o">=</span><span class="s2">"2026-01-02T15:00:00"</span><span class="w"> </span>--end<span class="o">=</span><span class="s2">"2026-01-03T15:00:00"</span>
 </code></pre></div>
 </li>
 <li>
@@ -6689,7 +6689,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ul>
 <li>a path to the configuration file of the <code>mongod</code> node on the source cluster from where the backup was made. This is the configuration file that PBM will use during the restore. It should contain the <a href="https://www.mongodb.com/docs/manual/reference/configuration-options/#storage-options">storage options <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> per replica set name, for example:</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="nt">rs1</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">rs1</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">storage</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">directoryPerDB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="nt">rs2</span><span class="p">:</span>
@@ -6704,7 +6704,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Start a restore</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>--external<span class="w"> </span>-c<span class="w"> </span>&lt;/path/to/mongod.conf&gt;<span class="w"> </span>--ts<span class="w"> </span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>--external<span class="w"> </span>-c<span class="w"> </span>&lt;/path/to/mongod.conf&gt;<span class="w"> </span>--ts<span class="w"> </span>
 </code></pre></div>
 <div class="admonition admonition">
 <p class="admonition-title">Version added: <a href="../release-notes/2.14.0.html">2.14.0</a></p>
@@ -6718,13 +6718,13 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 <li>
 <p>Complete the restore by running:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>restore-finish<span class="w"> </span>&lt;restore_name&gt;<span class="w"> </span>-c<span class="w"> </span>&lt;/path/to/pbm-config.yaml&gt;
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>restore-finish<span class="w"> </span>&lt;restore_name&gt;<span class="w"> </span>-c<span class="w"> </span>&lt;/path/to/pbm-config.yaml&gt;
 </code></pre></div>
 <p>At this stage, Percona Backup for MongoDB prepares the data for the cluster / replica set start and ensures its consistency. </p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>If you use a filesystem as the remote backup storage, both <code>pbm-agent</code> and <code>pbm</code> CLI must have the same permissions to it. To achieve this, run the <code>pbm restore-finish</code> command as the <code>mongod</code> user:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>-u<span class="w"> </span>mongod<span class="w"> </span>-s<span class="w"> </span>pbm<span class="w"> </span>restore-finish<span class="w"> </span>&lt;restore_name&gt;<span class="w"> </span>-c<span class="w"> </span>&lt;/path/to/pbm-config.yaml&gt;<span class="w"> </span>--mongodb-uri<span class="o">=</span>MONGODB_URI
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>-u<span class="w"> </span>mongod<span class="w"> </span>-s<span class="w"> </span>pbm<span class="w"> </span>restore-finish<span class="w"> </span>&lt;restore_name&gt;<span class="w"> </span>-c<span class="w"> </span>&lt;/path/to/pbm-config.yaml&gt;<span class="w"> </span>--mongodb-uri<span class="o">=</span>MONGODB_URI
 </code></pre></div>
 </div>
 </li>
@@ -6845,8 +6845,6 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/describe-backup.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/describe-backup.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/describe-backup.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6615,12 +6615,12 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 
 <h1 id="view-detailed-information-about-a-backup">View detailed information about a backup<a data-markdown-ignore class="headerlink" href="#view-detailed-information-about-a-backup" title="Permanent link">¶</a></h1>
 <p>To view a detailed information about a backup, run the following command:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>describe-backup<span class="w"> </span>&lt;backup-name&gt;
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>describe-backup<span class="w"> </span>&lt;backup-name&gt;
 </code></pre></div>
 <p>The output provides the backup name, type, status, size and the information about the cluster topology it was taken in. For <a href="../features/selective-backup.html">selective backups</a>, it also shows the namespaces that were backed up. </p>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>name: "2022-08-17T10:49:03Z"
+<div class="language-text no-copy highlight"><pre><span></span><code>name: "2022-08-17T10:49:03Z"
 type: logical
 last_write_ts: 1662039300,2
 last_transition_ts: "1662039304"
@@ -6651,11 +6651,11 @@ replsets:
 </ul>
 <h3 id="check-duration-with-pbm-status">Check duration with <code>pbm status</code><a data-markdown-ignore class="headerlink" href="#check-duration-with-pbm-status" title="Permanent link">¶</a></h3>
 <p>The <strong>Snapshots</strong> section of the <code>pbm status</code> output includes a <code>DURATION</code> column:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>status
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>status
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="highlight"><pre><span></span><code>Cluster:
+<div class="language-text highlight"><pre><span></span><code>Cluster:
 ...
 
 Snapshots:
@@ -6667,11 +6667,11 @@ Snapshots:
 </details>
 <h3 id="check-duration-with-pbm-list">Check duration with <code>pbm list</code><a data-markdown-ignore class="headerlink" href="#check-duration-with-pbm-list" title="Permanent link">¶</a></h3>
 <p>The <code>pbm list</code> output includes the duration of every listed backup:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>list
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>list
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="highlight"><pre><span></span><code>Backup snapshots:
+<div class="language-text highlight"><pre><span></span><code>Backup snapshots:
   NAME                      TYPE          PROFILE               SELECTIVE   BASE    RESTORE TIME         DURATION
   ---------------------------------------------------------------------------------------------------------------
   2026-08-24T12:17:24Z      physical                            no          no      2026-08-24T12:17:27  20s
@@ -6681,11 +6681,11 @@ Snapshots:
 <p>For more information, see <a href="list-backup.html">List backups</a>.</p>
 <h3 id="check-start-and-finish-times-with-pbm-describe-backup">Check start and finish times with <code>pbm describe-backup</code><a data-markdown-ignore class="headerlink" href="#check-start-and-finish-times-with-pbm-describe-backup" title="Permanent link">¶</a></h3>
 <p>Use <code>pbm describe-backup</code> to view the start time, finish time, and duration of a specific backup:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>describe-backup<span class="w"> </span><span class="m">2026</span>-08-24T12:17:58Z
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>describe-backup<span class="w"> </span><span class="m">2026</span>-08-24T12:17:58Z
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-08-24T12:17:58Z"</span>
+<div class="language-yaml no-copy highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-08-24T12:17:58Z"</span>
 <span class="nn">...</span>
 <span class="nt">start</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-08-24T12:17:58Z"</span>
 <span class="nt">finish</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-08-24T12:21:49Z"</span>
@@ -6720,18 +6720,18 @@ Snapshots:
 <p>For a backup that is still running, the finish time and duration are not available. PBM also omits the duration when the stored timestamps do not form a valid interval.</p>
 <h3 id="check-timing-in-the-logs-with-pbm-logs">Check timing in the logs with <code>pbm logs</code><a data-markdown-ignore class="headerlink" href="#check-timing-in-the-logs-with-pbm-logs" title="Permanent link">¶</a></h3>
 <p>When a backup finishes, the <code>pbm logs</code> output includes a summary with the backup name, start time, finish time, and duration:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>logs
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>logs
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>...
+<div class="language-text no-copy highlight"><pre><span></span><code>...
 2026-08-24T12:21:49Z I [cfg/cfg00:30000] [backup/2026-08-24T12:17:58Z] backup finished
 2026-08-24T12:21:49Z I [cfg/cfg00:30000] [backup/2026-08-24T12:17:58Z] backup: 2026-08-24T12:17:58Z, start: 2026-08-24T12:17:58Z, finish: 2026-08-24T12:21:49Z, duration: 3m51s
 ...
 </code></pre></div>
 </details>
 <p>To view log entries for a specific backup, filter by the backup event:</p>
-<p></p><div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>logs<span class="w"> </span>--event<span class="o">=</span>backup/2026-08-24T12:17:58Z
+<p></p><div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>logs<span class="w"> </span>--event<span class="o">=</span>backup/2026-08-24T12:17:58Z
 </code></pre></div>
 For more information about filtering log output, see <a href="logs.html">View backup logs</a>.<p></p>
 <div class="admonition note">
@@ -6745,7 +6745,7 @@ For more information about filtering log output, see <a href="logs.html">View ba
 <p>The command output displays the uncompressed backup size for the whole cluster and the compressed/uncompressed size for each replica set. This helps PBM evaluate the required disk space when doing <a href="../features/physical.html#physical-restores-with-a-fallback-directory">physical restores with a fallback directory</a>.</p>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>pbm describe-backup 2025-06-05T16:57:35Z
+<div class="language-text no-copy highlight"><pre><span></span><code>pbm describe-backup 2025-06-05T16:57:35Z
 name: "2025-06-05T16:57:35Z"
 opid: 6841cc7f1f576b79efb26752
 type: physical
@@ -6769,11 +6769,11 @@ replsets:
 </div>
 <p>You can view the list of collections included in the <em>logical</em> or <em>selective</em> backup. This simplifies troubleshooting as it helps identify the backup contents for environments where databases are frequently created or dropped.</p>
 <p>To view the backup contents, use the <code>--with-collections</code> flag:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>describe-backup<span class="w"> </span>&lt;backup-name&gt;<span class="w"> </span>--with-collections
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>describe-backup<span class="w"> </span>&lt;backup-name&gt;<span class="w"> </span>--with-collections
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>name: "2023-09-14T14:44:33Z"
+<div class="language-text no-copy highlight"><pre><span></span><code>name: "2023-09-14T14:44:33Z"
 opid: 65031c51e6a16fa0e3deeb5f
 type: logical
 last_write_time: "2023-09-14T14:44:39Z"
@@ -6951,8 +6951,6 @@ replsets:
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

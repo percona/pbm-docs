@@ -6,7 +6,7 @@ Backup lifecycle management helps you control how long Percona Backup for MongoD
 
 PBM uses a [Grandfather-Father-Son (GFS) retention model](https://en.wikipedia.org/wiki/Backup_rotation_scheme#Grandfather-father-son) . You can keep every recent backup, then retain fewer recovery points as the backups age. For example, you can keep all backups for seven days, one backup per week for four weeks, and one backup per month for 12 months.
 
-You can define a lifecycle policy for the main storage or for an individual [storage profile](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.html).
+You can define a lifecycle policy for the main storage or for an individual [storage profile](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.md).
 
 Warning
 
@@ -42,7 +42,7 @@ The `rolling` strategy is the default. It measures backup age from the time the 
 
 PBM keeps the newest backup of each type in every window. This strategy works well when backup times vary or an occasional scheduled backup is missed.
 
-```
+```yaml
 lifecycle:
   strategy: rolling
 ```
@@ -58,7 +58,7 @@ If no backup exists on the target day, PBM keeps the closest eligible backup in 
 
 Keep Friday and mid-month backups
 
-```
+```yaml
 lifecycle:
   strategy: calendar
   weeklyRetention: 8
@@ -71,7 +71,7 @@ This policy keeps one backup of each type closest to Friday in every retained we
 
 ## Configuration options
 
-Define lifecycle settings in the `lifecycle` section of the [PBM configuration](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/config.html).
+Define lifecycle settings in the `lifecycle` section of the [PBM configuration](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/config.md).
 
 | Option                       | Type    | Default   | Description                                                                                                                                                                             |
 | ---------------------------- | ------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -87,13 +87,13 @@ Define lifecycle settings in the `lifecycle` section of the [PBM configuration](
 
 You can set an individual option from the command line:
 
-```
+```bash
 pbm config --set lifecycle.dailyRetention=7
 ```
 
 To apply several settings together, add the `lifecycle` section to the configuration file:
 
-```
+```bash
 pbm config --file <PATH_TO_CONFIG_FILE> --wait
 ```
 
@@ -103,7 +103,7 @@ pbm config --file <PATH_TO_CONFIG_FILE> --wait
 
 The following policy keeps all eligible backups for seven days, one backup of each type per week for four weeks, and one backup of each type per 30-day window for 12 months:
 
-```
+```yaml
 lifecycle:
   enabled: true
   strategy: rolling
@@ -120,7 +120,7 @@ With `purgeFailed: true`, failed and canceled backups are kept during the seven-
 
 The following policy keeps all eligible backups for 14 days, one backup of each type closest to Friday for eight calendar weeks, and one backup of each type closest to the 15th for six calendar months:
 
-```
+```yaml
 lifecycle:
   enabled: true
   strategy: calendar
@@ -139,13 +139,13 @@ Configure the policy and enable it before you run a dry run. When `lifecycle.ena
 
 1. Enable the policy:
 
-   ```
+   ```bash
    pbm config --set lifecycle.enabled=true --wait
    ```
 
 1. Preview the result:
 
-   ```
+   ```bash
    pbm cleanup --lifecycle --dry-run
    ```
 
@@ -153,7 +153,7 @@ Configure the policy and enable it before you run a dry run. When `lifecycle.ena
 
 1. Run the cleanup:
 
-   ```
+   ```bash
    pbm cleanup --lifecycle --wait
    ```
 
@@ -171,7 +171,7 @@ The lifecycle policy in the main PBM configuration applies only to backups in th
 
 For example, create `pbm-physical.conf` with the storage and lifecycle settings for the profile:
 
-```
+```yaml
 storage:
   type: s3
   s3:
@@ -191,25 +191,25 @@ lifecycle:
 
 Add the profile:
 
-```
+```bash
 pbm profile add physical-backup pbm-physical.conf --wait
 ```
 
 Preview the policy for this profile:
 
-```
+```bash
 pbm cleanup --lifecycle --profile=physical-backup --dry-run
 ```
 
 Run the cleanup after reviewing the report:
 
-```
+```bash
 pbm cleanup --lifecycle --profile=physical-backup --wait
 ```
 
 When you specify `--profile`, PBM uses the lifecycle policy from that profile and evaluates only its backups. Without `--profile`, PBM uses the main configuration and evaluates backups in the main storage.
 
-For details about creating and managing storage profiles, see [Multiple storages for backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.html).
+For details about creating and managing storage profiles, see [Multiple storages for backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.md).
 
 ## Retention by backup type
 
@@ -225,13 +225,13 @@ You can schedule lifecycle cleanup with `cron` or another scheduler. Use `--yes`
 
 Run lifecycle cleanup at a different time from scheduled backups. The following example evaluates the main storage every day at 03:00. It writes JSON output to one log file and progress messages or errors to another:
 
-```
+```bash
 0 3 * * * /usr/bin/pbm cleanup --lifecycle --yes --wait --out=json >> /var/log/pbm-lifecycle.jsonl 2>> /var/log/pbm-lifecycle.err
 ```
 
 To automate cleanup for a storage profile, include `--profile=<PROFILE_NAME>`:
 
-```
+```bash
 0 3 * * * /usr/bin/pbm cleanup --lifecycle --profile=physical-backup --yes --wait --out=json >> /var/log/pbm-lifecycle-physical.jsonl 2>> /var/log/pbm-lifecycle-physical.err
 ```
 
@@ -239,21 +239,21 @@ To automate cleanup for a storage profile, include `--profile=<PROFILE_NAME>`:
 
 PBM applies the following safeguards when it evaluates and deletes backups:
 
-| **Situation**                                                                                                                                                                 | **PBM behavior**                                                                                                                                                                                     |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Lifecycle management is disabled                                                                                                                                              | Keeps all backups and does not produce deletion targets.                                                                                                                                             |
-| Cleanup would retain fewer successful restore points than `minKeep`                                                                                                           | Aborts the cleanup.                                                                                                                                                                                  |
-| A backup is required as the base for an active [point-in-time recovery](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.html) timeline | Keeps the backup and reports it as a PITR base snapshot.                                                                                                                                             |
-| A retained backup belongs to an incremental chain                                                                                                                             | Keeps the complete chain required to restore that backup.                                                                                                                                            |
-| An incremental chain is incomplete or invalid                                                                                                                                 | Keeps the affected chain members.                                                                                                                                                                    |
-| A backup is in progress                                                                                                                                                       | Excludes it from lifecycle evaluation.                                                                                                                                                               |
-| A selective backup is present                                                                                                                                                 | Excludes it from lifecycle cleanup and keeps it.                                                                                                                                                     |
-| A backup matches more than one retention rule                                                                                                                                 | Keeps it until it no longer matches any rule.                                                                                                                                                        |
-| A backup failed or was canceled                                                                                                                                               | Keeps it when `purgeFailed` is `false`. When `purgeFailed` is `true`, keeps it only within the daily retention period. Failed and canceled backups are not selected for weekly or monthly retention. |
+| **Situation**                                                                                                                                                               | **PBM behavior**                                                                                                                                                                                     |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lifecycle management is disabled                                                                                                                                            | Keeps all backups and does not produce deletion targets.                                                                                                                                             |
+| Cleanup would retain fewer successful restore points than `minKeep`                                                                                                         | Aborts the cleanup.                                                                                                                                                                                  |
+| A backup is required as the base for an active [point-in-time recovery](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.md) timeline | Keeps the backup and reports it as a PITR base snapshot.                                                                                                                                             |
+| A retained backup belongs to an incremental chain                                                                                                                           | Keeps the complete chain required to restore that backup.                                                                                                                                            |
+| An incremental chain is incomplete or invalid                                                                                                                               | Keeps the affected chain members.                                                                                                                                                                    |
+| A backup is in progress                                                                                                                                                     | Excludes it from lifecycle evaluation.                                                                                                                                                               |
+| A selective backup is present                                                                                                                                               | Excludes it from lifecycle cleanup and keeps it.                                                                                                                                                     |
+| A backup matches more than one retention rule                                                                                                                               | Keeps it until it no longer matches any rule.                                                                                                                                                        |
+| A backup failed or was canceled                                                                                                                                             | Keeps it when `purgeFailed` is `false`. When `purgeFailed` is `true`, keeps it only within the daily retention period. Failed and canceled backups are not selected for weekly or monthly retention. |
 
 ## Next steps
 
-- [Configure PBM](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/config.html)
-- [Multiple storages for backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.html)
-- [Delete backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/delete-backup.html)
-- [Point-in-time recovery](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.html)
+- [Configure PBM](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/config.md)
+- [Multiple storages for backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.md)
+- [Delete backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/delete-backup.md)
+- [Point-in-time recovery](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.md)

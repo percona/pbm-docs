@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/install/docker.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/install/docker.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/install/docker.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6570,7 +6570,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li><a href="configure-authentication.html#create-the-pbm-user">Create the pbm user</a> in your deployment. You will need this user credentials to start Percona Backup for MongoDB container. </li>
 <li>For physical backups, make sure to use a container that includes both the <code>mongod</code> binary as well as the PBM files. Here is an example Dockerfile:</li>
 </ul>
-<div class="highlight"><pre><span></span><code>FROM<span class="w"> </span>percona/percona-server-mongodb:latest<span class="w"> </span>AS<span class="w"> </span>mdb
+<div class="language-bash highlight"><pre><span></span><code>FROM<span class="w"> </span>percona/percona-server-mongodb:latest<span class="w"> </span>AS<span class="w"> </span>mdb
 FROM<span class="w"> </span>percona/percona-backup-mongodb:latest<span class="w"> </span>AS<span class="w"> </span>pbm<span class="w"> </span>
 
 FROM<span class="w"> </span>oraclelinux:8<span class="w"> </span>
@@ -6585,7 +6585,7 @@ COPY<span class="w"> </span>--from<span class="o">=</span>pbm<span class="w"> </
 </ul>
 <h2 id="start-percona-backup-for-mongodb">Start Percona Backup for MongoDB<a data-markdown-ignore class="headerlink" href="#start-percona-backup-for-mongodb" title="Permanent link">¶</a></h2>
 <p>Start Percona Backup for MongoDB container with the following command:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--name<span class="w"> </span>&lt;container-name&gt;<span class="w"> </span>-e<span class="w"> </span><span class="nv">PBM_MONGODB_URI</span><span class="o">=</span><span class="s2">"mongodb://&lt;PBM_USER&gt;:&lt;PBM_USER_PASSWORD&gt;@&lt;HOST&gt;:&lt;PORT&gt;"</span><span class="w"> </span>-d<span class="w"> </span>percona/percona-backup-mongodb:&lt;tag&gt;
+<div class="language-bash highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--name<span class="w"> </span>&lt;container-name&gt;<span class="w"> </span>-e<span class="w"> </span><span class="nv">PBM_MONGODB_URI</span><span class="o">=</span><span class="s2">"mongodb://&lt;PBM_USER&gt;:&lt;PBM_USER_PASSWORD&gt;@&lt;HOST&gt;:&lt;PORT&gt;"</span><span class="w"> </span>-d<span class="w"> </span>percona/percona-backup-mongodb:&lt;tag&gt;
 </code></pre></div>
 <p>Where:</p>
 <ul>
@@ -6599,17 +6599,17 @@ COPY<span class="w"> </span>--from<span class="o">=</span>pbm<span class="w"> </
 <ol>
 <li>
 <p>Start a Bash session:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>&lt;container-name&gt;<span class="w"> </span>bash
+<div class="language-bash highlight"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>&lt;container-name&gt;<span class="w"> </span>bash
 </code></pre></div>
 </li>
 <li>
 <p>Create a YAML configuration file:</p>
-<div class="highlight"><pre><span></span><code>vi<span class="w"> </span>/tmp/pbm_config.yaml
+<div class="language-bash highlight"><pre><span></span><code>vi<span class="w"> </span>/tmp/pbm_config.yaml
 </code></pre></div>
 </li>
 <li>
 <p>Specify remote storage parameters in the config file. The following example is for S3-compatible backup storage. Check what <a href="../details/storage-configuration.html">other storages are supported</a>:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3</span>
 <span class="w">    </span><span class="nt">s3</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;your-region-here&gt;</span>
@@ -6621,7 +6621,7 @@ COPY<span class="w"> </span>--from<span class="o">=</span>pbm<span class="w"> </
 </li>
 <li>
 <p>Upload the config file: </p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span>/tmp/pbm_config.yaml
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span>/tmp/pbm_config.yaml
 </code></pre></div>
 <p>The command output displays your uploaded configuration.</p>
 </li>
@@ -6629,7 +6629,7 @@ COPY<span class="w"> </span>--from<span class="o">=</span>pbm<span class="w"> </
 <h2 id="run-percona-backup-for-mongodb">Run Percona Backup for MongoDB<a data-markdown-ignore class="headerlink" href="#run-percona-backup-for-mongodb" title="Permanent link">¶</a></h2>
 <p>Percona Backup for MongoDB command line utility (<code>pbm</code>) provides the set of commands to control backups: create, restore, cancel backups, etc. </p>
 <p>For example, to start a backup, use the following command:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>&lt;container-name&gt;<span class="w"> </span>pbm<span class="w"> </span>backup
+<div class="language-bash highlight"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>&lt;container-name&gt;<span class="w"> </span>pbm<span class="w"> </span>backup
 </code></pre></div>
 <p>where <code>&lt;container-name&gt;</code> is the name you assigned to the container and <code>pbm backup</code> is the command to start a backup.</p>
 <p>In the same way you can run other pbm commands. Find the full list of available commands in <a href="https://docs.percona.com/percona-backup-mongodb/2.14.0/reference/pbm-commands.html">Percona Backup for MongoDB reference</a>.</p>
@@ -6744,8 +6744,6 @@ COPY<span class="w"> </span>--from<span class="o">=</span>pbm<span class="w"> </
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

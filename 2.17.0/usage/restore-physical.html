@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-physical.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-physical.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-physical.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6677,7 +6677,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Disable point-in-time recovery. Restore and point-in-time recovery oplog slicing operations are incompatible with each other and cannot be run simultaneously. </p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>pitr.enabled<span class="o">=</span><span class="nb">false</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>pitr.enabled<span class="o">=</span><span class="nb">false</span>
 </code></pre></div>
 </li>
 <li>
@@ -6694,12 +6694,12 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>Stop the arbiter nodes manually since there’s no <code>pbm-agent</code> on these nodes to do that automatically.</li>
 <li>
 <p>Check that the <code>systemctl</code> restart policy for the <code>pbm-agent.service</code> and <code>mongod.service</code> processes is not set to <code>always</code> or <code>on-success</code>:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>show<span class="w"> </span>mongod.service<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>Restart
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>show<span class="w"> </span>mongod.service<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>Restart
 sudo<span class="w"> </span>systemctl<span class="w"> </span>show<span class="w"> </span>pbm-agent.service<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>Restart
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Restart=no
+<div class="language-text no-copy highlight"><pre><span></span><code>Restart=no
 RestartUSec=100ms
 </code></pre></div>
 </details>
@@ -6716,12 +6716,12 @@ RestartUSec=100ms
 <ol>
 <li>
 <p>List the backups </p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>list
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>list
 </code></pre></div>
 </li>
 <li>
 <p>Make a restore</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>&lt;backup_name&gt;
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>&lt;backup_name&gt;
 </code></pre></div>
 <div class="admonition admonition">
 <p class="admonition-title">Version added: <a href="../release-notes/2.14.0.html">2.14.0</a></p>
@@ -6731,7 +6731,7 @@ RestartUSec=100ms
 </li>
 <li>
 <p><a href="restore-progress.html">Track the restore progress</a> using the <code>pbm describe-restore</code> command. Don’t run any other commands since they may interrupt the restore flow and cause the issues with the database.</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>describe-restore<span class="w"> </span>&lt;restore_name&gt;<span class="w"> </span>-c<span class="w"> </span>pbm_config.yaml
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>describe-restore<span class="w"> </span>&lt;restore_name&gt;<span class="w"> </span>-c<span class="w"> </span>pbm_config.yaml
 </code></pre></div>
 </li>
 </ol>
@@ -6747,7 +6747,7 @@ RestartUSec=100ms
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>You may see the following message in the <code>mongod</code> logs after the cluster restart:</p>
-<div class="no-copy highlight"><pre><span></span><code>"s":"I",  "c":"CONTROL",  "id":20712,   "ctx":"LogicalSessionCacheReap","msg":"Sessions collection is not set up; waiting until next sessions reap interval","attr":{"error":"NamespaceNotFound: config.system.sessions does not exist"}}}}
+<div class="language-text no-copy highlight"><pre><span></span><code>"s":"I",  "c":"CONTROL",  "id":20712,   "ctx":"LogicalSessionCacheReap","msg":"Sessions collection is not set up; waiting until next sessions reap interval","attr":{"error":"NamespaceNotFound: config.system.sessions does not exist"}}}}
 </code></pre></div>
 <p>This is expected behavior of periodic checks upon the database start. During the restore, the <code>config.system.sessions</code> collection is dropped but Percona Server for MongoDB recreates it eventually. It is a normal procedure. No action is required from your end.</p>
 </div>
@@ -6757,7 +6757,7 @@ RestartUSec=100ms
 </li>
 <li>
 <p>Run the following command to resync the backup list with the storage:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--force-resync<span class="w"> </span>-w
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--force-resync<span class="w"> </span>-w
 </code></pre></div>
 </li>
 <li>
@@ -6776,18 +6776,18 @@ RestartUSec=100ms
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_1_1"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 3a2 2 0 0 1 2-2h9.982a2 2 0 0 1 1.414.586l4.018 4.018A2 2 0 0 1 21 7.018V21a2 2 0 0 1-2 2H4.75a.75.75 0 0 1 0-1.5H19a.5.5 0 0 0 .5-.5V8.5h-4a2 2 0 0 1-2-2v-4H5a.5.5 0 0 0-.5.5v6.25a.75.75 0 0 1-1.5 0Zm12-.5v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 0-.146-.336l-4.018-4.018A.5.5 0 0 0 15 2.5"></path><path d="M4.53 12.24a.75.75 0 0 1-.039 1.06l-2.639 2.45 2.64 2.45a.75.75 0 1 1-1.022 1.1l-3.23-3a.75.75 0 0 1 0-1.1l3.23-3a.75.75 0 0 1 1.06.04m3.979 1.06a.75.75 0 1 1 1.02-1.1l3.231 3a.75.75 0 0 1 0 1.1l-3.23 3a.75.75 0 1 1-1.021-1.1l2.639-2.45-2.64-2.45Z"></path></svg></span> Configuration file</label><label for="__tabbed_1_2"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 19V7H4v12zm0-16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-7 14v-2h5v2zm-3.42-4L5.57 9H8.4l3.3 3.3c.39.39.39 1.03 0 1.42L8.42 17H5.59z"></path></svg></span> Command line</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="nt">restore</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">restore</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">mongodLocation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/mongod</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>restore.mongodLocation<span class="o">=</span>/path/to/mongod/
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>restore.mongodLocation<span class="o">=</span>/path/to/mongod/
 </code></pre></div>
 </div>
 </div>
 </div>
 <p>If you have different paths to <code>mongod</code> binaries on every node of your cluster / replica set, use the <code>mongodLocationMap</code> option to specify the custom path for each node.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">restore</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">restore</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">mongodLocationMap</span><span class="p">:</span>
 <span class="w">       </span><span class="s">"node01:27017"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/mongod</span>
 <span class="w">       </span><span class="s">"node03:27017"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/another/path/to/mongod</span>
@@ -6801,7 +6801,7 @@ RestartUSec=100ms
 <p>Here’s how it works:</p>
 <p>During the physical restore, Percona Backup for MongoDB starts the workers. The number of workers equals to the number of CPU cores by default. Each worker has a memory buffer allocated for it. The buffer is split into spans for the size of the data chunk. The worker acquires the span to download a data chunk and stores it into the buffer. When the buffer is full, the worker waits for the free span to continue the download.   </p>
 <p>You can fine-tune the parallel download depending on your hardware resources and database load. Edit the PBM configuration file and specify the following settings:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">restore</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">restore</span><span class="p">:</span>
 <span class="w">   </span><span class="nt">numDownloadWorkers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;int&gt;</span>
 <span class="w">   </span><span class="nt">maxDownloadBufferMb</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;int&gt;</span>
 <span class="w">   </span><span class="nt">downloadChunkMb</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">32</span>
@@ -6814,11 +6814,11 @@ RestartUSec=100ms
 <h3 id="parallel-file-copy-for-filesystem-or-nfs-storage">Parallel file copy for filesystem or NFS storage<a data-markdown-ignore class="headerlink" href="#parallel-file-copy-for-filesystem-or-nfs-storage" title="Permanent link">¶</a></h3>
 <p>By default, PBM copies backup files sequentially during a physical restore from filesystem or NFS storage. On fast NFS mounts, this limits restore throughput regardless of available network bandwidth.</p>
 <p>To copy files in parallel, set <code>restore.numParallelFiles</code> in the PBM configuration:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">restore</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">restore</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">numParallelFiles</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
 </code></pre></div>
 <p>Or pass <code>--num-parallel-files</code>:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>&lt;backup_name&gt;<span class="w"> </span>--num-parallel-files<span class="o">=</span><span class="m">4</span>
+<div class="language-sh highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>&lt;backup_name&gt;<span class="w"> </span>--num-parallel-files<span class="o">=</span><span class="m">4</span>
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -6941,8 +6941,6 @@ RestartUSec=100ms
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.13.0.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.13.0.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.13.0.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6644,7 +6644,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h3 id="selective-backups-including-users-and-roles">Selective backups including users and roles<a data-markdown-ignore class="headerlink" href="#selective-backups-including-users-and-roles" title="Permanent link">¶</a></h3>
 <p>Percona Backup for MongoDB already supports selective backups of databases and collections. Now, the selective backup can also include users and roles defined within the database. This ensures that access control is restored along with the data.</p>
 <p>To back up a specific namespace and include users and roles:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span>--ns<span class="o">=</span><span class="s2">"mydb.*"</span><span class="w"> </span>--with-users-and-roles
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span>--ns<span class="o">=</span><span class="s2">"mydb.*"</span><span class="w"> </span>--with-users-and-roles
 </code></pre></div>
 <p>For detailed information about this feature, see our <a href="https://docs.percona.com/percona-backup-mongodb/2.14.0/usage/backup-selective.html#selective-backup-with-users-and-roles">documentation</a>.</p>
 </div>
@@ -6814,8 +6814,6 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

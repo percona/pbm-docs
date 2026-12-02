@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-lifecycle-management.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-lifecycle-management.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-lifecycle-management.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6816,7 +6816,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>Monthly retention uses 30-day windows.</li>
 </ul>
 <p>PBM keeps the newest backup of each type in every window. This strategy works well when backup times vary or an occasional scheduled backup is missed.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">lifecycle</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">lifecycle</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">strategy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rolling</span>
 </code></pre></div>
 <h3 id="calendar-strategy">Calendar strategy<a data-markdown-ignore class="headerlink" href="#calendar-strategy" title="Permanent link">¶</a></h3>
@@ -6828,7 +6828,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>If no backup exists on the target day, PBM keeps the closest eligible backup in that week or month. When <code>monthlyDay</code> is later than the last day of a month, PBM uses the last day of that month as the target.</p>
 <details class="example">
 <summary>Keep Friday and mid-month backups</summary>
-<div class="highlight"><pre><span></span><code><span class="nt">lifecycle</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">lifecycle</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">strategy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">calendar</span>
 <span class="w">  </span><span class="nt">weeklyRetention</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
 <span class="w">  </span><span class="nt">weeklyDay</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
@@ -6906,15 +6906,15 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </tbody>
 </table>
 <p>You can set an individual option from the command line:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>lifecycle.dailyRetention<span class="o">=</span><span class="m">7</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>lifecycle.dailyRetention<span class="o">=</span><span class="m">7</span>
 </code></pre></div>
 <p>To apply several settings together, add the <code>lifecycle</code> section to the configuration file:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span>&lt;PATH_TO_CONFIG_FILE&gt;<span class="w"> </span>--wait
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span>&lt;PATH_TO_CONFIG_FILE&gt;<span class="w"> </span>--wait
 </code></pre></div>
 <h2 id="example-policies">Example policies<a data-markdown-ignore class="headerlink" href="#example-policies" title="Permanent link">¶</a></h2>
 <h3 id="rolling-retention">Rolling retention<a data-markdown-ignore class="headerlink" href="#rolling-retention" title="Permanent link">¶</a></h3>
 <p>The following policy keeps all eligible backups for seven days, one backup of each type per week for four weeks, and one backup of each type per 30-day window for 12 months:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">lifecycle</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">lifecycle</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">strategy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rolling</span>
 <span class="w">  </span><span class="nt">minKeep</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
@@ -6926,7 +6926,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>With <code>purgeFailed: true</code>, failed and canceled backups are kept during the seven-day daily retention period and become eligible for deletion after that period.</p>
 <h3 id="calendar-retention">Calendar retention<a data-markdown-ignore class="headerlink" href="#calendar-retention" title="Permanent link">¶</a></h3>
 <p>The following policy keeps all eligible backups for 14 days, one backup of each type closest to Friday for eight calendar weeks, and one backup of each type closest to the 15<sup>th</sup> for six calendar months:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">lifecycle</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">lifecycle</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">strategy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">calendar</span>
 <span class="w">  </span><span class="nt">minKeep</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
@@ -6942,18 +6942,18 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Enable the policy:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>lifecycle.enabled<span class="o">=</span><span class="nb">true</span><span class="w"> </span>--wait
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>lifecycle.enabled<span class="o">=</span><span class="nb">true</span><span class="w"> </span>--wait
 </code></pre></div>
 </li>
 <li>
 <p>Preview the result:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>cleanup<span class="w"> </span>--lifecycle<span class="w"> </span>--dry-run
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>cleanup<span class="w"> </span>--lifecycle<span class="w"> </span>--dry-run
 </code></pre></div>
 <p>PBM reports the backups it would keep and purge without deleting any data. Review the <strong>Backups to PURGE</strong> list carefully.</p>
 </li>
 <li>
 <p>Run the cleanup:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>cleanup<span class="w"> </span>--lifecycle<span class="w"> </span>--wait
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>cleanup<span class="w"> </span>--lifecycle<span class="w"> </span>--wait
 </code></pre></div>
 <p>PBM displays the lifecycle report and asks you to confirm the deletion. Enter <code>N</code> or press <code>Ctrl+C</code> at the confirmation prompt to cancel.</p>
 <p>The <code>--wait</code> flag keeps the command attached until the cleanup finishes. Without it, PBM starts the cleanup and returns control to the shell.</p>
@@ -6966,7 +6966,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h2 id="apply-a-policy-to-a-storage-profile">Apply a policy to a storage profile<a data-markdown-ignore class="headerlink" href="#apply-a-policy-to-a-storage-profile" title="Permanent link">¶</a></h2>
 <p>The lifecycle policy in the main PBM configuration applies only to backups in the main storage. A policy in a storage profile applies only to backups created in that profile.</p>
 <p>For example, create <code>pbm-physical.conf</code> with the storage and lifecycle settings for the profile:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3</span>
 <span class="w">  </span><span class="nt">s3</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">us-east-1</span>
@@ -6983,13 +6983,13 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <span class="w">  </span><span class="nt">monthlyRetention</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12</span>
 </code></pre></div>
 <p>Add the profile:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>profile<span class="w"> </span>add<span class="w"> </span>physical-backup<span class="w"> </span>pbm-physical.conf<span class="w"> </span>--wait
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>profile<span class="w"> </span>add<span class="w"> </span>physical-backup<span class="w"> </span>pbm-physical.conf<span class="w"> </span>--wait
 </code></pre></div>
 <p>Preview the policy for this profile:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>cleanup<span class="w"> </span>--lifecycle<span class="w"> </span>--profile<span class="o">=</span>physical-backup<span class="w"> </span>--dry-run
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>cleanup<span class="w"> </span>--lifecycle<span class="w"> </span>--profile<span class="o">=</span>physical-backup<span class="w"> </span>--dry-run
 </code></pre></div>
 <p>Run the cleanup after reviewing the report:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>cleanup<span class="w"> </span>--lifecycle<span class="w"> </span>--profile<span class="o">=</span>physical-backup<span class="w"> </span>--wait
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>cleanup<span class="w"> </span>--lifecycle<span class="w"> </span>--profile<span class="o">=</span>physical-backup<span class="w"> </span>--wait
 </code></pre></div>
 <p>When you specify <code>--profile</code>, PBM uses the lifecycle policy from that profile and evaluates only its backups. Without <code>--profile</code>, PBM uses the main configuration and evaluates backups in the main storage.</p>
 <p>For details about creating and managing storage profiles, see <a href="../features/multi-storage.html">Multiple storages for backups</a>.</p>
@@ -7000,10 +7000,10 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h2 id="automate-lifecycle-cleanup">Automate lifecycle cleanup<a data-markdown-ignore class="headerlink" href="#automate-lifecycle-cleanup" title="Permanent link">¶</a></h2>
 <p>You can schedule lifecycle cleanup with <code>cron</code> or another scheduler. Use <code>--yes</code> so the command does not wait for confirmation, and keep <code>minKeep</code> enabled as a safeguard.</p>
 <p>Run lifecycle cleanup at a different time from scheduled backups. The following example evaluates the main storage every day at 03:00. It writes JSON output to one log file and progress messages or errors to another:</p>
-<div class="highlight"><pre><span></span><code><span class="m">0</span><span class="w"> </span><span class="m">3</span><span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>/usr/bin/pbm<span class="w"> </span>cleanup<span class="w"> </span>--lifecycle<span class="w"> </span>--yes<span class="w"> </span>--wait<span class="w"> </span>--out<span class="o">=</span>json<span class="w"> </span>&gt;&gt;<span class="w"> </span>/var/log/pbm-lifecycle.jsonl<span class="w"> </span><span class="m">2</span>&gt;&gt;<span class="w"> </span>/var/log/pbm-lifecycle.err
+<div class="language-bash highlight"><pre><span></span><code><span class="m">0</span><span class="w"> </span><span class="m">3</span><span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>/usr/bin/pbm<span class="w"> </span>cleanup<span class="w"> </span>--lifecycle<span class="w"> </span>--yes<span class="w"> </span>--wait<span class="w"> </span>--out<span class="o">=</span>json<span class="w"> </span>&gt;&gt;<span class="w"> </span>/var/log/pbm-lifecycle.jsonl<span class="w"> </span><span class="m">2</span>&gt;&gt;<span class="w"> </span>/var/log/pbm-lifecycle.err
 </code></pre></div>
 <p>To automate cleanup for a storage profile, include <code>--profile=&lt;PROFILE_NAME&gt;</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="m">0</span><span class="w"> </span><span class="m">3</span><span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>/usr/bin/pbm<span class="w"> </span>cleanup<span class="w"> </span>--lifecycle<span class="w"> </span>--profile<span class="o">=</span>physical-backup<span class="w"> </span>--yes<span class="w"> </span>--wait<span class="w"> </span>--out<span class="o">=</span>json<span class="w"> </span>&gt;&gt;<span class="w"> </span>/var/log/pbm-lifecycle-physical.jsonl<span class="w"> </span><span class="m">2</span>&gt;&gt;<span class="w"> </span>/var/log/pbm-lifecycle-physical.err
+<div class="language-bash highlight"><pre><span></span><code><span class="m">0</span><span class="w"> </span><span class="m">3</span><span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>/usr/bin/pbm<span class="w"> </span>cleanup<span class="w"> </span>--lifecycle<span class="w"> </span>--profile<span class="o">=</span>physical-backup<span class="w"> </span>--yes<span class="w"> </span>--wait<span class="w"> </span>--out<span class="o">=</span>json<span class="w"> </span>&gt;&gt;<span class="w"> </span>/var/log/pbm-lifecycle-physical.jsonl<span class="w"> </span><span class="m">2</span>&gt;&gt;<span class="w"> </span>/var/log/pbm-lifecycle-physical.err
 </code></pre></div>
 <h2 id="cleanup-safeguards">Cleanup safeguards<a data-markdown-ignore class="headerlink" href="#cleanup-safeguards" title="Permanent link">¶</a></h2>
 <p>PBM applies the following safeguards when it evaluates and deletes backups:</p>
@@ -7169,8 +7169,6 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

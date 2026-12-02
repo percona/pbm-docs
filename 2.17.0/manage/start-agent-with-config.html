@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/start-agent-with-config.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/start-agent-with-config.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/start-agent-with-config.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6502,7 +6502,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Create a configuration file. For example, <code>/etc/pbm-agent.yaml</code>. </p>
-<div class="highlight"><span class="filename">/etc/pbm-agent.yaml</span><pre><span></span><code><span class="nt">mongodb-uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mongodb://pbm:mysecret@localhost:27017/</span>
+<div class="language-yaml highlight"><span class="filename">/etc/pbm-agent.yaml</span><pre><span></span><code><span class="nt">mongodb-uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mongodb://pbm:mysecret@localhost:27017/</span>
 <span class="nt">backup</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">dump-parallel-collections</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
 <span class="nt">log</span><span class="p">:</span>
@@ -6513,7 +6513,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 <li>
 <p>Modify the <code>pbm-agent.service</code> systemd unit file. Specify the path to the configuration file for the <code>ExecStart</code> parameter. </p>
-<div class="highlight"><span class="filename">pbm-agent.service</span><pre><span></span><code>....
+<div class="language-text highlight"><span class="filename">pbm-agent.service</span><pre><span></span><code>....
 
 [Service]
 ....
@@ -6524,7 +6524,7 @@ ExecStart=/usr/bin/pbm-agent -f /etc/pbm-agent.yaml
 </li>
 <li>
 <p>Start the <code>pbm-agent</code>.</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>pbm-agent
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>pbm-agent
 </code></pre></div>
 </li>
 </ol>
@@ -6533,7 +6533,7 @@ ExecStart=/usr/bin/pbm-agent -f /etc/pbm-agent.yaml
 <ol>
 <li>
 <p>Create the configuration file. Specify the <code>pbm</code> user credentials in the MongoDB connection string URI.</p>
-<div class="highlight"><span class="filename">/etc/pbm-agent.yaml</span><pre><span></span><code><span class="nt">mongodb-uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mongodb://pbm:mysecret@localhost:27017/</span>
+<div class="language-yaml highlight"><span class="filename">/etc/pbm-agent.yaml</span><pre><span></span><code><span class="nt">mongodb-uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mongodb://pbm:mysecret@localhost:27017/</span>
 <span class="nt">backup</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">dump-parallel-collections</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
 <span class="nt">log</span><span class="p">:</span>
@@ -6547,7 +6547,7 @@ ExecStart=/usr/bin/pbm-agent -f /etc/pbm-agent.yaml
 </li>
 <li>
 <p>Start the <code>pbm-agent</code>:</p>
-<div class="highlight"><pre><span></span><code>pbm-agent<span class="w"> </span>-f<span class="w"> </span>/etc/pbm-agent.yaml
+<div class="language-bash highlight"><pre><span></span><code>pbm-agent<span class="w"> </span>-f<span class="w"> </span>/etc/pbm-agent.yaml
 </code></pre></div>
 </li>
 </ol>
@@ -6661,8 +6661,6 @@ ExecStart=/usr/bin/pbm-agent -f /etc/pbm-agent.yaml
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

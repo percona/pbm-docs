@@ -7,7 +7,7 @@
 `mongodump` is a “logical” backup solution only while Percona Backup for MongoDB supports both logical and physical backups. Both solutions have equal performance for non-sharded replica sets. However, as opposed to `mongodump`, Percona Backup for MongoDB allows you to achieve the following goals:
 
 - Make consistent backups and restores in sharded clusters.
-- Backup / restore both the whole data set and specific namespaces —— databases and collections. (See [Selective backup and restore](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/selective-backup.html) for more information.)
+- Backup / restore both the whole data set and specific namespaces —— databases and collections. (See [Selective backup and restore](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/selective-backup.md) for more information.)
 - Restore your database to a specific point in time.
 - Run backups / restores on each replica set in parallel while `mongodump` runs in one process on `mongos` node.
 
@@ -19,7 +19,7 @@ Starting with version 2.0.1, you can change the time zone for `pbm logs` output.
 
 ## Can I restore a single collection with Percona Backup for MongoDB?
 
-Yes. Starting with version 2.0.0, you can restore a single collection with Percona Backup for MongoDB. This functionality is available for logical backups and restores only. To learn more, see [Selective backup and restore](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/selective-backup.html).
+Yes. Starting with version 2.0.0, you can restore a single collection with Percona Backup for MongoDB. This functionality is available for logical backups and restores only. To learn more, see [Selective backup and restore](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/selective-backup.md).
 
 ## Can I back up specific shards in a cluster?
 
@@ -61,7 +61,7 @@ If your backup continues to fail after automatic retries, do the following:
 
 ## Can I install PBM on MacBook?
 
-You cannot install PBM on MacBook using the package manager. PBM packages are available and tested for Linux distributions only. However, you can run PBM on MacBook as a Docker container. See the [Run in Docker](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/docker.html) guide for guidelines.
+You cannot install PBM on MacBook using the package manager. PBM packages are available and tested for Linux distributions only. However, you can run PBM on MacBook as a Docker container. See the [Run in Docker](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/docker.md) guide for guidelines.
 
 ## Can I connect PBM to MongoDB with disabled authorization?
 

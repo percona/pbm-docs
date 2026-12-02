@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/details/oci-wif.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/details/oci-wif.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/details/oci-wif.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6584,7 +6584,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>
 <p><strong>Create a dynamic group for the instance</strong></p>
 <p>OCI IAM policies cannot target individual instances directly. You must first add the instance to a dynamic group, then write a policy against that group.</p>
-<div class="highlight"><pre><span></span><code>oci<span class="w"> </span>iam<span class="w"> </span>dynamic-group<span class="w"> </span>create<span class="w"> </span><span class="se">\</span>
+<div class="language-sh highlight"><pre><span></span><code>oci<span class="w"> </span>iam<span class="w"> </span>dynamic-group<span class="w"> </span>create<span class="w"> </span><span class="se">\</span>
 --region<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME_REGION</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 --compartment-id<span class="w"> </span><span class="s2">"</span><span class="nv">$TENANCY_OCID</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 --name<span class="w"> </span><span class="s2">"</span><span class="nv">$INSTANCE_DYNAMIC_GROUP_NAME</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
@@ -6622,7 +6622,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>
 <p><strong>Create an IAM policy</strong></p>
 <p>Grant the dynamic group permission to manage objects in the target bucket:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">INSTANCE_POLICY_STATEMENT</span><span class="o">=</span><span class="s2">"Allow dynamic-group </span><span class="nv">$INSTANCE_DYNAMIC_GROUP_NAME</span><span class="s2"> \</span>
+<div class="language-sh highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">INSTANCE_POLICY_STATEMENT</span><span class="o">=</span><span class="s2">"Allow dynamic-group </span><span class="nv">$INSTANCE_DYNAMIC_GROUP_NAME</span><span class="s2"> \</span>
 <span class="s2">to manage objects in compartment </span><span class="nv">$COMPARTMENT_NAME</span><span class="s2"> \</span>
 <span class="s2">where target.bucket.name = '</span><span class="nv">$BUCKET_NAME</span><span class="s2">'"</span>
 
@@ -6660,7 +6660,7 @@ oci<span class="w"> </span>iam<span class="w"> </span>policy<span class="w"> </s
 <li>
 <p><strong>Configure PBM authentication</strong></p>
 <p>In your PBM configuration, set the storage type to <code>oci</code> and the credentials type to <code>instancePrincipal</code>. No key file or passphrase is needed.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">oci</span>
 <span class="w">  </span><span class="nt">oci</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;bucket_region&gt;</span>
@@ -6679,7 +6679,7 @@ oci<span class="w"> </span>iam<span class="w"> </span>policy<span class="w"> </s
 <p>Your OKE cluster must be an <strong>enhanced cluster</strong> with Workload Identity enabled. Basic clusters do not support this feature.</p>
 </div>
 <p>In your PBM configuration, set the storage type to <code>oci</code> and the credentials type to <code>okeWorkloadIdentity</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">oci</span>
 <span class="w">  </span><span class="nt">oci</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;bucket_region&gt;</span>
@@ -6799,8 +6799,6 @@ oci<span class="w"> </span>iam<span class="w"> </span>policy<span class="w"> </s
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -7025,7 +7025,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h2 id="pbm-backup">pbm backup<a data-markdown-ignore class="headerlink" href="#pbm-backup" title="Permanent link">¶</a></h2>
 <p>Creates a backup snapshot and saves it in the remote backup storage.</p>
 <p>The command has the following syntax:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span>
 </code></pre></div>
 <p>For more information about using <code>pbm backup</code>, see <a href="../usage/start-backup.html">Starting a backup</a></p>
 <p>The command accepts the following flags:</p>
@@ -7085,7 +7085,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </table>
 <details>
 <summary>JSON output</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;backup_name&gt;"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"storage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;my-backup-dir&gt;"</span>
 <span class="p">}</span>
@@ -7094,7 +7094,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h2 id="pbm-backup-finish">pbm backup-finish<a data-markdown-ignore class="headerlink" href="#pbm-backup-finish" title="Permanent link">¶</a></h2>
 <p>Closes the <code>backupCursor</code> and finishes the external backup. Must be run after running <code>pbm backup -t external</code>. To learn more, refer to <a href="../features/snapshots.html">API for snapshot-based physical backups</a>.</p>
 <p>The command has the following syntax:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>backup-finish<span class="w"> </span><span class="o">[</span>backup-name<span class="o">]</span><span class="w"> </span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>backup-finish<span class="w"> </span><span class="o">[</span>backup-name<span class="o">]</span><span class="w"> </span>
 </code></pre></div>
 <h2 id="pbm-cancel-backup">pbm cancel-backup<a data-markdown-ignore class="headerlink" href="#pbm-cancel-backup" title="Permanent link">¶</a></h2>
 <p>Cancels a running backup. The backup is marked as canceled in the backup list.</p>
@@ -7115,7 +7115,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </table>
 <details>
 <summary>JSON output</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"msg"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Backup cancellation has started"</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -7123,7 +7123,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h2 id="pbm-cleanup">pbm cleanup<a data-markdown-ignore class="headerlink" href="#pbm-cleanup" title="Permanent link">¶</a></h2>
 <p>Deletes outdated backup snapshots and point-in-time recovery oplog slices.</p>
 <p>The command has the following syntax:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>cleanup<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>cleanup<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span>
 </code></pre></div>
 <p>The command accepts the following flags:</p>
 <table>
@@ -7163,7 +7163,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h2 id="pbm-config">pbm config<a data-markdown-ignore class="headerlink" href="#pbm-config" title="Permanent link">¶</a></h2>
 <p>Sets, changes or lists Percona Backup for MongoDB configuration.</p>
 <p>The command has the following syntax:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>&lt;key&gt;<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>&lt;key&gt;<span class="o">]</span>
 </code></pre></div>
 <p>The command accepts the following flags:</p>
 <table>
@@ -7210,7 +7210,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </table>
 <details>
 <summary>PBM configuration output</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"pitr"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"oplogSpanMin"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
@@ -7237,7 +7237,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </details>
 <details>
 <summary>Setting a config value</summary>
-<div class="highlight"><pre><span></span><code><span class="p">[</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">[</span>
 <span class="w">  </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pitr.enabled"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"true"</span>
@@ -7248,7 +7248,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h2 id="pbm-delete-backup">pbm delete-backup<a data-markdown-ignore class="headerlink" href="#pbm-delete-backup" title="Permanent link">¶</a></h2>
 <p>Deletes the specified backup snapshot or all backup snapshots that are older than the specified time with the option to filter by specific type. The command deletes backups that are not running regardless of the remote backup storage being used.</p>
 <p>The following is the command syntax:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>delete-backup<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>&lt;name&gt;<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>delete-backup<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>&lt;name&gt;<span class="o">]</span>
 </code></pre></div>
 <p>The command accepts the following flags:</p>
 <table>
@@ -7288,7 +7288,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h2 id="pbm-delete-pitr">pbm delete-pitr<a data-markdown-ignore class="headerlink" href="#pbm-delete-pitr" title="Permanent link">¶</a></h2>
 <p>Deletes oplog slices produced for Point-in-Time Recovery.</p>
 <p>The command has the following syntax:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>delete-pitr<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>delete-pitr<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span>
 </code></pre></div>
 <p>The command accepts the following flags:</p>
 <table>
@@ -7336,7 +7336,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h2 id="pbm-describe-backup">pbm describe-backup<a data-markdown-ignore class="headerlink" href="#pbm-describe-backup" title="Permanent link">¶</a></h2>
 <p>Provides the detailed information about a backup:</p>
 <p>The command has the following syntax:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>describe-backup<span class="w"> </span><span class="o">[</span>&lt;backup-name&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span><span class="w"> </span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>describe-backup<span class="w"> </span><span class="o">[</span>&lt;backup-name&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span><span class="w"> </span>
 </code></pre></div>
 <table>
 <thead>
@@ -7364,7 +7364,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>The output document contains the following fields: </p>
 <details class="admonition">
 <summary>JSON output</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;backup_name&gt;"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"opid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;string&gt;"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"logical"</span><span class="p">,</span>
@@ -7562,7 +7562,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>Last transition time</li>
 </ul>
 <p>The command has the following syntax:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>describe-restore<span class="w"> </span><span class="o">[</span>&lt;restore-timestamp&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span><span class="w"> </span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>describe-restore<span class="w"> </span><span class="o">[</span>&lt;restore-timestamp&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span><span class="w"> </span>
 </code></pre></div>
 <p>The command accepts the following flags:</p>
 <table>
@@ -7587,7 +7587,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>The output document contains the following fields:</p>
 <details class="admonition">
 <summary>Selective restore status</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;restore_name&gt;"</span><span class="p">,</span>
 <span class="w"> </span><span class="nt">"opid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span>
 <span class="w"> </span><span class="nt">"backup"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;backup_name&gt;"</span><span class="p">,</span>
@@ -7621,7 +7621,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </details>
 <details class="admonition">
 <summary>Physical restore status</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;restore_name&gt;"</span><span class="p">,</span>
 <span class="w"> </span><span class="nt">"opid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span>
 <span class="w"> </span><span class="nt">"backup"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;backup_name&gt;"</span><span class="p">,</span>
@@ -7708,7 +7708,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h2 id="pbm-diagnostic">pbm diagnostic<a data-markdown-ignore class="headerlink" href="#pbm-diagnostic" title="Permanent link">¶</a></h2>
 <p>Generates the report with the detailed information about a specific backup or a restore. You can also use it for other commands. To learn more, refer to the <a href="../troubleshoot/pbm-report.html">Diagnostics report</a>.</p>
 <p>The command has the following syntax:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>diagnose<span class="w"> </span>--path<span class="w"> </span>path<span class="w"> </span>--name<span class="w"> </span>&lt;backup-name&gt;<span class="w"> </span>--opid<span class="w"> </span>&lt;OPID&gt;
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>diagnose<span class="w"> </span>--path<span class="w"> </span>path<span class="w"> </span>--name<span class="w"> </span>&lt;backup-name&gt;<span class="w"> </span>--opid<span class="w"> </span>&lt;OPID&gt;
 </code></pre></div>
 <p>The command accepts the following flags:</p>
 <table>
@@ -7750,7 +7750,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>Only successfully completed backups are listed. To view information about a running or a failed backup, run <a href="#pbm-status"><code>pbm status</code></a>.</p>
 <p>When Point-in-Time Recovery is enabled, the <code>pbm list</code> also provides the list of valid time ranges for recovery and point-in-time recovery status.</p>
 <p>The command has the following syntax:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>list<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>list<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span>
 </code></pre></div>
 <p><strong>Select a storage when listing backups</strong></p>
 <p>If you use multiple storages, you can list backups from a specific storage using the <code>--profile</code> flag:</p>
@@ -7763,11 +7763,11 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 </ul>
 <p><strong>Example:</strong></p>
-<p></p><div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>list<span class="w"> </span>--profile<span class="o">=</span>main
+<p></p><div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>list<span class="w"> </span>--profile<span class="o">=</span>main
 pbm<span class="w"> </span>list<span class="w"> </span>--profile<span class="o">=</span>minio
 </code></pre></div>
 <strong>Sample output</strong>
-<div class="highlight"><pre><span></span><code>Backup<span class="w"> </span>snapshots:
+<div class="language-bash highlight"><pre><span></span><code>Backup<span class="w"> </span>snapshots:
 NAME<span class="w">                      </span>TYPE<span class="w">          </span>PROFILE<span class="w">               </span>SELECTIVE<span class="w">   </span>BASE<span class="w">    </span>RESTORE<span class="w"> </span>TIME<span class="w">         </span>DURATION
 ---------------------------------------------------------------------------------------------------------------
 <span class="m">2026</span>-08-24T12:17:24Z<span class="w">      </span>physical<span class="w">                            </span>no<span class="w">          </span>no<span class="w">      </span><span class="m">2026</span>-08-24T12:17:27<span class="w">  </span>20s
@@ -7811,7 +7811,7 @@ NAME<span class="w">                      </span>TYPE<span class="w">          <
 </table>
 <details>
 <summary>List of backups</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"snapshots"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">      </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;backup-name&gt;"</span><span class="p">,</span>
@@ -7859,7 +7859,7 @@ NAME<span class="w">                      </span>TYPE<span class="w">          <
 <details>
 <summary>Restore history</summary>
 <p>Full restore </p>
-<div class="highlight"><pre><span></span><code><span class="w"> </span><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"start"</span><span class="p">:</span><span class="w"> </span><span class="err">Times</span><span class="kc">ta</span><span class="err">mp</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"done"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"snapshot"</span><span class="p">,</span>
@@ -7868,7 +7868,7 @@ NAME<span class="w">                      </span>TYPE<span class="w">          <
 <span class="w">  </span><span class="p">}</span>
 </code></pre></div>
 <p>Selective restore</p>
-<div class="highlight"><pre><span></span><code><span class="w">  </span><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="w">  </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"start"</span><span class="p">:</span><span class="w"> </span><span class="err">Times</span><span class="kc">ta</span><span class="err">mp</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"done"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"snapshot"</span><span class="p">,</span>
@@ -7880,7 +7880,7 @@ NAME<span class="w">                      </span>TYPE<span class="w">          <
 <span class="w">  </span><span class="p">}</span>
 </code></pre></div>
 <p>Point-in-time restore</p>
-<div class="highlight"><pre><span></span><code><span class="w">  </span><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="w">  </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"start"</span><span class="p">:</span><span class="w"> </span><span class="err">Times</span><span class="kc">ta</span><span class="err">mp</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"done"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pitr"</span><span class="p">,</span>
@@ -7890,7 +7890,7 @@ NAME<span class="w">                      </span>TYPE<span class="w">          <
 <span class="w">  </span><span class="p">}</span>
 </code></pre></div>
 <p>Selective point-in-time restore</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="nt">"start"</span><span class="p">:</span><span class="w"> </span><span class="err">Times</span><span class="kc">ta</span><span class="err">mp</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"done"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pitr"</span><span class="p">,</span>
@@ -7907,7 +7907,7 @@ NAME<span class="w">                      </span>TYPE<span class="w">          <
 <h2 id="pbm-logs">pbm logs<a data-markdown-ignore class="headerlink" href="#pbm-logs" title="Permanent link">¶</a></h2>
 <p>Shows log information from all <code>pbm-agent</code> processes.</p>
 <p>The command has the following syntax:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>logs<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>logs<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span>
 </code></pre></div>
 <p>The command accepts the following flags:</p>
 <table>
@@ -7959,7 +7959,7 @@ NAME<span class="w">                      </span>TYPE<span class="w">          <
 <p>Find the usage examples in <a href="../usage/logs.html">Viewing backup logs</a>.</p>
 <details class="admonition">
 <summary>Logs output</summary>
-<div class="highlight"><pre><span></span><code><span class="p">[</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">[</span>
 <span class="w">  </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"t"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"s"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
@@ -7981,7 +7981,7 @@ NAME<span class="w">                      </span>TYPE<span class="w">          <
 <p>Allows to replay the oplog on top of any backup: logical, physical, storage level snapshot (like EBS-snapshot) and restore it to a specific point in time.</p>
 <p>To learn more about the usage, refer to Point-in-Time Recovery oplog replay.</p>
 <p>The command has the following syntax:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>oplog-replay<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>oplog-replay<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span>
 </code></pre></div>
 <p>The command accepts the following flags:</p>
 <table>
@@ -8018,7 +8018,7 @@ NAME<span class="w">                      </span>TYPE<span class="w">          <
 <p>Saves an external storage configuration to PBM. This information is defined via configuration profiles. </p>
 <p>To learn more about configuration profiles, see <a href="../features/multi-storage.html">Multiple storages for backups</a>.</p>
 <p>The command has the following syntax:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>profile<span class="w"> </span>add<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span><span class="w"> </span>&lt;profile-name&gt;<span class="w"> </span>&lt;path/to/profile.yaml&gt;
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>profile<span class="w"> </span>add<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span><span class="w"> </span>&lt;profile-name&gt;<span class="w"> </span>&lt;path/to/profile.yaml&gt;
 </code></pre></div>
 <p>The command accepts the following flags:</p>
 <table>
@@ -8049,7 +8049,7 @@ NAME<span class="w">                      </span>TYPE<span class="w">          <
 </table>
 <details class="admonition">
 <summary>Add profile</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"msg"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OK"</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -8057,7 +8057,7 @@ NAME<span class="w">                      </span>TYPE<span class="w">          <
 <h2 id="pbm-profile-list">pbm profile list<a data-markdown-ignore class="headerlink" href="#pbm-profile-list" title="Permanent link">¶</a></h2>
 <p>Provides information about <a href="../features/multi-storage.html#configuration-profiles">configuration profiles</a> added to PBM. </p>
 <p>The command has the following syntax:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>profile<span class="w"> </span>list<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>profile<span class="w"> </span>list<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span>
 </code></pre></div>
 <p>The command accepts the following flags:</p>
 <table>
@@ -8076,7 +8076,7 @@ NAME<span class="w">                      </span>TYPE<span class="w">          <
 </table>
 <details class="admonition">
 <summary>List profiles</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"profiles"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test1"</span><span class="p">,</span>
@@ -8095,7 +8095,7 @@ NAME<span class="w">                      </span>TYPE<span class="w">          <
 <h2 id="pbm-profile-remove">pbm profile remove<a data-markdown-ignore class="headerlink" href="#pbm-profile-remove" title="Permanent link">¶</a></h2>
 <p>Removes the specified configuration profile from PBM.</p>
 <p>The command has the following syntax:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>profile<span class="w"> </span>remove<span class="w"> </span>&lt;profile-name&gt;<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>profile<span class="w"> </span>remove<span class="w"> </span>&lt;profile-name&gt;<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span>
 </code></pre></div>
 <p>The command accepts the following flags:</p>
 <table>
@@ -8122,7 +8122,7 @@ NAME<span class="w">                      </span>TYPE<span class="w">          <
 </table>
 <details class="admonition">
 <summary>Delete profile</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"msg"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OK"</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -8130,7 +8130,7 @@ NAME<span class="w">                      </span>TYPE<span class="w">          <
 <h2 id="pbm-profile-show">pbm profile show<a data-markdown-ignore class="headerlink" href="#pbm-profile-show" title="Permanent link">¶</a></h2>
 <p>Shows the external storage configuration according to the specified configuration profile.</p>
 <p>The command has the following syntax:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>profile<span class="w"> </span>show<span class="w"> </span>&lt;profile-name&gt;<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>profile<span class="w"> </span>show<span class="w"> </span>&lt;profile-name&gt;<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span>
 </code></pre></div>
 <p>The command accepts the following flags:</p>
 <table>
@@ -8149,7 +8149,7 @@ NAME<span class="w">                      </span>TYPE<span class="w">          <
 </table>
 <details class="admonition">
 <summary>Show profile</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test1"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"profile"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"storage"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -8164,7 +8164,7 @@ NAME<span class="w">                      </span>TYPE<span class="w">          <
 <h2 id="pbm-profile-sync">pbm profile sync<a data-markdown-ignore class="headerlink" href="#pbm-profile-sync" title="Permanent link">¶</a></h2>
 <p>Syncs the backup list from the external storage according to the specified configuration profile.</p>
 <p>The command has the following syntax:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>profile<span class="w"> </span>sync<span class="w"> </span>&lt;profile-name&gt;<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>profile<span class="w"> </span>sync<span class="w"> </span>&lt;profile-name&gt;<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span>
 </code></pre></div>
 <p>The command accepts the following flags:</p>
 <table>
@@ -8200,7 +8200,7 @@ NAME<span class="w">                      </span>TYPE<span class="w">          <
 <h2 id="pbm-restore">pbm restore<a data-markdown-ignore class="headerlink" href="#pbm-restore" title="Permanent link">¶</a></h2>
 <p>Restores database from a specified backup / to a specified point in time. Depending on the backup type, makes either logical, physical, or a snapshot-based restore.</p>
 <p>The command has the following syntax:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>&lt;backup_name&gt;<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span><span class="o">[</span>&lt;flags&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>&lt;backup_name&gt;<span class="o">]</span>
 </code></pre></div>
 <p>For more information about using <code>pbm restore</code>, see <a href="../usage/restore.html">Restoring a backup</a>.</p>
 <p>The command accepts the following flags:</p>
@@ -8292,7 +8292,7 @@ NAME<span class="w">                      </span>TYPE<span class="w">          <
 </table>
 <details>
 <summary>Restore output</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">   </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="nt">"&lt;restore_name&gt;"</span>
 <span class="w">   </span><span class="nt">"snapshot"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;backup_name&gt;"</span>
 <span class="p">}</span>
@@ -8300,7 +8300,7 @@ NAME<span class="w">                      </span>TYPE<span class="w">          <
 </details>
 <details>
 <summary>Point-in-time restore</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="s2">"&lt;restore_name&gt;"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"point-in-time"</span><span class="p">:</span><span class="s2">"&lt;backup_name&gt;"</span>
 <span class="p">}</span>
@@ -8309,7 +8309,7 @@ NAME<span class="w">                      </span>TYPE<span class="w">          <
 <h2 id="pbm-restore-finish">pbm restore-finish<a data-markdown-ignore class="headerlink" href="#pbm-restore-finish" title="Permanent link">¶</a></h2>
 <p>Instructs PBM to complete the snapshot-based physical restore. Must be run after running <code>pbm restore --external</code>. To learn more, refer to <a href="../features/snapshots.html">API for snapshot-based physical backups</a>.</p>
 <p>The command has the following syntax:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>restore-finish<span class="w"> </span>&lt;restore_name&gt;<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>restore-finish<span class="w"> </span>&lt;restore_name&gt;<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </code></pre></div>
 <p>The command accepts the following flags:</p>
 <table>
@@ -8347,10 +8347,10 @@ NAME<span class="w">                      </span>TYPE<span class="w">          <
 </li>
 </ul>
 <p>Example:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>status<span class="w"> </span>--profile<span class="o">=</span>minio
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>status<span class="w"> </span>--profile<span class="o">=</span>minio
 </code></pre></div>
 <p><strong>Sample output</strong>
-</p><div class="highlight"><pre><span></span><code>Cluster:
+</p><div class="language-bash highlight"><pre><span></span><code>Cluster:
 <span class="o">=======</span>
 <span class="w">  </span>MongoDB<span class="w"> </span>version:<span class="w"> </span><span class="m">6</span>.0.5
 <span class="w">  </span>PBM<span class="w"> </span>version:<span class="w">     </span><span class="m">2</span>.15.0
@@ -8409,7 +8409,7 @@ http://minio:9000/mybackups
 </table>
 <details class="admonition">
 <summary>Status information</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"backups"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FS"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;my-backup-dir&gt;"</span><span class="p">,</span>
@@ -8503,7 +8503,7 @@ http://minio:9000/mybackups
 </table>
 <details>
 <summary>Version information</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"Version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.6.0"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"Platform"</span><span class="p">:</span><span class="w"> </span><span class="s2">"linux/amd64"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"GitCommit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"f9b9948bb8201ba1a6400f6558496934a0685efd"</span><span class="p">,</span>
@@ -8622,8 +8622,6 @@ http://minio:9000/mybackups
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

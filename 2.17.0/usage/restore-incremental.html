@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-incremental.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-incremental.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-incremental.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6584,11 +6584,11 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>Shut down all <code>mongos</code> nodes, <code>pmm-agent</code> processes and clients that can do writes to the database as it won’t be available while the restore is in progress.</li>
 <li>
 <p>Check that the <code>systemctl</code> restart policy for the <code>pbm-agent.service</code> is not set to <code>always</code> or <code>on-success</code>:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>show<span class="w"> </span>pbm-agent.service<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>Restart
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>show<span class="w"> </span>pbm-agent.service<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>Restart
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Restart=no
+<div class="language-text no-copy highlight"><pre><span></span><code>Restart=no
 RestartUSec=100ms
 </code></pre></div>
 </details>
@@ -6597,7 +6597,7 @@ RestartUSec=100ms
 </ol>
 <h2 id="restore-a-database">Restore a database<a data-markdown-ignore class="headerlink" href="#restore-a-database" title="Permanent link">¶</a></h2>
 <p>Restore flow from an incremental backup is the same as the restore from a full physical backup: specify the backup name for the <code>pbm restore</code> command:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span><span class="m">2022</span>-11-25T14:13:43Z
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span><span class="m">2022</span>-11-25T14:13:43Z
 </code></pre></div>
 <div class="admonition admonition">
 <p class="admonition-title">Version added: <a href="../release-notes/2.14.0.html">2.14.0</a></p>
@@ -6612,7 +6612,7 @@ RestartUSec=100ms
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>You may see the following message in the <code>mongod</code> logs after the cluster restart:</p>
-<div class="no-copy highlight"><pre><span></span><code>"s":"I",  "c":"CONTROL",  "id":20712,   "ctx":"LogicalSessionCacheReap","msg":"Sessions collection is not set up; waiting until next sessions reap interval","attr":{"error":"NamespaceNotFound: config.system.sessions does not exist"}}}}
+<div class="language-text no-copy highlight"><pre><span></span><code>"s":"I",  "c":"CONTROL",  "id":20712,   "ctx":"LogicalSessionCacheReap","msg":"Sessions collection is not set up; waiting until next sessions reap interval","attr":{"error":"NamespaceNotFound: config.system.sessions does not exist"}}}}
 </code></pre></div>
 <p>This is expected behavior of periodic checks upon the database start. During the restore, the <code>config.system.sessions</code> collection is dropped but Percona Server for MongoDB recreates it eventually. It is a normal procedure. No action is required from your end.</p>
 </div>
@@ -6736,8 +6736,6 @@ RestartUSec=100ms
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/change-nodes.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/change-nodes.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/change-nodes.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6511,7 +6511,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>Edit the PBM configuration for <a href="../usage/backup-priority.html">node priorities for backups</a>, <a href="../features/point-in-time-recovery.html#adjust-node-priority-for-oplog-slices">oplog slices</a> or <a href="../usage/restore-physical.html#define-a-mongod-binary-location">define custom paths to mongod binaries</a> to exclude the node you plan to remove.</li>
 <li>
 <p>Stop <code>pbm-agent</code> on the node you plan to remove:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>pbm-agent
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>pbm-agent
 </code></pre></div>
 <p>You may see the error like the following in the <code>pbm status</code> output on the remaining nodes:
 <code>- rs202:30202 [S]: pbm-agent [v2.17.0] FAILED status: &gt; ERROR with lost agent, last heartbeat: 1748531485</code>. This is expected behavior.</p>
@@ -6630,8 +6630,6 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

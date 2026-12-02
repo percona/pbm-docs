@@ -2,7 +2,7 @@
 
 # Point-in-time recovery options
 
-```
+```yaml
 pitr:
   enabled: <boolean>
   oplogSpanMin: <float64>
@@ -63,9 +63,9 @@ Note that the greater value you specify, the more time and computing resources i
 *Default*: False\
 *Required*: NO
 
-Controls whether the base backup is required to start [Point-in-Time recovery oplog slicing](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.html#oplog-slicing). When set to true, Percona Backup for MongoDB saves oplog chunks without the base backup snapshot.
+Controls whether the base backup is required to start [Point-in-Time recovery oplog slicing](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.md#oplog-slicing). When set to true, Percona Backup for MongoDB saves oplog chunks without the base backup snapshot.
 
-To learn more about the usage, see [Point-in-Time Recovery oplog replay](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/oplog-replay.html).
+To learn more about the usage, see [Point-in-Time Recovery oplog replay](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/oplog-replay.md).
 
 ### pitr.priority
 

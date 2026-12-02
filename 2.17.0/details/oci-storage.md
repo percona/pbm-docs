@@ -10,7 +10,7 @@ Percona Backup for MongoDB (PBM) supports [OCI Object Storage](https://docs.orac
 | `instancePrincipal`     | PBM runs on an OCI Compute instance                        |
 | `okeWorkloadIdentity`   | PBM runs inside an OKE enhanced cluster                    |
 
-For information on workload identity based authentication methods, refer to the sections on [Instance Principal](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/oci-wif.html#instanceprincipal) and [OKE Workload Identity](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/oci-wif.html#okeworkloadidentity).
+For information on workload identity based authentication methods, refer to the sections on [Instance Principal](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/oci-wif.md#instanceprincipal) and [OKE Workload Identity](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/oci-wif.md#okeworkloadidentity).
 
 ## Prerequisites
 
@@ -22,13 +22,13 @@ Before configuring PBM, ensure that you have:
 
 Initialize the OCI CLI configuration if you have not done so already:
 
-```
+```sh
 oci setup config
 ```
 
 Use your tenancy home region as the default CLI region. If the setup generated a new API key, upload the public key to your OCI user:
 
-```
+```sh
 cat ~/.oci/oci_api_key_public.pem
 ```
 
@@ -36,7 +36,7 @@ In the OCI Console, go to **User settings → Tokens and keys → API keys → A
 
 If needed, update local file permissions:
 
-```
+```bash
 oci setup repair-file-permissions --file ~/.oci/config
 oci setup repair-file-permissions --file ~/.oci/oci_api_key.pem
 ```
@@ -45,7 +45,7 @@ oci setup repair-file-permissions --file ~/.oci/oci_api_key.pem
 
 Check the regions available to your tenancy:
 
-```
+```bash
 oci iam region-subscription list \
   --region <HOME_REGION> \
   --output table
@@ -61,7 +61,7 @@ The region specified in the configuration must be enabled and subscribed to in y
 
 Set the following variables before running any commands in this section. All subsequent commands reference them.
 
-```
+```sh
 export HOME_REGION=<your-home-region>     # e.g. us-ashburn-1
 export BUCKET_REGION=<your-bucket-region> # e.g. eu-frankfurt-1
 export COMPARTMENT_NAME=<your-compartment-name>
@@ -70,7 +70,7 @@ export BUCKET_NAME=<your-bucket-name>
 
 Retrieve and export the values PBM requires:
 
-```
+```sh
 export TENANCY_OCID=$(
   oci iam tenancy get \
     --tenancy-id "$(awk -F= '/^tenancy=/{print $2}' ~/.oci/config)" \
@@ -107,7 +107,7 @@ While OCI resources always require a compartment, creating a dedicated one for P
 
 Create a compartment for PBM backup resources:
 
-```
+```sh
 oci iam compartment create \
   --region "$HOME_REGION" \
   --compartment-id "$TENANCY_OCID" \
@@ -117,7 +117,7 @@ oci iam compartment create \
 
 Wait until the compartment is active, then export its OCID:
 
-```
+```sh
 export COMPARTMENT_OCID=$(
   oci iam compartment list \
     --region "$HOME_REGION" \
@@ -135,7 +135,7 @@ echo "COMPARTMENT_OCID: $COMPARTMENT_OCID"
 
 Create the bucket:
 
-```
+```sh
 oci os bucket create \
   --region "$BUCKET_REGION" \
   --namespace-name "$NAMESPACE" \
@@ -145,7 +145,7 @@ oci os bucket create \
 
 Verify the bucket was created:
 
-```
+```sh
 oci os bucket get \
   --region "$BUCKET_REGION" \
   --namespace-name "$NAMESPACE" \
@@ -162,7 +162,7 @@ Ensure your OCI user (or the group it belongs to) has permissions to manage obje
 
 Additionally, PBM requires a native copy policy that grants the OCI Object Storage service permission to copy objects internally (for server-side copy operations):
 
-```
+```sh
 oci iam policy create \
   --region "$HOME_REGION" \
   --compartment-id "$TENANCY_OCID" \
@@ -189,13 +189,13 @@ Use this when PBM runs outside OCI, or when you want to authenticate with OCI AP
 
 Generate the correctly indented private key before creating the config file:
 
-```
+```sh
 sed 's/^/          /' "$KEY_FILE"
 ```
 
 Create the configuration file:
 
-```
+```yaml
 storage:
   type: oci
   oci:
@@ -223,7 +223,7 @@ Tip
 
 Indent the private key correctly before adding it to the configuration:
 
-```
+```sh
 sed 's/^/          /' "$KEY_FILE"
 ```
 
@@ -231,13 +231,13 @@ sed 's/^/          /' "$KEY_FILE"
 
 Apply the configuration:
 
-```
+```bash
 pbm config --file /path/to/oci-config.yaml
 ```
 
 Force PBM to resync the storage configuration:
 
-```
+```sh
 pbm config --force-resync
 ```
 
@@ -245,13 +245,13 @@ pbm config --force-resync
 
 Verify all agents connected and storage initialized successfully:
 
-```
+```sh
 pbm status
 ```
 
 Output
 
-```
+```sh
 $ pbm status
 Cluster:
 ========
@@ -281,20 +281,20 @@ Every node must show `pbm-agent` as `OK` and storage as `ok`.
 
 Run a test backup to confirm end-to-end functionality:
 
-```
+```sh
 pbm backup
 pbm list
 ```
 
 Output
 
-```
+```sh
 $ pbm backup
 Starting backup "2026-06-12T07:11:31Z".....
 Backup "2026-06-12T07:11:31Z" saved to remote store (path: "oci://<NAMESPACE>/<BUCKET_NAME>/pbm")
 ```
 
-```
+```sh
 $ pbm list
 Backup snapshots:
 NAME   TYPE   PROFILE SELECTIVE   BASE   RESTORE TIME
@@ -335,7 +335,7 @@ Copy the generated key OCID.
 
 Export the key OCID and OCI IAM group name:
 
-```
+```sh
 export KMS_KEY_OCID="<KMS_KEY_OCID>"
 export OCI_GROUP_NAME="Administrators"
 export KMS_POLICY_NAME="pbm-oci-kms-$BUCKET_REGION"
@@ -343,7 +343,7 @@ export KMS_POLICY_NAME="pbm-oci-kms-$BUCKET_REGION"
 
 If your tenancy uses identity domains, specify the group name in identity-domain-qualified format:
 
-```
+```sh
 export OCI_GROUP_NAME="'Default'/'<your-oci-group-name>'"
 ```
 
@@ -353,7 +353,7 @@ Create a policy that allows both the PBM user group and the regional Object Stor
 
 The object access statement is only required if the OCI group does not already have Object Storage permissions in the target compartment.
 
-```
+```sh
 export KMS_OBJECT_POLICY_STATEMENT="Allow group $OCI_GROUP_NAME to manage object-family in compartment $COMPARTMENT_NAME"
 export KMS_USER_POLICY_STATEMENT="Allow group $OCI_GROUP_NAME to use keys in compartment $COMPARTMENT_NAME"
 export KMS_OBJECTSTORAGE_POLICY_STATEMENT="Allow service objectstorage-$BUCKET_REGION to use keys in compartment $COMPARTMENT_NAME"
@@ -376,7 +376,7 @@ Without the Object Storage service policy, PBM uploads fail with `NotAuthorizedO
 
 Add the following to the OCI storage configuration:
 
-```
+```yaml
 serverSideEncryption:
   kmsKeyID: <KMS_KEY_OCID>
 ```
@@ -393,7 +393,7 @@ Use SSE-C when you want full control of the encryption key material used to encr
 
 Generate a 256-bit AES key and encode it in Base64:
 
-```
+```sh
 openssl rand 32 | base64
 ```
 
@@ -403,7 +403,7 @@ Store the generated value securely. PBM requires the same key for all future bac
 
 Add the customer-provided key to the storage configuration:
 
-```
+```yaml
 serverSideEncryption:
   sseCustomerKey: <BASE64_ENCODED_AES256_KEY>
 ```
@@ -412,7 +412,7 @@ serverSideEncryption:
 
 After a successful backup, verify that uploaded objects are encrypted with SSE-C:
 
-```
+```sh
 oci os object head \
   --region "$BUCKET_REGION" \
   --namespace-name "$NAMESPACE" \

@@ -13,7 +13,7 @@
   - is not hidden (`hidden: false`)
   - is not delayed
 
-- All `pbm-agents` in your deployment must be able to connect to the same [remote backup storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/storage-configuration.html) using the same credentials.
+- All `pbm-agents` in your deployment must be able to connect to the same [remote backup storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/storage-configuration.md) using the same credentials.
 
 - For backups to be successful, all `pbm-agents` and PBM CLI must be the same version. Otherwise, we cannot guarantee successful backups and data consistency.
 

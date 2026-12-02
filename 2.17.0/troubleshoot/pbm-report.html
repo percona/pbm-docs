@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/pbm-report.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/pbm-report.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/pbm-report.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6415,10 +6415,10 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p><i warning=""><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 14h-2V9h2m0 9h-2v-2h2M1 21h22L12 2z"></path></svg></span> Warning:</i> Physical restore is not supported at the moment.</p>
 <p>This data is stored in separate files in JSON format.</p>
 <p>To generate a report, run the <code>pbm diagnostics</code> command:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>diagnostic<span class="w"> </span>--path<span class="o">=</span>path<span class="w"> </span>--name<span class="o">=</span>&lt;backup-name&gt;<span class="w"> </span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>diagnostic<span class="w"> </span>--path<span class="o">=</span>path<span class="w"> </span>--name<span class="o">=</span>&lt;backup-name&gt;<span class="w"> </span>
 </code></pre></div>
 <p>or you can use the OPID of the command:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>diagnostic<span class="w"> </span>--path<span class="o">=</span>path<span class="w"> </span>--opid<span class="o">=</span>&lt;OPID&gt;<span class="w"> </span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>diagnostic<span class="w"> </span>--path<span class="o">=</span>path<span class="w"> </span>--opid<span class="o">=</span>&lt;OPID&gt;<span class="w"> </span>
 </code></pre></div>
 <p>where:</p>
 <ul>
@@ -6428,28 +6428,28 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </ul>
 <p><strong>Usage example</strong></p>
 <p>For example, your <code>pbm status</code> output has the following backup:</p>
-<div class="no-copy highlight"><pre><span></span><code>Backups:
+<div class="language-text no-copy highlight"><pre><span></span><code>Backups:
 ========
 S3 us-east-1 http://minio:9000/mybackups
   Snapshots:
     2024-11-27T13:49:31Z 95.79KB &lt;logical&gt; [restore_to_time: 2024-11-27T13:49:37Z]
 </code></pre></div>
 <p>To retrieve the OpID of the backup operation, run the <code>pbm describe-backup</code> command as follows:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>describe-backup<span class="w"> </span><span class="m">2024</span>-11-27T13:49:31Z<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'opid'</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>describe-backup<span class="w"> </span><span class="m">2024</span>-11-27T13:49:31Z<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'opid'</span>
 </code></pre></div>
 <p>The output returns the OpID:</p>
-<div class="no-copy highlight"><pre><span></span><code>opid: 6747236bfa98f6a85b9bd4e7
+<div class="language-text no-copy highlight"><pre><span></span><code>opid: 6747236bfa98f6a85b9bd4e7
 </code></pre></div>
 <p>Now you can generate the diagnostics report:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>diagnostic<span class="w"> </span>--path<span class="o">=</span>/tmp/backup_report<span class="w"> </span>--opid<span class="o">=</span>6747236bfa98f6a85b9bd4e7
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>diagnostic<span class="w"> </span>--path<span class="o">=</span>/tmp/backup_report<span class="w"> </span>--opid<span class="o">=</span>6747236bfa98f6a85b9bd4e7
 </code></pre></div>
 <p>Check the generated files:</p>
-<div class="highlight"><pre><span></span><code>ls<span class="w"> </span>/tmp/backup_report
+<div class="language-bash highlight"><pre><span></span><code>ls<span class="w"> </span>/tmp/backup_report
 6747236bfa98f6a85b9bd4e7.backup.json<span class="w">  </span>6747236bfa98f6a85b9bd4e7.log<span class="w">  </span>6747236bfa98f6a85b9bd4e7.report.json
 </code></pre></div>
 <p>You can use the OPID to generate a diagnostics report about other operations like cleanup, cancellation, etc. In this case the report contains only the information about your environment and logs collected during the operation execution.</p>
 <p>You can also output the report into an archive file as follows:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>diagnostic<span class="w"> </span>--path<span class="o">=</span>path<span class="w"> </span>--opid<span class="o">=</span>&lt;OPID&gt;<span class="w"> </span>--archive
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>diagnostic<span class="w"> </span>--path<span class="o">=</span>path<span class="w"> </span>--opid<span class="o">=</span>&lt;OPID&gt;<span class="w"> </span>--archive
 </code></pre></div>
 <p>The diagnostics report empowers you to collect every necessary aspect for deep analysis of issues with a specific operation, all in one go. If you can’t perform the analysis yourself, <code>pbm diagnostic</code> offers a quick and convenient way to collect and submit all relevant information for filing a bug report. This significantly reduces the interaction time between you and our experts, accelerating issue resolution.</p>
 <p>Percona customers have the advantage of their bug reports being prioritized higher. If you’re interested in enjoying these benefits, <a href="https://www.percona.com/about/contact">contact us today <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>.</p>
@@ -6562,8 +6562,6 @@ S3 us-east-1 http://minio:9000/mybackups
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

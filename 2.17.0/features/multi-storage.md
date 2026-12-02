@@ -2,7 +2,7 @@
 
 # Multiple storages for backups
 
-Version added: [2.6.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.6.0.html)
+Version added: [2.6.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.6.0.md)
 
 A good practice in a backup policy is to follow the 3-to-1 rule: have 3 copies of data stored on 2 different storages and have 1 copy kept offsite. Instead of transferring data to multiple storages, you can configure those storages and have PBM make backups to them directly, at different schedules.
 
@@ -53,7 +53,7 @@ You can set `--profile` to one of the following:
 
 Examples
 
-```
+```bash
 # List backups from main storage
 pbm list --profile=main
 
@@ -76,7 +76,7 @@ pbm backup -t physical --profile=minio --wait
 
 If a profile named `main` already exists from older configurations, rename it by removing and re-adding it under a different name. For compatibility, the command below treats main as a profile name (not the reserved keyword):
 
-```
+```bash
 pbm profile remove "main"
 pbm profile add "different_name" /path/to/config.yaml
 ```
@@ -87,7 +87,7 @@ After renaming, use `--profile=main` to reference the main storage, and `--profi
 
 minio.yaml
 
-```
+```yaml
 storage:
   type: s3
   s3:
@@ -99,31 +99,31 @@ storage:
         secret_access_key: mysecretkey
 ```
 
-To upload the configuration profile to PBM, use the [`pbm profile add`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#pbm-profile-add) command and specify the path to the profile.
+To upload the configuration profile to PBM, use the [`pbm profile add`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#pbm-profile-add) command and specify the path to the profile.
 
-```
+```bash
 pbm profile add <profile_name> /path/to/profile.yaml
 ```
 
-To show the information about the external backup storage, use the [`pbm profile show`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#pbm-profile-show) command:
+To show the information about the external backup storage, use the [`pbm profile show`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#pbm-profile-show) command:
 
-```
+```bash
 pbm profile show <profile_name>
 ```
 
-See the full list of the configuration profile management commands in the [pbm commands](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html) reference.
+See the full list of the configuration profile management commands in the [pbm commands](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md) reference.
 
 ## Make a backup to an external storage
 
 To make a backup to an external backup storage, pass the profile name with the `--profile` flag for the `pbm backup` command. For example, to run a physical backup and store it in the MinIO storage defined via the `minio` configuration profile, run the following command:
 
-```
+```bash
 pbm backup -t physical --profile=minio --wait
 ```
 
 Sample output
 
-```
+```text
 Starting backup '2024-06-25T11:25:30Z'....Backup '2024-06-25T11:25:30Z' to remote store 's3://http://minio:9000/backup' has started
 ```
 
@@ -135,11 +135,11 @@ When you make incremental backups, make sure to keep the whole backup chain on t
 
 ## Restore from an external storage
 
-Before you start, make sure that `pbm-agents` have the read permissions to backups on the remote storage(s). Also, [make all preparations for the restore](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore.html#before-you-start).
+Before you start, make sure that `pbm-agents` have the read permissions to backups on the remote storage(s). Also, [make all preparations for the restore](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore.md#before-you-start).
 
 1. List backups by running the `pbm list` or `pbm status` commands.
 
-   ```
+   ```bash
    pbm list
    ```
 
@@ -147,7 +147,7 @@ Before you start, make sure that `pbm-agents` have the read permissions to backu
 
    Sample output
 
-   ```
+   ```text
    Backup snapshots:
      2024-06-25T10:53:57Z <logical> [restore_to_time: 2024-06-25T10:54:02Z]
      2024-06-25T10:54:55Z <logical, *> [restore_to_time: 2024-06-25T10:55:02Z]
@@ -159,11 +159,11 @@ Before you start, make sure that `pbm-agents` have the read permissions to backu
 
 1. To make a point-in-time restore, you must explicitly pass the backup name for the `pbm restore` command:
 
-   ```
+   ```bash
    pbm restore --time=<timestamp> --base-snapshot <backup-name>
    ```
 
-   Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.html)
+   Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.md)
 
    Before a restore operation is executed you have to confirm the action (to bypass it, add the `-y` or `--yes` flag).
 
@@ -178,25 +178,25 @@ You can delete backups from an external storage by name or by specifying a time 
 
 Run the `pbm delete-backup` command and pass the backup name:
 
-```
+```bash
 pbm delete-backup 2024-06-25T10:54:55Z
 ```
 
 **Delete backups older than specified time**
 
-Starting with version [2.13.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.13.0.html), you can delete backups that are older than a specified time from external storages. Use the `--older-than` flag to set the retention period, and include the `--profile` flag to define the target storage. The `--profile` flag works only with the `--older-than` flag. If you pass it with the backup name, PBM fails the delete operation and reports an error.
+Starting with version [2.13.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.13.0.md), you can delete backups that are older than a specified time from external storages. Use the `--older-than` flag to set the retention period, and include the `--profile` flag to define the target storage. The `--profile` flag works only with the `--older-than` flag. If you pass it with the backup name, PBM fails the delete operation and reports an error.
 
 You can use either the `pbm delete-backup` command to include only backups, or `pbm cleanup` command to also include point-in-time recovery oplog slices:
 
 Example of the `pbm delete-backup` command:
 
-```
+```bash
 pbm delete-backup --older-than 30d --profile=minio -y
 ```
 
 Example of the `pbm cleanup` command:
 
-```
+```bash
 pbm cleanup --older-than 30d --profile=minio -y
 ```
 

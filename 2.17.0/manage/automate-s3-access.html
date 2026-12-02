@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/automate-s3-access.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/automate-s3-access.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/automate-s3-access.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6499,7 +6499,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>
 <p>Ensure that the <abbr title="Elastic Compute Cloud">EC2</abbr> instance where <code>pbm-agent</code> is running has an <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html"><abbr title="Identity Access Management">IAM</abbr> instance profile <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> attached. The role associated with this instance profile must have a permissions policy that allows it to assume the target role.</p>
 <p>For example, if your target role is <code>arn:aws:iam::TARGET_ACCOUNT_ID:role/pbm-target-role</code>, create a policy with the following content and attach it to your <abbr title="Elastic Compute Cloud">EC2</abbr> instance role:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="nt">"Version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2012-10-17"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"Statement"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
@@ -6520,7 +6520,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>
 <p><strong>Trust Policy</strong>: The trust policy of the target role must allow the <abbr title="Elastic Compute Cloud">EC2</abbr> instance’s role to assume it.</p>
 <p>For example, if your <abbr title="Elastic Compute Cloud">EC2</abbr> instance role is <code>arn:aws:iam::EC2_ACCOUNT_ID:role/pbm-target-role</code>, use the following trust policy for your target role:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="nt">"Version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2012-10-17"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"Statement"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
@@ -6540,7 +6540,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>
 <p><strong>Permissions Policy</strong>: The target role must have a permissions policy attached that grants the necessary S3 access for PBM.</p>
 <p>Here is an example policy that grants the required permissions. Attach it to your target role:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="nt">"Version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2012-10-17"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"Statement"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
@@ -6569,13 +6569,13 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 <li>
 <p>Set the <code>AWS_ROLE_ARN</code> environment variable to the ARN of the target role in the environment where you start the <code>pbm-agent</code> process. You can also set <code>AWS_SESSION_NAME</code> (optional, but recommended for audit trails).</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">AWS_ROLE_ARN</span><span class="o">=</span>arn:aws:iam::ACCOUNT_ID:role/pbm-target-role
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">AWS_ROLE_ARN</span><span class="o">=</span>arn:aws:iam::ACCOUNT_ID:role/pbm-target-role
 <span class="nb">export</span><span class="w"> </span><span class="nv">AWS_SESSION_NAME</span><span class="o">=</span>pbm-session-<span class="k">$(</span>hostname<span class="k">)</span>
 </code></pre></div>
 </li>
 <li>
 <p>In the <a href="../install/backup-storage.html">PBM in a config file</a> provide remote storage information, but leave the <code>s3.credentials</code> section empty. PBM will use the assumed role’s credentials.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3</span>
 <span class="w">  </span><span class="nt">s3</span><span class="p">:</span>
 <span class="w">   </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;your-S3-region&gt;</span>
@@ -6605,17 +6605,17 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </ol>
 <p><abbr title="IAM Roles for Service Accounts">IRSA</abbr> requires an OpenID Connect (OIDC) provider to be associated with your cluster.</p>
 <p>First, check if you already have an OIDC provider. Replace <code>&lt;cluster_name&gt;</code> with your <abbr title="Elastic Kubernetes Service">EKS</abbr> cluster’s name.
-</p><div class="highlight"><pre><span></span><code>aws<span class="w"> </span>eks<span class="w"> </span>describe-cluster<span class="w"> </span>--name<span class="w"> </span>&lt;cluster_name&gt;<span class="w"> </span>--query<span class="w"> </span><span class="s2">"cluster.identity.oidc.issuer"</span><span class="w"> </span>--output<span class="w"> </span>text
+</p><div class="language-bash highlight"><pre><span></span><code>aws<span class="w"> </span>eks<span class="w"> </span>describe-cluster<span class="w"> </span>--name<span class="w"> </span>&lt;cluster_name&gt;<span class="w"> </span>--query<span class="w"> </span><span class="s2">"cluster.identity.oidc.issuer"</span><span class="w"> </span>--output<span class="w"> </span>text
 </code></pre></div>
 If the command returns a URL, your OIDC provider is already set up. If not, create one using <code>eksctl</code>. Replace <code>&lt;region&gt;</code> and <code>&lt;cluster-name&gt;</code> with your cluster’s region and name.
-<div class="highlight"><pre><span></span><code>eksctl<span class="w"> </span>utils<span class="w"> </span>associate-iam-oidc-provider<span class="w"> </span>--region<span class="w"> </span>&lt;region&gt;<span class="w"> </span>--cluster<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>--approve
+<div class="language-bash highlight"><pre><span></span><code>eksctl<span class="w"> </span>utils<span class="w"> </span>associate-iam-oidc-provider<span class="w"> </span>--region<span class="w"> </span>&lt;region&gt;<span class="w"> </span>--cluster<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>--approve
 </code></pre></div><p></p>
 <ol>
 <li>Create an <abbr title="Identity Access Management">IAM</abbr> policy for S3 access</li>
 </ol>
 <p>This policy defines the permissions that PBM needs to access your S3 bucket.</p>
 <p>Create a JSON file (e.g., <code>pbm-s3-policy.json</code>) with the following content. Remember to replace <code>your-pbm-bucket</code> with your actual bucket name.
-</p><div class="highlight"><pre><span></span><code><span class="p">{</span>
+</p><div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="nt">"Version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2012-10-17"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"Statement"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
@@ -6637,14 +6637,14 @@ If the command returns a URL, your OIDC provider is already set up. If not, crea
 <span class="p">}</span>
 </code></pre></div><p></p>
 <p>Now, create the <abbr title="Identity Access Management">IAM</abbr> policy using the AWS CLI.
-</p><div class="highlight"><pre><span></span><code>aws<span class="w"> </span>iam<span class="w"> </span>create-policy<span class="w"> </span>--policy-name<span class="w"> </span>pbm-s3-access-policy<span class="w"> </span>--policy-document<span class="w"> </span>file://pbm-s3-policy.json
+</p><div class="language-bash highlight"><pre><span></span><code>aws<span class="w"> </span>iam<span class="w"> </span>create-policy<span class="w"> </span>--policy-name<span class="w"> </span>pbm-s3-access-policy<span class="w"> </span>--policy-document<span class="w"> </span>file://pbm-s3-policy.json
 </code></pre></div><p></p>
 <ol>
 <li>Create an <abbr title="Identity Access Management">IAM</abbr> role</li>
 </ol>
 <p>This role will be assumed by the Kubernetes service account used by your PBM pods.</p>
 <p>First, create a trust policy JSON file (e.g., <code>pbm-trust-policy.json</code>). This policy allows your Kubernetes service account to assume the role. Replace <code>&lt;account-id&gt;</code>, <code>&lt;region&gt;</code>, and <code>&lt;oidc-id&gt;</code> with your AWS account ID, <abbr title="Elastic Kubernetes Service">EKS</abbr> cluster region, and the OIDC ID from step 1.
-</p><div class="highlight"><pre><span></span><code><span class="p">{</span>
+</p><div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"Version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2012-10-17"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"Statement"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
@@ -6667,23 +6667,23 @@ If the command returns a URL, your OIDC provider is already set up. If not, crea
 <p><strong>Note:</strong> Replace <code>&lt;namespace&gt;</code> and <code>&lt;service-account-name&gt;</code> with the namespace and name of the service account your PBM pods will use.</p>
 </blockquote>
 <p>Create the <abbr title="Identity Access Management">IAM</abbr> role:
-</p><div class="highlight"><pre><span></span><code>aws<span class="w"> </span>iam<span class="w"> </span>create-role<span class="w"> </span>--role-name<span class="w"> </span>pbm-s3-access-role<span class="w"> </span>--assume-role-policy-document<span class="w"> </span>file://pbm-trust-policy.json
+</p><div class="language-bash highlight"><pre><span></span><code>aws<span class="w"> </span>iam<span class="w"> </span>create-role<span class="w"> </span>--role-name<span class="w"> </span>pbm-s3-access-role<span class="w"> </span>--assume-role-policy-document<span class="w"> </span>file://pbm-trust-policy.json
 </code></pre></div><p></p>
 <ol>
 <li>Attach the policy to the role</li>
 </ol>
 <p>Attach the S3 access policy you created in step 2 to the role you created in step 3. Replace <code>&lt;account-id&gt;</code> with your AWS account ID.
-</p><div class="highlight"><pre><span></span><code>aws<span class="w"> </span>iam<span class="w"> </span>attach-role-policy<span class="w"> </span>--role-name<span class="w"> </span>pbm-s3-access-role<span class="w"> </span>--policy-arn<span class="w"> </span>arn:aws:iam::&lt;account-id&gt;:policy/pbm-s3-access-policy
+</p><div class="language-bash highlight"><pre><span></span><code>aws<span class="w"> </span>iam<span class="w"> </span>attach-role-policy<span class="w"> </span>--role-name<span class="w"> </span>pbm-s3-access-role<span class="w"> </span>--policy-arn<span class="w"> </span>arn:aws:iam::&lt;account-id&gt;:policy/pbm-s3-access-policy
 </code></pre></div><p></p>
 <ol>
 <li>Annotate the Kubernetes service account</li>
 </ol>
 <p>Now, you need to associate the <abbr title="Identity Access Management">IAM</abbr> role with the Kubernetes service account that your <code>pbm-agent</code> pods use. This is done by annotating the service account.</p>
 <p>First, get the ARN of the role you created:
-</p><div class="highlight"><pre><span></span><code>aws<span class="w"> </span>iam<span class="w"> </span>get-role<span class="w"> </span>--role-name<span class="w"> </span>pbm-s3-access-role<span class="w"> </span>--query<span class="w"> </span><span class="s2">"Role.Arn"</span><span class="w"> </span>--output<span class="w"> </span>text
+</p><div class="language-bash highlight"><pre><span></span><code>aws<span class="w"> </span>iam<span class="w"> </span>get-role<span class="w"> </span>--role-name<span class="w"> </span>pbm-s3-access-role<span class="w"> </span>--query<span class="w"> </span><span class="s2">"Role.Arn"</span><span class="w"> </span>--output<span class="w"> </span>text
 </code></pre></div><p></p>
 <p>Then, annotate the service account. Replace <code>&lt;namespace&gt;</code>, <code>&lt;service-account-name&gt;</code>, and <code>&lt;role_arn&gt;</code> with the correct values.
-</p><div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>annotate<span class="w"> </span>serviceaccount<span class="w"> </span>&lt;service-account-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
+</p><div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>annotate<span class="w"> </span>serviceaccount<span class="w"> </span>&lt;service-account-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>eks.amazonaws.com/role-arn<span class="o">=</span><span class="s2">"&lt;role_arn&gt;"</span>
 </code></pre></div>
 If your pods are already running, you will need to restart them to apply the changes and inject the AWS environment variables.<p></p>
@@ -6692,7 +6692,7 @@ If your pods are already running, you will need to restart them to apply the cha
 </ol>
 <p>Finally, configure your PBM storage to use S3, but do not provide any credentials. PBM will automatically use the credentials provided by <abbr title="IAM Roles for Service Accounts">IRSA</abbr>.</p>
 <p>Your storage configuration should look like this:
-</p><div class="highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+</p><div class="language-yaml highlight"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3</span>
 <span class="w">  </span><span class="nt">s3</span><span class="p">:</span>
 <span class="w">   </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;your-S3-region&gt;</span>
@@ -6819,8 +6819,6 @@ If your pods are already running, you will need to restart them to apply the cha
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

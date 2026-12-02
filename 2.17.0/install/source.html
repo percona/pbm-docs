@@ -4,7 +4,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="documentation">
+        <meta name="description" content="Percona Backup for MongoDB, an open source tool for consistent backups and point-in-time restores of MongoDB sharded clusters and replica sets, with installation, configuration and command reference">
       
       
         <meta name="author" content="Percona LLC">
@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/install/source.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/install/source.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/install/source.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6659,12 +6659,12 @@ MongoDB cluster (or non-sharded replica set). You don’t need to start it on th
 <ol>
 <li>
 <p>Clone the repository</p>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/percona/percona-backup-mongodb
+<div class="language-bash highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/percona/percona-backup-mongodb
 </code></pre></div>
 </li>
 <li>
 <p>Go to the project directory and build it</p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>percona-backup-mongodb
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>percona-backup-mongodb
 make<span class="w"> </span>build
 </code></pre></div>
 </li>
@@ -6674,13 +6674,13 @@ in the <code>./bin</code> directory. </p>
 <ol>
 <li>
 <p>Check that Percona Backup for MongoDB has been built correctly and is ready for use. </p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>bin
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>bin
 ./pbm<span class="w"> </span>version
 </code></pre></div>
 <details class="example">
 <summary>Output</summary>
 </details>
-<div class="no-copy highlight"><pre><span></span><code>Version:   [pbm version number]
+<div class="language-text no-copy highlight"><pre><span></span><code>Version:   [pbm version number]
 Platform:  linux/amd64
 GitCommit: [commit hash]
 GitBranch: main
@@ -6690,7 +6690,7 @@ GoVersion: [Go version number]
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>Instead of specifying the path to pbm binaries, you can add it to the PATH environment variable:    </p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span>/percona-backup-mongodb/bin:<span class="nv">$PATH</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span>/percona-backup-mongodb/bin:<span class="nv">$PATH</span>
 </code></pre></div>
 </div>
 </li>
@@ -6703,17 +6703,17 @@ GoVersion: [Go version number]
 <ol>
 <li>
 <p>Create the environment file:</p>
-<div class="highlight"><pre><span></span><code>touch<span class="w"> </span>/etc/default/pbm-agent
+<div class="language-bash highlight"><pre><span></span><code>touch<span class="w"> </span>/etc/default/pbm-agent
 </code></pre></div>
 </li>
 <li>
 <p>Create the <code>pbm-agent.service</code> systemd unit file.</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>vim<span class="w"> </span>/lib/systemd/system/pbm-agent.service
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>vim<span class="w"> </span>/lib/systemd/system/pbm-agent.service
 </code></pre></div>
 </li>
 <li>
 <p>In the <code>pbm-agent.service</code> file, specify the following:</p>
-<div class="highlight"><pre><span></span><code>[Unit]
+<div class="language-text highlight"><pre><span></span><code>[Unit]
 Description=pbm-agent
 After=time-sync.target network.target
 
@@ -6735,7 +6735,7 @@ WantedBy=multi-user.target
 </li>
 <li>
 <p>Make <code>systemd</code> aware of the new service:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
 </code></pre></div>
 </li>
 </ol>
@@ -6745,17 +6745,17 @@ WantedBy=multi-user.target
 <ol>
 <li>
 <p>Create the environment file:</p>
-<div class="highlight"><pre><span></span><code>touch<span class="w"> </span>/etc/sysconfig/pbm-agent
+<div class="language-bash highlight"><pre><span></span><code>touch<span class="w"> </span>/etc/sysconfig/pbm-agent
 </code></pre></div>
 </li>
 <li>
 <p>Create the <code>pbm-agent.service</code> systemd unit file.</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>vim<span class="w"> </span>/usr/lib/systemd/system/pbm-agent.service
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>vim<span class="w"> </span>/usr/lib/systemd/system/pbm-agent.service
 </code></pre></div>
 </li>
 <li>
 <p>In the <code>pbm-agent.service</code> file, specify the following:</p>
-<div class="highlight"><pre><span></span><code>[Unit]
+<div class="language-text highlight"><pre><span></span><code>[Unit]
 Description=pbm-agent
 After=time-sync.target network.target
 
@@ -6777,7 +6777,7 @@ WantedBy=multi-user.target
 </li>
 <li>
 <p>Make <code>systemd</code> aware of the new service:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
 </code></pre></div>
 </li>
 </ol>
@@ -6895,8 +6895,6 @@ WantedBy=multi-user.target
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

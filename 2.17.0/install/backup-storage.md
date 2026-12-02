@@ -4,7 +4,7 @@
 
 The easiest way to provide remote backup storage configuration is to specify it in a YAML config file and upload this file to Percona Backup for MongoDB using `pbm` CLI.
 
-The storage configuration itself is out of scope of the present document. We assume that you have configured one of the supported remote backup storages and provisioned access keys with the proper permissions for PBM. See [Remote Backup Storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/storage-configuration.html) for more details.
+The storage configuration itself is out of scope of the present document. We assume that you have configured one of the supported remote backup storages and provisioned access keys with the proper permissions for PBM. See [Remote Backup Storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/storage-configuration.md) for more details.
 
 ## Considerations
 
@@ -16,7 +16,7 @@ Percona Backup for MongoDB needs its own dedicated S3 bucket exclusively for bac
 
    **Amazon AWS**
 
-   ```
+   ```yaml
    storage:
      type: s3
      s3:
@@ -30,7 +30,7 @@ Percona Backup for MongoDB needs its own dedicated S3 bucket exclusively for bac
 
    **S3-compatible (MinIO)**
 
-   ```
+   ```yaml
    storage:
      type: minio
      minio:
@@ -45,7 +45,7 @@ Percona Backup for MongoDB needs its own dedicated S3 bucket exclusively for bac
 
    **GCS (service account)**
 
-   ```
+   ```yaml
    storage:
      type: gcs
      gcs:
@@ -59,7 +59,7 @@ Percona Backup for MongoDB needs its own dedicated S3 bucket exclusively for bac
 
    **Microsoft Azure Blob Storage**
 
-   ```
+   ```yaml
    storage:
      type: azure
      azure:
@@ -72,7 +72,7 @@ Percona Backup for MongoDB needs its own dedicated S3 bucket exclusively for bac
 
    **Alibaba Cloud Storage**
 
-   ```
+   ```yaml
    storage:
    type: oss
    oss:
@@ -86,7 +86,7 @@ Percona Backup for MongoDB needs its own dedicated S3 bucket exclusively for bac
 
    **Shared local filesystem**
 
-   ```
+   ```yaml
    storage:
      type: filesystem
      filesystem:
@@ -97,12 +97,12 @@ Percona Backup for MongoDB needs its own dedicated S3 bucket exclusively for bac
 
 1. Apply the config file to PBM
 
-   ```
+   ```bash
    pbm config --file pbm_config.yaml
    ```
 
-To learn more about Percona Backup for MongoDB configuration, see [Percona Backup for MongoDB configuration in a cluster (or non-sharded replica set)](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/config.html).
+To learn more about Percona Backup for MongoDB configuration, see [Percona Backup for MongoDB configuration in a cluster (or non-sharded replica set)](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/config.md).
 
 ## Next steps
 
-[Start `pbm-agent`](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/start-pbm-agent.html)
+[Start `pbm-agent`](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/start-pbm-agent.md)

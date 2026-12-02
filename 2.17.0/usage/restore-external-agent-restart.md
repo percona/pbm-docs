@@ -10,7 +10,7 @@ This workflow lets you pause an external restore at `copyReady`, restart `pbm-ag
 
 1. Start external restore and terminate agents at `copyReady`.
 
-   ```
+   ```bash
    pbm restore --external --exit
    ```
 
@@ -19,7 +19,7 @@ This workflow lets you pause an external restore at `copyReady`, restart `pbm-ag
    - Without the `--exit` flag, agents wait at `copyReady` until data files appear.
    - With the `--exit` flag, each agent exits automatically when it reaches `copyReady`.
 
-   Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.html)
+   Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.md)
 
    Before a restore operation is executed you have to confirm the action (to bypass it, add the `-y` or `--yes` flag).
 
@@ -31,7 +31,7 @@ This workflow lets you pause an external restore at `copyReady`, restart `pbm-ag
 
    Run the following on every node in the restore:
 
-   ```
+   ```bash
    pbm-agent restore-finish <restore_name> \
      -c <pbm-config.yaml> \
      --rs <rs_name> --node <node_name> \
@@ -47,7 +47,7 @@ This workflow lets you pause an external restore at `copyReady`, restart `pbm-ag
 
    This is the configuration file that PBM will use during the restore. It should contain the [security options](https://www.mongodb.com/docs/manual/reference/configuration-options/#security-options)
 
-   ```
+   ```bash
    security:
       enableEncryption: true
       kmip:
@@ -66,7 +66,7 @@ This workflow lets you pause an external restore at `copyReady`, restart `pbm-ag
 
    After all agents are restarted and waiting at `copyReady`, run once from any host with PBM CLI access:
 
-   ```
+   ```bash
    pbm restore-finish <restore_name> -c <pbm-config.yaml>
    ```
 
@@ -76,5 +76,5 @@ Only external backups created with PBM are supported. Backups created outside PB
 
 ## Useful links
 
-- Learn more about external restores in [External restore](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-external.html).
-- See how to monitor and troubleshoot restores in [Track restore progress](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-progress.html).
+- Learn more about external restores in [External restore](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-external.md).
+- See how to monitor and troubleshoot restores in [Track restore progress](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-progress.md).

@@ -10,11 +10,13 @@ When you restore a physical backup, the operation can result in the following st
 
 ## Restore status decision flow
 
+*Image: image*
+
 The decision flow is explained below:
 
 1. **Check the restore status** with `pbm describe-restore <restore_name>` or `pbm status`.
 1. **Did the restore succeed on all nodes?**
-   - **Yes**: The status is **Done**. Continue with [post-restore steps](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-physical.html#post-restore-steps).
+   - **Yes**: The status is **Done**. Continue with [post-restore steps](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-physical.md#post-restore-steps).
    - **No**: Go to the next step.
 1. **Did at least one node in each replica set restore successfully?**
    - **Yes**: Is `fallbackEnabled` set to `true`?
@@ -33,4 +35,4 @@ If your restore finishes with the **partlyDone** status, you can still start the
 1. Start the balancer and all `mongos` nodes.
 1. Monitor for the nodes to complete initial sync and report the `ready` status.
 1. Make a fresh backup to serve as the new base for future restores.
-1. [Enable point-in-time recovery](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.html#enable-point-in-time-recovery) if you need it.
+1. [Enable point-in-time recovery](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.md#enable-point-in-time-recovery) if you need it.

@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/delete-backup.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/delete-backup.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/delete-backup.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6707,11 +6707,11 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li><code>XXd</code> (1d or 30d). Only days are supported.</li>
 </ul>
 <p>Before the execution of the cleanup, you are asked to confirm the action. Then, you can see backup and oplog slices to be deleted.  </p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>cleanup<span class="w"> </span>--older-than<span class="o">=</span><span class="s2">"2023-04-20"</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>cleanup<span class="w"> </span>--older-than<span class="o">=</span><span class="s2">"2023-04-20"</span>
 </code></pre></div>
 <p>You can bypass the confirmation prompt by adding the <code>-y</code> or <code>--yes</code> flag.</p>
 <p>Starting with version 2.13.0, you can clean up backups from <a href="../features/multi-storage.html">external storages</a> by specifying the <code>--profile</code> flag:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>cleanup<span class="w"> </span>--older-than<span class="w"> </span>30d<span class="w"> </span>--profile<span class="o">=</span>minio
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>cleanup<span class="w"> </span>--older-than<span class="w"> </span>30d<span class="w"> </span>--profile<span class="o">=</span>minio
 </code></pre></div>
 <p>When you run cleanup on the main storage, PBM automatically updates the metadata without requiring a manual resync.</p>
 <h3 id="behavior">Behavior<a data-markdown-ignore class="headerlink" href="#behavior" title="Permanent link">¶</a></h3>
@@ -6722,7 +6722,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>
 <p><strong>Incremental physical backups</strong> are deleted up to the specified time if the timestamp doesn’t fall within the backup chain. If it does, PBM checks for the most recent base incremental backup in relation to the specified timestamp. PBM keeps this backup and the whole chain deriving from it to ensure the potential restore.</p>
 <p>For example, you have the following list of backups:</p>
-<div class="no-copy highlight"><pre><span></span><code>Snapshots:
+<div class="language-bash no-copy highlight"><pre><span></span><code>Snapshots:
 <span class="w">    </span><span class="m">2023</span>-04-14T19:34:52Z<span class="w"> </span><span class="m">520</span>.86MB<span class="w"> </span>&lt;incremental&gt;<span class="w"> </span><span class="o">[</span>restore_to_time:<span class="w"> </span><span class="m">2023</span>-04-14T19:34:54Z<span class="o">]</span>
 <span class="w">    </span><span class="m">2023</span>-04-14T08:12:50Z<span class="w"> </span><span class="m">576</span>.63MB<span class="w"> </span>&lt;incremental,<span class="w"> </span>base&gt;<span class="w"> </span><span class="o">[</span>restore_to_time:<span class="w"> </span><span class="m">2023</span>-04-14T08:12:52Z<span class="o">]</span>
 <span class="w">    </span><span class="m">2023</span>-04-12T03:02:08Z<span class="w"> </span><span class="m">498</span>.50MB<span class="w"> </span>&lt;incremental&gt;<span class="w"> </span><span class="o">[</span>restore_to_time:<span class="w"> </span><span class="m">2023</span>-04-12T03:02:10Z<span class="o">]</span>
@@ -6730,12 +6730,12 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <span class="w">    </span><span class="m">2023</span>-04-11T14:25:51Z<span class="w"> </span><span class="m">572</span>.41MB<span class="w"> </span>&lt;physical&gt;<span class="w"> </span><span class="o">[</span>restore_to_time:<span class="w"> </span><span class="m">2023</span>-04-11T14:25:54Z<span class="o">]</span>
 </code></pre></div>
 <p>You wish to delete all backups that are older than 2023-04-14T15:00:00</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>cleanup<span class="w"> </span>--older-than<span class="o">=</span><span class="s2">"2023-04-14T15:00:00"</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>cleanup<span class="w"> </span>--older-than<span class="o">=</span><span class="s2">"2023-04-14T15:00:00"</span>
 </code></pre></div>
 <p>This timestamp falls inside the backup chain that starts with the <code>2023-04-14T08:12:50Z</code> backup. That’s why PBM keeps this backup and the incremental backup chain deriving from it and deletes all data that is older than this backup.</p>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>S3 us-east-1 s3://http://192.168.56.1:9000/bcp/pbme2etest
+<div class="language-text no-copy highlight"><pre><span></span><code>S3 us-east-1 s3://http://192.168.56.1:9000/bcp/pbme2etest
   Snapshots:
     2023-04-14T19:34:52Z 520.86MB &lt;incremental&gt; [restore_to_time: 2023-04-14T19:34:54Z]
     2023-04-14T08:12:50Z 576.63MB &lt;incremental, base&gt; [restore_to_time: 2023-04-14T08:12:52Z]
@@ -6748,7 +6748,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>By default, PBM looks for the most recent backup in relation to the specified timestamp and deletes all logical backups and oplog slices up to the backup’s <code>restore_to_time</code> value.  </li>
 </ul>
 <p>To illustrate, let’s say you have the following backup list:</p>
-<div class="no-copy highlight"><pre><span></span><code>Snapshots:
+<div class="language-text no-copy highlight"><pre><span></span><code>Snapshots:
     2023-04-13T13:26:58Z 147.29MB &lt;logical&gt; [restore_to_time: 2023-04-13T13:27:15Z]
     2023-04-13T10:12:08Z 147.29MB &lt;logical&gt; [restore_to_time: 2023-04-13T10:12:27Z]
     2023-04-13T08:48:32Z 147.28MB &lt;logical&gt; [restore_to_time: 2023-04-13T08:48:51Z]
@@ -6758,7 +6758,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>You wish to delete all data up to 2023-04-13T12:00:00.</p>
 <p>The most recent backup in relation to this timestamp is <code>2023-04-13T10:12:08Z 147.29MB</code>. So PBM deletes all backups that are older than this backup. It also deletes all oplog slices up to the backup’s <code>restore_to_time: 2023-04-13T10:12:27Z</code>. The output after the cleanup looks like this:</p>
 <p>Sample output:</p>
-<div class="no-copy highlight"><pre><span></span><code>Snapshots:
+<div class="language-text no-copy highlight"><pre><span></span><code>Snapshots:
     2023-04-13T13:26:58Z 147.29MB &lt;logical&gt; [restore_to_time: 2023-04-13T13:27:15Z]
     2023-04-13T10:12:08Z 147.29MB &lt;logical&gt; [restore_to_time: 2023-04-13T10:12:27Z]
   PITR chunks [157.94KB]:
@@ -6796,7 +6796,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 </ul>
 <p>To illustrate this, let’s take the following <code>pbm list</code> output:    </p>
-<div class="no-copy highlight"><pre><span></span><code>Backup<span class="w"> </span>snapshots:
+<div class="language-bash no-copy highlight"><pre><span></span><code>Backup<span class="w"> </span>snapshots:
 <span class="w">  </span><span class="m">2022</span>-10-05T14:13:50Z<span class="w"> </span>&lt;logical&gt;<span class="w"> </span><span class="o">[</span>restore_to_time:<span class="w"> </span><span class="m">2022</span>-10-05T14:13:55Z<span class="o">]</span>
 <span class="w">  </span><span class="m">2022</span>-10-06T14:52:42Z<span class="w"> </span>&lt;logical&gt;<span class="w"> </span><span class="o">[</span>restore_to_time:<span class="w"> </span><span class="m">2022</span>-10-06T14:52:47Z<span class="o">]</span>
 <span class="w">  </span><span class="m">2022</span>-10-07T14:57:17Z<span class="w"> </span>&lt;logical&gt;<span class="w"> </span><span class="o">[</span>restore_to_time:<span class="w"> </span><span class="m">2022</span>-10-07T14:57:22Z<span class="o">]</span><span class="w">    </span>
@@ -6828,7 +6828,7 @@ PITR<span class="w"> </span>&lt;on&gt;:
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>To delete a backup, specify the <code>&lt;backup_name&gt;</code> as an argument.</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>delete-backup<span class="w"> </span>&lt;backup_name&gt;
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>delete-backup<span class="w"> </span>&lt;backup_name&gt;
 </code></pre></div>
 <p>Before a delete operation is executed you have to confirm the action (to bypass it, add the <code>-y</code> or <code>--yes</code> flag).</p>
 </div>
@@ -6841,11 +6841,11 @@ PITR<span class="w"> </span>&lt;on&gt;:
 </ul>
 <h4 id="example">Example<a data-markdown-ignore class="headerlink" href="#example" title="Permanent link">¶</a></h4>
 <p>View backups:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>list
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>list
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Backup snapshots:
+<div class="language-text no-copy highlight"><pre><span></span><code>Backup snapshots:
   2021-04-20T20:55:42Z
   2021-04-20T23:47:34Z
   2021-04-20T23:53:20Z
@@ -6853,16 +6853,16 @@ PITR<span class="w"> </span>&lt;on&gt;:
 </code></pre></div>
 </details>
 <p>Delete backups created before the specified timestamp</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>delete-backup<span class="w"> </span>-f<span class="w"> </span>--older-than<span class="w"> </span><span class="m">2021</span>-04-21
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>delete-backup<span class="w"> </span>-f<span class="w"> </span>--older-than<span class="w"> </span><span class="m">2021</span>-04-21
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Backup snapshots:
+<div class="language-text no-copy highlight"><pre><span></span><code>Backup snapshots:
   2021-04-21T02:16:33Z
 </code></pre></div>
 </details>
 <p>To delete backups created before the specified time from external storages, use the <code>--older-than</code> and the <code>--profile</code> flags:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>delete-backup<span class="w"> </span>--older-than<span class="w"> </span>30d<span class="w"> </span>--profile<span class="o">=</span>minio
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>delete-backup<span class="w"> </span>--older-than<span class="w"> </span>30d<span class="w"> </span>--profile<span class="o">=</span>minio
 </code></pre></div>
 <p>Read more about deleting backups from external storages in the <a href="../features/multi-storage.html#delete-backups">Delete backups from external storages</a> section.</p>
 </div>
@@ -6871,7 +6871,7 @@ PITR<span class="w"> </span>&lt;on&gt;:
 <p>Note that you must specify both flags to delete backups of the desired type.</p>
 <h4 id="example_1">Example<a data-markdown-ignore class="headerlink" href="#example_1" title="Permanent link">¶</a></h4>
 <p>You have the following list of backups:</p>
-<div class="no-copy highlight"><pre><span></span><code>Backups:
+<div class="language-text no-copy highlight"><pre><span></span><code>Backups:
   Snapshots:
     2024-02-26T10:11:05Z 905.92MB &lt;physical&gt; [restore_to_time: 2024-02-26T10:11:07Z]
     2024-02-26T10:06:57Z 86.99MB &lt;logical&gt; [restore_to_time: 2024-02-26T10:07:00Z]
@@ -6883,17 +6883,17 @@ PITR<span class="w"> </span>&lt;on&gt;:
     2024-02-26T08:43:48Z - 2024-02-26T10:17:21Z
 </code></pre></div>
 <p>You wish to delete all physical backups that are older than 10:00 a.m.</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>delete-backup<span class="w"> </span>--older-than<span class="o">=</span><span class="s2">"2024-02-26T10:00:00"</span><span class="w"> </span>-t<span class="w"> </span>physical
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>delete-backup<span class="w"> </span>--older-than<span class="o">=</span><span class="s2">"2024-02-26T10:00:00"</span><span class="w"> </span>-t<span class="w"> </span>physical
 </code></pre></div>
 <p>There are two physical backup snapshots, but only <code>2024-02-26T09:56:18Z 961.68MB &lt;physical&gt; [restore_to_time: 2024-02-26T09:56:20Z]</code> snapshot passes in the specified timestamp. Therefore, PBM deletes this one only:</p>
-<div class="no-copy highlight"><pre><span></span><code>Snapshots:
+<div class="language-text no-copy highlight"><pre><span></span><code>Snapshots:
  - "2024-02-26T09:56:18Z" [size: 961.68MB type: &lt;physical&gt;, restore time: 2024-02-26T09:56:20Z]
 Waiting for delete to be done .[done]
 </code></pre></div>
 <p>The resulting list of backups looks like this:</p>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Backups:
+<div class="language-text no-copy highlight"><pre><span></span><code>Backups:
   Snapshots:
     2024-02-26T10:11:05Z 905.92MB &lt;physical&gt; [restore_to_time: 2024-02-26T10:11:07Z]
     2024-02-26T10:06:57Z 86.99MB &lt;logical&gt; [restore_to_time: 2024-02-26T10:07:00Z]
@@ -6905,7 +6905,7 @@ Waiting for delete to be done .[done]
 </code></pre></div>
 </details>
 <p>To delete backups of the specified type from an external storage, add the <code>--profile</code> flag:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>delete-backup<span class="w"> </span>--older-than<span class="o">=</span><span class="s2">"2024-02-26T10:00:00"</span><span class="w"> </span>-t<span class="w"> </span>physical<span class="w">  </span>--profile<span class="o">=</span>minio
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>delete-backup<span class="w"> </span>--older-than<span class="o">=</span><span class="s2">"2024-02-26T10:00:00"</span><span class="w"> </span>-t<span class="w"> </span>physical<span class="w">  </span>--profile<span class="o">=</span>minio
 </code></pre></div>
 </div>
 </div>
@@ -6918,7 +6918,7 @@ Waiting for delete to be done .[done]
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Run the <code>pbm delete-pitr</code> and pass the <code>--all</code> flag:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>delete-pitr<span class="w"> </span>--all
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>delete-pitr<span class="w"> </span>--all
 </code></pre></div>
 <p>Before a delete operation is executed you have to confirm the action (to bypass it, add the <code>-y</code> or <code>--yes</code> flag).</p>
 </div>
@@ -6928,7 +6928,7 @@ Waiting for delete to be done .[done]
 <li><code>%Y-%M-%DT%H:%M:%S</code> (for example, 2021-07-20T10:01:18) or</li>
 <li><code>%Y-%M-%D</code> (2021-07-20).</li>
 </ul>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>delete-pitr<span class="w"> </span>--older-than<span class="w"> </span><span class="m">2021</span>-07-20T10:01:18
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>delete-pitr<span class="w"> </span>--older-than<span class="w"> </span><span class="m">2021</span>-07-20T10:01:18
 </code></pre></div>
 </div>
 </div>
@@ -7043,8 +7043,6 @@ Waiting for delete to be done .[done]
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

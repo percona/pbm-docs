@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/list-backup.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/list-backup.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/list-backup.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6493,7 +6493,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 
 <h1 id="list-backups">List backups<a data-markdown-ignore class="headerlink" href="#list-backups" title="Permanent link">¶</a></h1>
 <p>Use the <code>pbm list</code> command to view all completed backups. </p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>list
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>list
 </code></pre></div>
 <p>The output provides the following information:</p>
 <ul>
@@ -6505,7 +6505,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </ul>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Backup snapshots:
+<div class="language-text no-copy highlight"><pre><span></span><code>Backup snapshots:
   NAME                      TYPE          PROFILE               SELECTIVE   BASE    RESTORE TIME         DURATION
   ---------------------------------------------------------------------------------------------------------------
   2026-08-24T12:17:24Z      physical                            no          no      2026-08-24T12:17:27  20s
@@ -6629,8 +6629,6 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

@@ -8,7 +8,7 @@ You can start a backup with a different compression method by passing the `--com
 
 For example, to start a backup with `gzip` compression, use the following command:
 
-```
+```bash
 pbm backup --compression=gzip
 ```
 
@@ -16,7 +16,7 @@ Supported compression types are: `gzip`, `snappy`, `lz4`, `pgzip`, `zstd`. The `
 
 ## Compression level setup
 
-You can configure the compression level for backups. Specify the value for the [`--compression-level`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/backup-options.html#backupcompressionlevel) flag.
+You can configure the compression level for backups. Specify the value for the [`--compression-level`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/backup-options.md#backupcompressionlevel) flag.
 
 Default compression levels differ per compression method used.
 

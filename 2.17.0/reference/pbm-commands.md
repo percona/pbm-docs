@@ -4,7 +4,7 @@
 
 `pbm` CLI is the command line utility to control the backup system. This page describes `pbm` commands available in Percona Backup for MongoDB.
 
-For how to get started with Percona Backup for MongoDB, see [Initial setup](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/initial-setup.html).
+For how to get started with Percona Backup for MongoDB, see [Initial setup](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/initial-setup.md).
 
 ## pbm backup
 
@@ -12,17 +12,17 @@ Creates a backup snapshot and saves it in the remote backup storage.
 
 The command has the following syntax:
 
-```
+```bash
 pbm backup [<flags>]
 ```
 
-For more information about using `pbm backup`, see [Starting a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/start-backup.html)
+For more information about using `pbm backup`, see [Starting a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/start-backup.md)
 
 The command accepts the following flags:
 
 | Flag                         | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `-t`, `--type`               | The type of backup. Supported values: physical, logical (default), incremental, [external](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/snapshots.html). When not specified, Percona Backup for MongoDB makes a logical backup.                                                                                                                                                                                                                                                                                                                                                    |
+| `-t`, `--type`               | The type of backup. Supported values: physical, logical (default), incremental, [external](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/snapshots.md). When not specified, Percona Backup for MongoDB makes a logical backup.                                                                                                                                                                                                                                                                                                                                                      |
 | `--base`                     | For incremental backups only. Set the backup as the base and start tracking the incremental backup history to calculate and save the difference in data blocks for subsequent incremental backups.                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `--compression`              | Create a backup with compression. Supported compression methods: `gzip`, `snappy`, `lz4`, `s2`, `pgzip`, `zstd`. Default: `s2` The `none` value means no compression is done during backup.                                                                                                                                                                                                                                                                                                                                                                                                           |
 | `--compression-level`        | Configure the compression level from 0 to 10. The default value depends on the compression method used.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
@@ -36,7 +36,7 @@ The command accepts the following flags:
 
 JSON output
 
-```
+```json
 {
   "name": "<backup_name>",
   "storage": "<my-backup-dir>"
@@ -45,11 +45,11 @@ JSON output
 
 ## pbm backup-finish
 
-Closes the `backupCursor` and finishes the external backup. Must be run after running `pbm backup -t external`. To learn more, refer to [API for snapshot-based physical backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/snapshots.html).
+Closes the `backupCursor` and finishes the external backup. Must be run after running `pbm backup -t external`. To learn more, refer to [API for snapshot-based physical backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/snapshots.md).
 
 The command has the following syntax:
 
-```
+```bash
 pbm backup-finish [backup-name]
 ```
 
@@ -65,7 +65,7 @@ The command accepts the following flags:
 
 JSON output
 
-```
+```json
 {
   "msg": "Backup cancellation has started"
 }
@@ -77,7 +77,7 @@ Deletes outdated backup snapshots and point-in-time recovery oplog slices.
 
 The command has the following syntax:
 
-```
+```bash
 pbm cleanup [<flags>]
 ```
 
@@ -98,7 +98,7 @@ Sets, changes or lists Percona Backup for MongoDB configuration.
 
 The command has the following syntax:
 
-```
+```bash
 pbm config [<flags>] [<key>]
 ```
 
@@ -117,7 +117,7 @@ The command accepts the following flags:
 
 PBM configuration output
 
-```
+```json
 {
   "pitr": {
     "enabled": false,
@@ -145,7 +145,7 @@ PBM configuration output
 
 Setting a config value
 
-```
+```json
 [
   {
     "key": "pitr.enabled",
@@ -160,7 +160,7 @@ Deletes the specified backup snapshot or all backup snapshots that are older tha
 
 The following is the command syntax:
 
-```
+```bash
 pbm delete-backup [<flags>] [<name>]
 ```
 
@@ -181,7 +181,7 @@ Deletes oplog slices produced for Point-in-Time Recovery.
 
 The command has the following syntax:
 
-```
+```bash
 pbm delete-pitr [<flags>]
 ```
 
@@ -204,7 +204,7 @@ Provides the detailed information about a backup:
 
 The command has the following syntax:
 
-```
+```bash
 pbm describe-backup [<backup-name>] [<flags>]
 ```
 
@@ -220,7 +220,7 @@ The output document contains the following fields:
 
 JSON output
 
-```
+```json
 {
   "name": "<backup_name>",
   "opid": "<string>",
@@ -313,7 +313,7 @@ For **physical backups only**, the following additional information is provided:
 
 The command has the following syntax:
 
-```
+```bash
 pbm describe-restore [<restore-timestamp>] [<flags>]
 ```
 
@@ -330,7 +330,7 @@ The output document contains the following fields:
 
 Selective restore status
 
-```
+```json
 {
  "name": "<restore_name>",
  "opid": "string",
@@ -365,7 +365,7 @@ Selective restore status
 
 Physical restore status
 
-```
+```json
 {
  "name": "<restore_name>",
  "opid": "string",
@@ -409,11 +409,11 @@ Physical restore status
 
 ## pbm diagnostic
 
-Generates the report with the detailed information about a specific backup or a restore. You can also use it for other commands. To learn more, refer to the [Diagnostics report](https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/pbm-report.html).
+Generates the report with the detailed information about a specific backup or a restore. You can also use it for other commands. To learn more, refer to the [Diagnostics report](https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/pbm-report.md).
 
 The command has the following syntax:
 
-```
+```bash
 pbm diagnose --path path --name <backup-name> --opid <OPID>
 ```
 
@@ -445,7 +445,7 @@ When Point-in-Time Recovery is enabled, the `pbm list` also provides the list of
 
 The command has the following syntax:
 
-```
+```bash
 pbm list [<flags>]
 ```
 
@@ -458,14 +458,14 @@ If you use multiple storages, you can list backups from a specific storage using
 
 **Example:**
 
-```
+```bash
 pbm list --profile=main
 pbm list --profile=minio
 ```
 
 **Sample output**
 
-```
+```bash
 Backup snapshots:
 NAME                      TYPE          PROFILE               SELECTIVE   BASE    RESTORE TIME         DURATION
 ---------------------------------------------------------------------------------------------------------------
@@ -473,7 +473,7 @@ NAME                      TYPE          PROFILE               SELECTIVE   BASE  
 2026-08-24T12:17:58Z      logical                             no          no      2026-08-24T12:21:36  3m51s
 ```
 
-For details and naming rules (reserved values and invalid empty profile), see the section [Select a storage with –profile](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.html#select-a-storage-with---profile).
+For details and naming rules (reserved values and invalid empty profile), see the section [Select a storage with –profile](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.md#select-a-storage-with---profile).
 
 The command accepts the following flags:
 
@@ -488,7 +488,7 @@ The command accepts the following flags:
 
 List of backups
 
-```
+```json
 {
   "snapshots": [
       {
@@ -538,7 +538,7 @@ Restore history
 
 Full restore
 
-```
+```json
  {
     "start": Timestamp,
     "status": "done",
@@ -550,7 +550,7 @@ Full restore
 
 Selective restore
 
-```
+```json
   {
     "start": Timestamp,
     "status": "done",
@@ -565,7 +565,7 @@ Selective restore
 
 Point-in-time restore
 
-```
+```json
   {
     "start": Timestamp,
     "status": "done",
@@ -578,7 +578,7 @@ Point-in-time restore
 
 Selective point-in-time restore
 
-```
+```json
 {
     "start": Timestamp,
     "status": "done",
@@ -599,7 +599,7 @@ Shows log information from all `pbm-agent` processes.
 
 The command has the following syntax:
 
-```
+```bash
 pbm logs [<flags>]
 ```
 
@@ -617,11 +617,11 @@ The command accepts the following flags:
 | `-i`, `--opid=OPID`   | Show logs for an operation in progress. The operation is identified by the OpID                                                                                                                                             |
 | `-x`, `--extra`       | Show extra data in the text format                                                                                                                                                                                          |
 
-Find the usage examples in [Viewing backup logs](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/logs.html).
+Find the usage examples in [Viewing backup logs](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/logs.md).
 
 Logs output
 
-```
+```json
 [
   {
     "t": "",
@@ -648,7 +648,7 @@ To learn more about the usage, refer to Point-in-Time Recovery oplog replay.
 
 The command has the following syntax:
 
-```
+```bash
 pbm oplog-replay [<flags>]
 ```
 
@@ -666,11 +666,11 @@ The command accepts the following flags:
 
 Saves an external storage configuration to PBM. This information is defined via configuration profiles.
 
-To learn more about configuration profiles, see [Multiple storages for backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.html).
+To learn more about configuration profiles, see [Multiple storages for backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.md).
 
 The command has the following syntax:
 
-```
+```bash
 pbm profile add [<flags>] <profile-name> <path/to/profile.yaml>
 ```
 
@@ -685,7 +685,7 @@ The command accepts the following flags:
 
 Add profile
 
-```
+```json
 {
   "msg": "OK"
 }
@@ -693,11 +693,11 @@ Add profile
 
 ## pbm profile list
 
-Provides information about [configuration profiles](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.html#configuration-profiles) added to PBM.
+Provides information about [configuration profiles](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.md#configuration-profiles) added to PBM.
 
 The command has the following syntax:
 
-```
+```bash
 pbm profile list [<flags>]
 ```
 
@@ -709,7 +709,7 @@ The command accepts the following flags:
 
 List profiles
 
-```
+```json
 {
   "profiles": [
     {
@@ -732,7 +732,7 @@ Removes the specified configuration profile from PBM.
 
 The command has the following syntax:
 
-```
+```bash
 pbm profile remove <profile-name> [<flags>]
 ```
 
@@ -746,7 +746,7 @@ The command accepts the following flags:
 
 Delete profile
 
-```
+```json
 {
   "msg": "OK"
 }
@@ -758,7 +758,7 @@ Shows the external storage configuration according to the specified configuratio
 
 The command has the following syntax:
 
-```
+```bash
 pbm profile show <profile-name> [<flags>]
 ```
 
@@ -770,7 +770,7 @@ The command accepts the following flags:
 
 Show profile
 
-```
+```json
 {
   "name": "test1",
   "profile": true,
@@ -789,7 +789,7 @@ Syncs the backup list from the external storage according to the specified confi
 
 The command has the following syntax:
 
-```
+```bash
 pbm profile sync <profile-name> [<flags>]
 ```
 
@@ -809,11 +809,11 @@ Restores database from a specified backup / to a specified point in time. Depend
 
 The command has the following syntax:
 
-```
+```bash
 pbm restore [<flags>] [<backup_name>]
 ```
 
-For more information about using `pbm restore`, see [Restoring a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore.html).
+For more information about using `pbm restore`, see [Restoring a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore.md).
 
 The command accepts the following flags:
 
@@ -821,11 +821,11 @@ The command accepts the following flags:
 | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--exit`                                 | Stops the agent automatically after it reaches the `copyReady` state.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `--external`                             | Indicates the backup as the one made outside PBM (for example, snapshot-based)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `--time=TIME`                            | Restores the database to the specified point in time. Available for logical restores and if [Point-in-time recovery](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.html) is enabled.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `--time=TIME`                            | Restores the database to the specified point in time. Available for logical restores and if [Point-in-time recovery](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.md) is enabled.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `-w`                                     | Wait for the restore to finish. The flag blocks the shell session.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `--wait-time`                            | The time to wait for PBM to report the status of the restore execution. Use this flag together with the `--wait` flag. You can specify the duration in minutes or hours (for example 5m, 1h). When not set, PBM waits till the command executes. If it takes longer than the defined waiting time to execute the command, PBM prints the `Operation is in progress. Check pbm status and logs` error message and unblocks the shell session. The `pbm-agent` continues to execute the command enabling you to track its progress via the `pbm status` command. Available starting with version 2.6.0.                                                                                                                                                                                                                                                                                                                             |
 | `-o`, `--out=text`                       | Shows the output format as either plain text or a JSON object. Supported values: `text`, `json`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `--base-snapshot`                        | Restores the database from a specified backup to the specified point in time. Without this flag, the most recent backup preceding the timestamp is used for point in recovery. In version 2.3.0, this flag is optional for [point-in-time recovery from physical backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-physical.html). In version 2.2.0, this flag is mandatory for making a [point-in-time recovery from physical backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-physical.html). Without it, PBM looks for a logical backup to restore from.                                                                                                                                                                                                                                                                                                                    |
+| `--base-snapshot`                        | Restores the database from a specified backup to the specified point in time. Without this flag, the most recent backup preceding the timestamp is used for point in recovery. In version 2.3.0, this flag is optional for [point-in-time recovery from physical backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-physical.md). In version 2.2.0, this flag is mandatory for making a [point-in-time recovery from physical backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-physical.md). Without it, PBM looks for a logical backup to restore from.                                                                                                                                                                                                                                                                                                                        |
 | `--replset-remapping`                    | Maps the replica set names for the data restore / oplog replay. The value format is `to_name_1=from_name_1,to_name_2=from_name_2`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `--ns=<database.collection>`             | Restores the specified namespace(s) - databases and collections. To restore all collections in the database, specify the values as `--ns=<database.*>`. The `--ns` flag accepts several namespaces as the comma-separated list. For example, `--ns=db1.*,db2.coll2,db3.coll1,db3.collX`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | `--with-users-and-roles`                 | Restores users and roles created in custom databases during selective restore. Use this flag with the `--ns` flag. Available starting with version 2.5.0.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
@@ -841,7 +841,7 @@ The command accepts the following flags:
 
 Restore output
 
-```
+```json
 {
    "name": "<restore_name>"
    "snapshot": "<backup_name>"
@@ -850,7 +850,7 @@ Restore output
 
 Point-in-time restore
 
-```
+```json
 {
   "name":"<restore_name>",
   "point-in-time":"<backup_name>"
@@ -859,11 +859,11 @@ Point-in-time restore
 
 ## pbm restore-finish
 
-Instructs PBM to complete the snapshot-based physical restore. Must be run after running `pbm restore --external`. To learn more, refer to [API for snapshot-based physical backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/snapshots.html).
+Instructs PBM to complete the snapshot-based physical restore. Must be run after running `pbm restore --external`. To learn more, refer to [API for snapshot-based physical backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/snapshots.md).
 
 The command has the following syntax:
 
-```
+```bash
 pbm restore-finish <restore_name> [flags]
 ```
 
@@ -894,13 +894,13 @@ If multiple storages are configured, you can query status information for a spec
 
 Example:
 
-```
+```bash
 pbm status --profile=minio
 ```
 
 **Sample output**
 
-```
+```bash
 Cluster:
 =======
   MongoDB version: 6.0.5
@@ -927,7 +927,7 @@ http://minio:9000/mybackups
     2026-02-21T14:38:11Z - 2026-02-22T08:59:59Z  88.40MB
 ```
 
-For details and naming rules (reserved values and invalid empty profile), see the section [Select a storage with –profile](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.html#select-a-storage-with---profile).
+For details and naming rules (reserved values and invalid empty profile), see the section [Select a storage with –profile](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.md#select-a-storage-with---profile).
 
 The command accepts the following flags:
 
@@ -941,7 +941,7 @@ The command accepts the following flags:
 
 Status information
 
-```
+```json
 {
   "backups": {
     "type": "FS",
@@ -1023,7 +1023,7 @@ The command accepts the following flags:
 
 Version information
 
-```
+```json
 {
   "Version": "2.6.0",
   "Platform": "linux/amd64",

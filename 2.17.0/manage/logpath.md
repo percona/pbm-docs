@@ -2,7 +2,7 @@
 
 # Output pbm-agent logs to a file
 
-Version added: [2.8.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.8.0.html)
+Version added: [2.8.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.8.0.md)
 
 By default, each `pbm-agent` writes its logs to the following paths:
 
@@ -22,7 +22,7 @@ You can define a logging configuration when you start a `pbm-agent` as follows:
 
 - using the command line flags. This setting has the highest priority and overrides other setup options.
 - using environment variables
-- [via the configuration file](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/start-agent-with-config.html). This setting is available starting with version 2.9.0.
+- [via the configuration file](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/start-agent-with-config.md). This setting is available starting with version 2.9.0.
 
 ## Logging configuration options
 
@@ -40,13 +40,13 @@ Start the `pbm-agent` on every node with the following command:
 
 **Command line**
 
-```
+```bash
 pbm-agent --log-path=/var/log/pbm-agent.log --log-level=W --log-json
 ```
 
 **Environment variables**
 
-```
+```bash
 export LOG_PATH=/var/log/pbm-agent.log
 export LOG_LEVEL=W
 export LOG_JSON=1
@@ -59,7 +59,7 @@ pbm-agent
 
    /etc/pbm-agent.yaml
 
-   ```
+   ```yaml
    log:
       path: "/var/log/pbm.json"
       level: "I"
@@ -68,7 +68,7 @@ pbm-agent
 
 1. Start the `pbm-agent`:
 
-   ```
+   ```bash
    pbm-agent -f /etc/pbm-agent.yaml
    ```
 

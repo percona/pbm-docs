@@ -4,7 +4,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="documentation">
+        <meta name="description" content="Percona Backup for MongoDB, an open source tool for consistent backups and point-in-time restores of MongoDB sharded clusters and replica sets, with installation, configuration and command reference">
       
       
         <meta name="author" content="Percona LLC">
@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-incremental.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-incremental.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-incremental.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6556,20 +6556,20 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>To start incremental backups, first make a full incremental backup. It will serve as the base for subsequent incremental backups:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span>--type<span class="w"> </span>incremental<span class="w"> </span>--base
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span>--type<span class="w"> </span>incremental<span class="w"> </span>--base
 </code></pre></div>
 <p>The <code>pbm-agent</code> starts tracking the incremental backup history to be able to calculate and save the difference in data blocks. </p>
 </li>
 <li>
 <p>Run regular incremental backups:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span>--type<span class="w"> </span>incremental
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span>--type<span class="w"> </span>incremental
 </code></pre></div>
 </li>
 </ol>
 <p>The incremental backup history looks like this:</p>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Snapshots:
+<div class="language-bash no-copy highlight"><pre><span></span><code>Snapshots:
 <span class="w">    </span><span class="m">2022</span>-11-25T14:13:43Z<span class="w"> </span><span class="m">139</span>.82MB<span class="w"> </span>&lt;incremental&gt;<span class="w"> </span><span class="o">[</span>restore_to_time:<span class="w"> </span><span class="m">2022</span>-11-25T14:13:45Z<span class="o">]</span>
 <span class="w">    </span><span class="m">2022</span>-11-25T14:02:07Z<span class="w"> </span><span class="m">255</span>.20MB<span class="w"> </span>&lt;incremental&gt;<span class="w"> </span><span class="o">[</span>restore_to_time:<span class="w"> </span><span class="m">2022</span>-11-25T14:02:09Z<span class="o">]</span>
 <span class="w">    </span><span class="m">2022</span>-11-25T14:00:22Z<span class="w"> </span><span class="m">228</span>.30GB<span class="w"> </span>&lt;incremental&gt;<span class="w"> </span><span class="o">[</span>restore_to_time:<span class="w"> </span><span class="m">2022</span>-11-25T14:00:24Z<span class="o">]</span>
@@ -6693,8 +6693,6 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

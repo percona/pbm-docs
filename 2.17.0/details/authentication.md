@@ -4,7 +4,7 @@
 
 Percona Backup for MongoDB has no authentication and authorization subsystem of its own —— it uses that of MongoDB. This means that `pbm` CLI and `pbm-agent` require only a valid MongoDB connection URI string for the `pbm` user.
 
-For the S3-compatible remote storage authentication config, see [Percona Backup for MongoDB configuration in a cluster (or non-sharded replica set)](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/config.html).
+For the S3-compatible remote storage authentication config, see [Percona Backup for MongoDB configuration in a cluster (or non-sharded replica set)](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/config.md).
 
 ## MongoDB connection strings
 
@@ -14,33 +14,33 @@ Percona Backup for MongoDB uses [MongoDB Connection URI](https://docs.mongodb.co
 
 The `pbm-agent` processes should connect to their localhost `mongod` with a standalone type of connection.
 
-```
+```bash
 pbm-agent --mongodb-uri "mongodb://pbmuser:secretpwd@localhost:27017/?authSource=admin"
 ```
 
 Alternatively:
 
-```
+```bash
 export PBM_MONGODB_URI="mongodb://pbmuser:secretpwd@localhost:27017/?authSource=admin"
 pbm-agent
 ```
 
-Replace the `pbmuser:secretpwd` with the credentials of [the user who owns the pbm process](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/configure-authentication.html#create-the-pbm-user).
+Replace the `pbmuser:secretpwd` with the credentials of [the user who owns the pbm process](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/configure-authentication.md#create-the-pbm-user).
 
 **The pbm CLI connection string**
 
-```
+```bash
 pbm status --mongodb-uri "mongodb://pbmuser:secretpwd@mongocsvr1:27017,mongocsvr2:27017,mongocsvr3:27017/?replicaSet=configrs&authSource=admin"
 ```
 
 Alternatively:
 
-```
+```bash
 export PBM_MONGODB_URI="mongodb://pbmuser:secretpwd@mongocsvr1:27017,mongocsvr2:27017,mongocsvr3:27017/?replicaSet=configrs&authSource=admin"
 pbm status
 ```
 
-Replace the `pbmuser:secretpwd` with the credentials of [the user who owns the pbm process](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/configure-authentication.html#create-the-pbm-user)
+Replace the `pbmuser:secretpwd` with the credentials of [the user who owns the pbm process](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/configure-authentication.md#create-the-pbm-user)
 
 The `pbm` CLI will ultimately connect to the replica set with PBM Control Collections.
 
@@ -61,7 +61,7 @@ The [MongoDB Connection URI](https://docs.mongodb.com/manual/reference/connectio
 
 ### Read Concern / Write Concern configuration
 
-Version added: [2.5.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.5.0.html)
+Version added: [2.5.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.5.0.md)
 
 By default, PBM requires the majority level of acknowledgement among replica set members for read and write operations in MongoDB. This level is controlled by `readConcern` and `writeConcern` settings.
 
@@ -71,26 +71,26 @@ Specify new values in MongoDB connection URI string as follows:
 
 **The pbm-agent connection string**
 
-```
+```bash
 pbm-agent --mongodb-uri "mongodb://pbmuser:secretpwd@localhost:27017/?authSource=admin&readConcernLevel=local&w=1"
 ```
 
 Alternatively:
 
-```
+```bash
 export PBM_MONGODB_URI="mongodb://pbmuser:secretpwd@localhost:27017/?authSource=admin&readConcernLevel=local&w=1"
 pbm-agent
 ```
 
 **The pbm CLI connection string**
 
-```
+```bash
 pbm status --mongodb-uri "mongodb://pbmuser:secretpwd@mongocsvr1:27017,mongocsvr2:27017,mongocsvr3:27017/?replicaSet=configrs&authSource=admin&readConcernLevel=local&w=1"
 ```
 
 Alternatively:
 
-```
+```bash
 export PBM_MONGODB_URI="mongodb://pbmuser:secretpwd@mongocsvr1:27017,mongocsvr2:27017,mongocsvr3:27017/?replicaSet=configrs&authSource=admin&readConcernLevel=local&w=1"
 pbm status
 ```
@@ -102,7 +102,7 @@ Supported values are:
 
 For correct functioning of PBM, we recommend to change values for both options.
 
-To restore from a backup, first configure your cluster to have the majority. Then [make a restore](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore.html).
+To restore from a backup, first configure your cluster to have the majority. Then [make a restore](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore.md).
 
 ## External authentication support in Percona Backup for MongoDB
 
@@ -120,13 +120,13 @@ You can choose any of these methods to authenticate `pbm` user against Kerberos:
 
 1. Set the environment variable `KRB5_CLIENT_KTNAME` with the path to the generated keytab for the `pbm` user. This way no password is required to get the ticket.
 
-   ```
+   ```bash
    export KRB5_CLIENT_KTNAME=/path/to/keytab
    ```
 
 1. Specify the following MongoDB connection URI without the password:
 
-   ```
+   ```bash
    PBM_MONGODB_URI="mongodb://<username>%40<KERBEROS_REALM>@<hostname>:27018/?authMechanism=GSSAPI&authSource=%24external&replSetName=xxxx"
    ```
 
@@ -134,7 +134,7 @@ You can choose any of these methods to authenticate `pbm` user against Kerberos:
 
 1. Obtain the ticket for the `pbm` user with the `kinit` command before you start the **pbm-agent**. Kerberos will prompt you for the password and issue a Ticket-Granting Ticket (TGT):
 
-   ```
+   ```bash
    sudo -u {USER} kinit <username>@<KERBEROS_REALM>
    ```
 
@@ -152,7 +152,7 @@ You can choose any of these methods to authenticate `pbm` user against Kerberos:
 
 You can authenticate using a connection string URI specifying your URL-encoded Kerberos principal and password, and the address of your MongoDB server:
 
-```
+```bash
 PBM_MONGODB_URI="mongodb://<username>%40<KERBEROS_REALM>:<PASSWORD>@<hostname>:27018/?authMechanism=GSSAPI&authSource=%24external&replSetName=xxxx"
 ```
 
@@ -162,7 +162,7 @@ Make sure that `<PASSWORD>` is also percent-encoded if it contains reserved char
 
 For [authentication and authorization via Native LDAP](https://docs.percona.com/percona-server-for-mongodb/latest/authorization.html#authentication-and-authorization-with-direct-binding-to-ldap) , you only create roles for LDAP groups in MongoDB as the users are stored and managed on the LDAP server. However, you still define the `$external` database as your authentication source:
 
-```
+```bash
 PBM_MONGODB_URI="mongodb://<user>:<password>@<hostname>:27017/?authMechanism=PLAIN&authSource=%24external&replSetName=xxxx"
 ```
 
@@ -172,19 +172,19 @@ When using [AWS IAM authentication](https://docs.percona.com/percona-server-for-
 
 **User authentication**
 
-```
+```text
 arn:aws:iam::<ARN>:user/<user_name>
 ```
 
 **Role authentication**
 
-```
+```text
 arn:aws:iam::<ARN>:role/<role_name>
 ```
 
 The MongoDB connection URI string then looks like the following:
 
-```
+```bash
 PBM_MONGODB_URI="mongodb://<aws_access_key_id>:<aws_secret_access_key>@<hostname>:27017/?authMechanism=MONGODB-AWS&authSource=%24external&replSetName=xxxx"
 ```
 

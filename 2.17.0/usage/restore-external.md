@@ -2,7 +2,7 @@
 
 # Restore from a snapshot-based backup
 
-To restore a backup, use the [`pbm restore`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#pbm-restore) command supplying the backup name from which you intend to restore. Percona Backup for MongoDB identifies the type of the backup (physical, logical or [incremental](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/incremental-backup.html)) and restores the database up to the [restore_to_time](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/glossary.html#completion-time) timestamp (available in `pbm list` output starting with version 1.4.0).
+To restore a backup, use the [`pbm restore`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#pbm-restore) command supplying the backup name from which you intend to restore. Percona Backup for MongoDB identifies the type of the backup (physical, logical or [incremental](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/incremental-backup.md)) and restores the database up to the [restore_to_time](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/glossary.md#completion-time) timestamp (available in `pbm list` output starting with version 1.4.0).
 
 ## Considerations
 
@@ -13,21 +13,21 @@ To restore a backup, use the [`pbm restore`](https://docs.percona.com/percona-ba
 
 ### Restore from a backup made through PBM
 
-The following procedure describes the restore process from backups [made through PBM](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-external.html). It is also possible to attempt restoring from snapshots made without PBM (this feature is experimental). See [Restore from a backup made outside PBM](#restore-from-a-backup-made-outside-pbm).
+The following procedure describes the restore process from backups [made through PBM](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-external.md). It is also possible to attempt restoring from snapshots made without PBM (this feature is experimental). See [Restore from a backup made outside PBM](#restore-from-a-backup-made-outside-pbm).
 
 1. To perform a restore, run the following command:
 
-   ```
+   ```bash
    pbm restore --external
    ```
 
-   Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.html)
+   Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.md)
 
    Before a restore operation is executed you have to confirm the action (to bypass it, add the `-y` or `--yes` flag).
 
    Percona Backup for MongoDB stops the database, cleans up data directories on all nodes, provides the restore name and prompts you to copy the data:
 
-   ```
+   ```text
    Starting restore <restore_name> from '[external]'.................................................................................................................................Ready to copy data to the nodes data directory.
        After the copy is done, run: pbm restore-finish <restore_name> -c </path/to/pbm.conf.yaml>
        Check restore status with: pbm describe-restore <restore_name> -c </path/to/pbm.conf.yaml>
@@ -38,7 +38,7 @@ The following procedure describes the restore process from backups [made through
 
 1. After you copied the files to the nodes, complete the restore with the following command:
 
-   ```
+   ```bash
    pbm restore-finish <restore_name> -c </path/to/pbm-config.yaml>
    ```
 
@@ -48,11 +48,11 @@ The following procedure describes the restore process from backups [made through
 
    If you use a filesystem as the remote backup storage, both `pbm-agent` and `pbm` CLI must have the same permissions to it. To achieve this, run the `pbm restore-finish` command as the `mongod` user:
 
-   ```
+   ```bash
    sudo -u mongod -s pbm restore-finish <restore_name> -c </path/to/pbm-config.yaml> --mongodb-uri=MONGODB_URI
    ```
 
-1. Optional. You can track the restore progress by running the [`pbm describe-restore`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#pbm-describe-restore) command.
+1. Optional. You can track the restore progress by running the [`pbm describe-restore`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#pbm-describe-restore) command.
 
 #### Post-restore steps
 
@@ -64,13 +64,13 @@ After the restore is complete, do the following:
 
 1. Run the following command to resync the backup list with the storage:
 
-   ```
+   ```bash
    pbm config --force-resync
    ```
 
-1. Optional. Perform point in time recovery by running [`pbm oplog-replay`](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/oplog-replay.html#oplog-replay-for-storage-level-snapshots) using the `last_write_time` as the start, for example:
+1. Optional. Perform point in time recovery by running [`pbm oplog-replay`](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/oplog-replay.md#oplog-replay-for-storage-level-snapshots) using the `last_write_time` as the start, for example:
 
-   ```
+   ```bash
    pbm oplog-replay --start="2026-01-02T15:00:00" --end="2026-01-03T15:00:00"
    ```
 
@@ -92,7 +92,7 @@ To restore an external backup made without PBM, you need to specify the followin
 
 - a path to the configuration file of the `mongod` node on the source cluster from where the backup was made. This is the configuration file that PBM will use during the restore. It should contain the [storage options](https://www.mongodb.com/docs/manual/reference/configuration-options/#storage-options) per replica set name, for example:
 
-```
+```yaml
 rs1:
     storage:
         directoryPerDB: true
@@ -109,11 +109,11 @@ To restore from a backup, do the following:
 
 1. Start a restore
 
-   ```
+   ```bash
    pbm restore --external -c </path/to/mongod.conf> --ts
    ```
 
-   Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.html)
+   Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.md)
 
    Before a restore operation is executed you have to confirm the action (to bypass it, add the `-y` or `--yes` flag).
 
@@ -125,7 +125,7 @@ To restore from a backup, do the following:
 
 1. Complete the restore by running:
 
-   ```
+   ```bash
    pbm restore-finish <restore_name> -c </path/to/pbm-config.yaml>
    ```
 
@@ -135,7 +135,7 @@ To restore from a backup, do the following:
 
    If you use a filesystem as the remote backup storage, both `pbm-agent` and `pbm` CLI must have the same permissions to it. To achieve this, run the `pbm restore-finish` command as the `mongod` user:
 
-   ```
+   ```bash
    sudo -u mongod -s pbm restore-finish <restore_name> -c </path/to/pbm-config.yaml> --mongodb-uri=MONGODB_URI
    ```
 
@@ -143,4 +143,4 @@ To restore from a backup, do the following:
 
 ## Useful links
 
-- [View restore progress](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-progress.html)
+- [View restore progress](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-progress.md)

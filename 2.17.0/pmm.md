@@ -9,4 +9,4 @@ Check PMM documentation for the following guides:
 - [How to configure PMM to monitor MongoDB](https://docs.percona.com/percona-monitoring-and-management/3/install-pmm/install-pmm-client/connect-database/mongodb.html)
 - [Backup management for MongoDB in PMM](https://docs.percona.com/percona-monitoring-and-management/3/backup/mongodb-backup/backup_mongo.html) .
 
-Having issues with backups? Check the [Troubleshoot backup management via Percona Monitoring and Management](https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/pbm-pmm.html) for help.
+Having issues with backups? Check the [Troubleshoot backup management via Percona Monitoring and Management](https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/pbm-pmm.md) for help.

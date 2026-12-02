@@ -19,7 +19,7 @@ Each PBM agent connects to its local node. To configure authentication, create t
 
 1. Create the role that allows any action on any resource.
 
-   ```
+   ```javascript
    db.getSiblingDB("admin").createRole({ "role": "pbmAnyAction",
          "privileges": [
             { "resource": { "anyResource": true },
@@ -32,7 +32,7 @@ Each PBM agent connects to its local node. To configure authentication, create t
 
 1. Create the user and assign the role you created to it.
 
-   ```
+   ```javascript
    db.getSiblingDB("admin").createUser({user: "pbmuser",
           "pwd": "secretpwd",
           "roles" : [
@@ -47,13 +47,13 @@ Each PBM agent connects to its local node. To configure authentication, create t
 
 You can change the `username` and `password` values and specify other options for the `createUser` command as you require. But you must grant this user the roles as shown above.
 
-For an explanation of why each role is required and what it does and does not grant, see [PBM user roles reference](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/pbm-user-roles.html).
+For an explanation of why each role is required and what it does and does not grant, see [PBM user roles reference](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/pbm-user-roles.md).
 
 Tip
 
 To view all the host+port lists for the shard replica sets in a cluster, run the following command:
 
-```
+```javascript
 db.getSiblingDB("config").shards.find({}, {host: true, _id: false})
 ```
 
@@ -67,7 +67,7 @@ The `pbm-agent.service` systemd unit file includes the location of the environme
 
 Security recommendation
 
-We recommend using `systemd` credentials for secure, encrypted, runtime-only access rather than storing credentials (such as `PBM_MONGODB_URI`) in plaintext environment variables or service files. For step-by-step instructions, see [Secure credentials with systemd](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/secure-credentials-systemd.html).
+We recommend using `systemd` credentials for secure, encrypted, runtime-only access rather than storing credentials (such as `PBM_MONGODB_URI`) in plaintext environment variables or service files. For step-by-step instructions, see [Secure credentials with systemd](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/secure-credentials-systemd.md).
 
 How to find the environment file
 
@@ -77,7 +77,7 @@ In Red Hat and CentOS, the path to this file is `/usr/lib/systemd/system/pbm-age
 
 **Example of pbm-agent.service systemd unit file**
 
-```
+```text
 [Unit]
 Description=pbm-agent
 After=time-sync.target network.target
@@ -98,7 +98,7 @@ WantedBy=multi-user.target
 
 Edit the environment file `/etc/default/pbm-agent`. Specify the MongoDB connection URI string using the credentials of the `pbm` user you created previously. Ensure that the pbm-agent connects only to its local mongod node by providing the URI in the following format:
 
-```
+```text
 PBM_MONGODB_URI="mongodb://pbmuser:secretpwd@localhost:27017/?authSource=admin"
 ```
 
@@ -110,7 +110,7 @@ PBM_MONGODB_URI="mongodb://pbmuser:secretpwd@localhost:27017/?authSource=admin"
 
 Edit the environment file `/etc/sysconfig/pbm-agent` Specify the MongoDB connection URI string using the credentials of the `pbm` user you created previously. Ensure that the pbm-agent connects only to its local mongod node by providing the URI in the following format:
 
-```
+```text
 PBM_MONGODB_URI="mongodb://pbmuser:secretpwd@localhost:27017/?authSource=admin"
 ```
 
@@ -132,7 +132,7 @@ Note that the MongoDB connection URI for `pbm-agent` is different from the conne
 
 If the password includes special characters like `#`, `@`, `/` and so on, you must convert these characters using the [percent-encoding mechanism](https://datatracker.ietf.org/doc/html/rfc3986#section-2.1) when passing them to Percona Backup for MongoDB. For example, the password `secret#pwd` should be passed as follows in `PBM_MONGODB_URI`:
 
-```
+```text
 PBM_MONGODB_URI="mongodb://pbmuser:secret%23pwd@localhost:27017/?authSource=admin"
 ```
 
@@ -148,7 +148,7 @@ Set the MongoDB URI connection string for `pbm` CLI as an environment variable i
 
 In a non-sharded replica set, point PBM CLI to the replica set. The following command is the example how to define the MongoDB URI connection string for a replica set with the replica set members `mongors1:27017`, `mongors2:27017` and `mongors3:27017`:
 
-```
+```text
 export PBM_MONGODB_URI="mongodb://pbmuser:secretpwd@mongors1:27017,mongors2:27017,mongors3:27017/?authSource=admin&replSetName=xxxx"
 ```
 
@@ -156,7 +156,7 @@ export PBM_MONGODB_URI="mongodb://pbmuser:secretpwd@mongors1:27017,mongors2:2701
 
 In a sharded cluster, point PBM CLI to the config server replica set. The following command is the example how to define the MongoDB URI connection string for a sharded cluster with the config servers `mongocfg1:27017`, `mongocfg2:27017` and `mongocfg3:27017`:
 
-```
+```text
 export PBM_MONGODB_URI="mongodb://pbmuser:secretpwd@mongocfg1:27017,mongocfg2:27017,mongocfg3:27017/?authSource=admin&replSetName=xxxx"
 ```
 
@@ -164,10 +164,10 @@ Important
 
 The pbm CLI needs to connect to the replica set that stores PBM Control Collections. The MongoDB connection URI is different from the one required by `pbm-agent`.
 
-For more information about the connection string to specify, refer to the [pbm connection string](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/authentication.html#mongodb-connection-strings) section.
+For more information about the connection string to specify, refer to the [pbm connection string](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/authentication.md#mongodb-connection-strings) section.
 
-If you are using external authentication methods in MongoDB, see [External authentication support in Percona Backup for MongoDB](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/authentication.html#external-authentication-support-in-percona-backup-for-mongodb) section for configuration guidelines.
+If you are using external authentication methods in MongoDB, see [External authentication support in Percona Backup for MongoDB](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/authentication.md#external-authentication-support-in-percona-backup-for-mongodb) section for configuration guidelines.
 
 ## Next steps
 
-[Configure backup storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/backup-storage.html)
+[Configure backup storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/backup-storage.md)

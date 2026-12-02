@@ -4,15 +4,15 @@
 
 To view a detailed information about a backup, run the following command:
 
-```
+```bash
 pbm describe-backup <backup-name>
 ```
 
-The output provides the backup name, type, status, size and the information about the cluster topology it was taken in. For [selective backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/selective-backup.html), it also shows the namespaces that were backed up.
+The output provides the backup name, type, status, size and the information about the cluster topology it was taken in. For [selective backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/selective-backup.md), it also shows the namespaces that were backed up.
 
 Sample output
 
-```
+```text
 name: "2022-08-17T10:49:03Z"
 type: logical
 last_write_ts: 1662039300,2
@@ -48,13 +48,13 @@ You can view this timing information with the following commands:
 
 The **Snapshots** section of the `pbm status` output includes a `DURATION` column:
 
-```
+```bash
 pbm status
 ```
 
 Sample output
 
-```
+```text
 Cluster:
 ...
 
@@ -69,13 +69,13 @@ Snapshots:
 
 The `pbm list` output includes the duration of every listed backup:
 
-```
+```bash
 pbm list
 ```
 
 Sample output
 
-```
+```text
 Backup snapshots:
   NAME                      TYPE          PROFILE               SELECTIVE   BASE    RESTORE TIME         DURATION
   ---------------------------------------------------------------------------------------------------------------
@@ -83,19 +83,19 @@ Backup snapshots:
   2026-08-24T12:17:58Z      logical                             no          no      2026-08-24T12:21:36  3m51s
 ```
 
-For more information, see [List backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/list-backup.html).
+For more information, see [List backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/list-backup.md).
 
 ### Check start and finish times with `pbm describe-backup`
 
 Use `pbm describe-backup` to view the start time, finish time, and duration of a specific backup:
 
-```
+```bash
 pbm describe-backup 2026-08-24T12:17:58Z
 ```
 
 Sample output
 
-```
+```yaml
 name: "2026-08-24T12:17:58Z"
 ...
 start: "2026-08-24T12:17:58Z"
@@ -120,13 +120,13 @@ For a backup that is still running, the finish time and duration are not availab
 
 When a backup finishes, the `pbm logs` output includes a summary with the backup name, start time, finish time, and duration:
 
-```
+```bash
 pbm logs
 ```
 
 Sample output
 
-```
+```text
 ...
 2026-08-24T12:21:49Z I [cfg/cfg00:30000] [backup/2026-08-24T12:17:58Z] backup finished
 2026-08-24T12:21:49Z I [cfg/cfg00:30000] [backup/2026-08-24T12:17:58Z] backup: 2026-08-24T12:17:58Z, start: 2026-08-24T12:17:58Z, finish: 2026-08-24T12:21:49Z, duration: 3m51s
@@ -135,25 +135,25 @@ Sample output
 
 To view log entries for a specific backup, filter by the backup event:
 
-```
+```bash
 pbm logs --event=backup/2026-08-24T12:17:58Z
 ```
 
-For more information about filtering log output, see [View backup logs](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/logs.html).
+For more information about filtering log output, see [View backup logs](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/logs.md).
 
 Note
 
-Backup duration and restore time represent different values. Duration shows how long the backup operation ran. Restore time identifies the latest point to which the backup can restore data. See [Restore to time](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/list-backup.html#restore-to-time).
+Backup duration and restore time represent different values. Duration shows how long the backup operation ran. Restore time identifies the latest point to which the backup can restore data. See [Restore to time](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/list-backup.md#restore-to-time).
 
 ## View backup size
 
 Version added: 2.10.0
 
-The command output displays the uncompressed backup size for the whole cluster and the compressed/uncompressed size for each replica set. This helps PBM evaluate the required disk space when doing [physical restores with a fallback directory](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/physical.html#physical-restores-with-a-fallback-directory).
+The command output displays the uncompressed backup size for the whole cluster and the compressed/uncompressed size for each replica set. This helps PBM evaluate the required disk space when doing [physical restores with a fallback directory](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/physical.md#physical-restores-with-a-fallback-directory).
 
 Sample output
 
-```
+```text
 pbm describe-backup 2025-06-05T16:57:35Z
 name: "2025-06-05T16:57:35Z"
 opid: 6841cc7f1f576b79efb26752
@@ -174,19 +174,19 @@ replsets:
 
 ## View collections in a backup
 
-Version added: [2.3.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.3.0.html)
+Version added: [2.3.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.3.0.md)
 
 You can view the list of collections included in the *logical* or *selective* backup. This simplifies troubleshooting as it helps identify the backup contents for environments where databases are frequently created or dropped.
 
 To view the backup contents, use the `--with-collections` flag:
 
-```
+```bash
 pbm describe-backup <backup-name> --with-collections
 ```
 
 Sample output
 
-```
+```text
 name: "2023-09-14T14:44:33Z"
 opid: 65031c51e6a16fa0e3deeb5f
 type: logical

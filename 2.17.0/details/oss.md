@@ -27,7 +27,7 @@ You can create a bucket via the [Alibaba Cloud Management Console](https://home.
 
 1. Specify the region:
 
-   ```
+   ```bash
    ossutil config
    ```
 
@@ -35,7 +35,7 @@ You can create a bucket via the [Alibaba Cloud Management Console](https://home.
 
 1. Create a bucket:
 
-   ```
+   ```bash
    ossutil mb oss://your-bucket-name
    ```
 
@@ -43,11 +43,11 @@ You can create a bucket via the [Alibaba Cloud Management Console](https://home.
 
 1. Verify that the bucket is created:
 
-   ```
+   ```bash
    ossutil ls
    ```
 
-After you created a bucket, apply the [necessary permissions](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/storage-configuration.html#permissions-setup) for the user identified by the access credentials you plan to use with PBM.
+After you created a bucket, apply the [necessary permissions](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/storage-configuration.md#permissions-setup) for the user identified by the access credentials you plan to use with PBM.
 
 ## Configure access to Alibaba Cloud OSS for PBM
 
@@ -71,7 +71,7 @@ Here is an example of a Alibaba Cloud OSS configuration in Percona Backup for Mo
 
 **using AccessKey pair**
 
-```
+```yaml
 storage:
 type: oss
 oss:
@@ -85,7 +85,7 @@ oss:
 
 **using a RAM role**
 
-```
+```yaml
 storage:
 type: oss
 oss:
@@ -99,7 +99,7 @@ oss:
      sessionName: pbm-backup-session
 ```
 
-See [Configuration file options](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/configuration-options.html) for the description of configuration options.
+See [Configuration file options](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/configuration-options.md) for the description of configuration options.
 
 ## Fine-tune storage configuration
 
@@ -107,7 +107,7 @@ The following sections describe how you can fine-tune your storage configuration
 
 - [Server-side encryption](#server-side-encryption)
 - [Upload retries](#upload-retries)
-- [multiple endpoints to the same S3 storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/endpoint-map.html)
+- [multiple endpoints to the same S3 storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/endpoint-map.md)
 
 ### Server-side encryption
 
@@ -144,7 +144,7 @@ Server-side encryption with OSS-managed keys (SSE-OSS) is the default encryption
 
 To configure PBM to use SSE-OSS, add the following options to the `oss` configuration block:
 
-```
+```yaml
 serverSideEncryption:
    sseAlgorithm: AES256
 ```
@@ -160,7 +160,7 @@ You have the following options:
 
 To configure PBM to use SSE-KMS, add the following options to the `oss` configuration block:
 
-```
+```yaml
 serverSideEncryption:
    sseAlgorithm: KMS
    kmsMasterKeyID: your-kms-key-id # when using a custom KMS key
@@ -173,7 +173,7 @@ You can set up the number of attempts for Percona Backup for MongoDB to upload d
 
 Set the following options in Percona Backup for MongoDB configuration.
 
-```
+```yaml
 retryer:
   maxAttempts: 5
   maxBackoff: 30

@@ -8,15 +8,15 @@ To install the software from Percona repositories means to subscribe to them. Pe
 
 ### `pbm-agent`
 
-Install [`pbm-agent`](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/pbm-agent.html) on all servers that have `mongod` nodes in the MongoDB cluster (or non-sharded replica set). You don’t need to start it on the `arbiter` node, since it doesn’t have the data set.
+Install [`pbm-agent`](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/pbm-agent.md) on all servers that have `mongod` nodes in the MongoDB cluster (or non-sharded replica set). You don’t need to start it on the `arbiter` node, since it doesn’t have the data set.
 
 ### `pbm` CLI
 
-You can install [`pbm` CLI](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/cli.html) on any or all servers or desktop computers you wish to use it from. Those computers must not be network-blocked from accessing the MongoDB cluster.
+You can install [`pbm` CLI](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/cli.md) on any or all servers or desktop computers you wish to use it from. Those computers must not be network-blocked from accessing the MongoDB cluster.
 
 ## Before you start
 
-Check the [system requirements](https://docs.percona.com/percona-backup-mongodb/2.17.0/system-requirements.html) and [supported MongoDB versions](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/versions.html).
+Check the [system requirements](https://docs.percona.com/percona-backup-mongodb/2.17.0/system-requirements.md) and [supported MongoDB versions](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/versions.md).
 
 ## Procedure
 
@@ -30,7 +30,7 @@ Percona provides the [`percona-release`](https://docs.percona.com/percona-softwa
 
 1. Enable the repository
 
-   ```
+   ```bash
    sudo percona-release enable pbm release
    ```
 
@@ -40,13 +40,13 @@ Percona provides the [`percona-release`](https://docs.percona.com/percona-softwa
 
 1. Reload the local package database:
 
-   ```
+   ```bash
    sudo apt update
    ```
 
 1. Install Percona Backup for MongoDB:
 
-   ```
+   ```bash
    sudo apt install percona-backup-mongodb
    ```
 
@@ -54,7 +54,7 @@ Percona provides the [`percona-release`](https://docs.percona.com/percona-softwa
 
 Run the following command to install the packages:
 
-```
+```bash
 sudo yum install percona-backup-mongodb
 ```
 
@@ -62,7 +62,7 @@ sudo yum install percona-backup-mongodb
 
 Run the following command to install the packages:
 
-```
+```bash
 sudo yum install percona-backup-mongodb
 ```
 
@@ -77,4 +77,4 @@ After the installation completes, you have the following tools:
 
 ## Next steps
 
-[Initial setup](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/initial-setup.html)
+[Initial setup](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/initial-setup.md)

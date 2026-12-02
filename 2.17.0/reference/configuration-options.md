@@ -13,7 +13,7 @@ Remote backup storage type. Supported values: `s3`, `minio`, `gcs`, `filesystem`
 
 ## AWS S3 storage options
 
-```
+```yaml
 storage:
   type: s3
   s3:
@@ -83,7 +83,7 @@ The URL to access the bucket.
 *Type*: array of strings\
 *Required*: NO
 
-The list of custom paths for `pbm-agents` on different servers to the same storage. Use this option if `pbm-agents` reside on servers hidden behind different network configurations. Read more in the [Support for multiple endpoints to the same S3 storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/endpoint-map.html) section. Supported for Amazon S3 and Microsoft Azure Blob storages. Available with version 2.8.0.
+The list of custom paths for `pbm-agents` on different servers to the same storage. Use this option if `pbm-agents` reside on servers hidden behind different network configurations. Read more in the [Support for multiple endpoints to the same S3 storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/endpoint-map.md) section. Supported for Amazon S3 and Microsoft Azure Blob storages. Available with version 2.8.0.
 
 ### storage.s3.forcePathStyle
 
@@ -97,14 +97,14 @@ By default, PBM uses the [path-style URLs](https://docs.aws.amazon.com/AmazonS3/
 *Type*: string\
 *Required*: YES
 
-Your access key to the storage bucket. This option can be omitted when you run Percona Backup for MongoDB using an EC2 instance profile. To learn more, refer to [Automate access to S3 buckets for Percona Backup for MongoDB](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/automate-s3-access.html)
+Your access key to the storage bucket. This option can be omitted when you run Percona Backup for MongoDB using an EC2 instance profile. To learn more, refer to [Automate access to S3 buckets for Percona Backup for MongoDB](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/automate-s3-access.md)
 
 ### storage.s3.credentials.secret-access-key
 
 *Type*: string\
 *Required*: YES
 
-The key to sign your programmatic requests to the storage bucket. This option can be omitted when you run Percona Backup for MongoDB using an EC2 instance profile. To learn more, refer to [Automate access to S3 buckets for Percona Backup for MongoDB](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/automate-s3-access.html)
+The key to sign your programmatic requests to the storage bucket. This option can be omitted when you run Percona Backup for MongoDB using an EC2 instance profile. To learn more, refer to [Automate access to S3 buckets for Percona Backup for MongoDB](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/automate-s3-access.md)
 
 ### storage.s3.credentials.session-token
 
@@ -170,7 +170,7 @@ To specify several values, separate them by comma. When undefined, no S3 debug l
 
 Note
 
-Debug logging can generate a large number of log entries. By default, PBM stores log entries in a capped collection in your database. To write them to a file instead, see [Logging configuration options](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/logpath.html#logging-configuration-options).
+Debug logging can generate a large number of log entries. By default, PBM stores log entries in a capped collection in your database. To write them to a file instead, see [Logging configuration options](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/logpath.md#logging-configuration-options).
 
 #### Unsupported values and replacements
 
@@ -188,13 +188,13 @@ Starting with PBM 2.16.0, the values `LogDebug`, `HTTPBody`, `RequestRetries`, `
 
 PBM rejects unsupported values when you apply a configuration file or set this option with `pbm config --set`. An existing unsupported value also prevents storage initialization. For example, `LogDebug` produces an error containing:
 
-```
+```text
 unsupported S3 client debug log level "LogDebug"
 ```
 
 To replace `LogDebug` with request and response logging, run:
 
-```
+```sh
 pbm config --set storage.s3.debugLogLevels="Request,Response"
 ```
 
@@ -202,7 +202,7 @@ pbm config --set storage.s3.debugLogLevels="Request,Response"
 
 The following example logs request and response bodies when troubleshooting AWS S3 communication:
 
-```
+```yaml
 storage:
   type: s3
   s3:
@@ -244,7 +244,7 @@ Your customer-managed key stored in the AWS KMS.
 *Type*: string\
 *Required*: NO
 
-The key management mode for [server-side encryption with customer-provided keys (SSE-C)](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/s3-storage.html#server-side-encryption).
+The key management mode for [server-side encryption with customer-provided keys (SSE-C)](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/s3-storage.md#server-side-encryption).
 
 Supported value: `AES256`
 
@@ -287,13 +287,13 @@ The maximum time to wait before the next retry, specified as a *time.Duration*. 
 *Required*: NO\
 *Default*: 5018
 
-The maximum file size to be stored on the backup storage. If the file to upload exceeds this limit, PBM splits it in pieces, each of which falls within the limit. Read more about [Managing large backup files](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/split-merge-backup.html).
+The maximum file size to be stored on the backup storage. If the file to upload exceeds this limit, PBM splits it in pieces, each of which falls within the limit. Read more about [Managing large backup files](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/split-merge-backup.md).
 
 ## MinIO type storage options
 
 You can use this storage type for other S3-compatible storage services
 
-```
+```yaml
 storage:
   type: minio
   minio:
@@ -352,7 +352,7 @@ The network address (URL or IP:port) where your MinIO server is accessible.
 *Type*: array of strings\
 *Required*: NO
 
-A mapping of custom endpoints for `pbm-agents` on different servers to the same MinIO storage. Use this option if `pbm-agents` reside on servers hidden behind different network configurations. Read more in the [Support for multiple endpoints to the same S3 storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/endpoint-map.html) section. Supported for Amazon S3, MinIO, and Microsoft Azure Blob storages. Available with version 2.8.0.
+A mapping of custom endpoints for `pbm-agents` on different servers to the same MinIO storage. Use this option if `pbm-agents` reside on servers hidden behind different network configurations. Read more in the [Support for multiple endpoints to the same S3 storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/endpoint-map.md) section. Supported for Amazon S3, MinIO, and Microsoft Azure Blob storages. Available with version 2.8.0.
 
 ### storage.minio.secure
 
@@ -376,7 +376,7 @@ Disables the TLS verification of the MinIO / S3-compatible storage. This allows 
 *Required*: NO\
 *Default*: false
 
-Enforces the use of [path style access](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/glossary.html#path-style-access-to-the-storage) to the storage. Default is `false` which means PBM uses the [virtual-hosted-style](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/glossary.html#virtual-hosted-style-access) access to the storage
+Enforces the use of [path style access](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/glossary.md#path-style-access-to-the-storage) to the storage. Default is `false` which means PBM uses the [virtual-hosted-style](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/glossary.md#virtual-hosted-style-access) access to the storage
 
 ### storage.minio.credentials.access-key-id
 
@@ -430,7 +430,7 @@ The maximum number of retries to upload data to MinIO / S3-compatible storage. A
 *Required*: NO\
 *Default*: 5018
 
-The maximum file size to be stored on the backup storage. If the file to upload exceeds this limit, PBM splits it in pieces, each of which falls within the limit. Read more about [Managing large backup files](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/split-merge-backup.html).
+The maximum file size to be stored on the backup storage. If the file to upload exceeds this limit, PBM splits it in pieces, each of which falls within the limit. Read more about [Managing large backup files](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/split-merge-backup.md).
 
 ### storage.minio.debugTrace
 
@@ -441,7 +441,7 @@ If set to `true`, outputs all http communication trace in PBM log. Default: fals
 
 ## GCS type storage options
 
-```
+```yaml
 storage:
  type: gcs
  gcs:
@@ -571,11 +571,11 @@ Available starting with version 2.12.0.
 *Required*: NO\
 *Default*: 5018
 
-The maximum file size to be stored on the backup storage. If the file to upload exceeds this limit, PBM splits it in pieces, each of which falls within the defined limit. Read more about [Managing large backup files](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/split-merge-backup.html).
+The maximum file size to be stored on the backup storage. If the file to upload exceeds this limit, PBM splits it in pieces, each of which falls within the defined limit. Read more about [Managing large backup files](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/split-merge-backup.md).
 
 ## Filesystem storage options
 
-```
+```yaml
 storage:
   type: filesystem
   filesystem:
@@ -596,11 +596,11 @@ The path to the backup directory
 *Required*: NO\
 *Default*: 5018
 
-The maximum file size to be stored on the backup storage. If the file to upload exceeds this limit, PBM splits it in pieces, each of which falls within the defined limit. Read more about [Managing large backup files](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/split-merge-backup.html).
+The maximum file size to be stored on the backup storage. If the file to upload exceeds this limit, PBM splits it in pieces, each of which falls within the defined limit. Read more about [Managing large backup files](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/split-merge-backup.md).
 
 ## Microsoft Azure Blob storage options
 
-```
+```yaml
 storage:
   type: azure
   azure:
@@ -643,7 +643,7 @@ The URL to access the data in Microsoft Azure Blob Storage. The default value is
 *Type*: object (host:port -> endpoint URL)\
 *Required*: NO
 
-A mapping of custom endpoint URLs for `pbm-agents` on different servers to the same remote storage. Use this option if `pbm-agents` reside on servers hidden behind different network configurations. Read more in the [Support for multiple endpoints to the same remote storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/endpoint-map.html) section. Available with version 2.8.0.
+A mapping of custom endpoint URLs for `pbm-agents` on different servers to the same remote storage. Use this option if `pbm-agents` reside on servers hidden behind different network configurations. Read more in the [Support for multiple endpoints to the same remote storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/endpoint-map.md) section. Available with version 2.8.0.
 
 ### storage.azure.prefix
 
@@ -665,7 +665,7 @@ Your access key to authorize access to data in your storage account.
 *Required*: NO\
 *Default*: 194560
 
-The maximum file size to be stored on the backup storage. If the file to upload exceeds this limit, PBM splits it in pieces, each of which falls within the defined limit. Read more about [Managing large backup files](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/split-merge-backup.html).
+The maximum file size to be stored on the backup storage. If the file to upload exceeds this limit, PBM splits it in pieces, each of which falls within the defined limit. Read more about [Managing large backup files](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/split-merge-backup.md).
 
 ### storage.azure.retryer.numMaxRetries
 
@@ -693,7 +693,7 @@ The maximum time to wait before the next retry, specified as a `time.Duration`. 
 
 ## OCI Object Storage options
 
-```
+```yaml
 storage:
   type: oci
   oci:
@@ -793,7 +793,7 @@ Base64-encoded 256-bit key for SSE-C encryption. Do not set this together with `
 
 ## Alibaba Cloud OSS storage options
 
-```
+```yaml
 storage:
   type: oss
   oss:

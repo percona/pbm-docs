@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6775,7 +6775,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </ul>
 <details class="example">
 <summary>Examples</summary>
-<div class="highlight"><pre><span></span><code><span class="c1"># List backups from main storage</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="c1"># List backups from main storage</span>
 pbm<span class="w"> </span>list<span class="w"> </span>--profile<span class="o">=</span>main
 
 <span class="c1"># List backups from an external storage profile</span>
@@ -6795,12 +6795,12 @@ pbm<span class="w"> </span>backup<span class="w"> </span>-t<span class="w"> </sp
 </ul>
 <h4 id="removing-a-legacy-profile-named-main">Removing a legacy profile named main<a data-markdown-ignore class="headerlink" href="#removing-a-legacy-profile-named-main" title="Permanent link">¶</a></h4>
 <p>If a profile named <code>main</code> already exists from older configurations, rename it by removing and re-adding it under a different name. For compatibility, the command below treats main as a profile name (not the reserved keyword):</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>profile<span class="w"> </span>remove<span class="w"> </span><span class="s2">"main"</span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>profile<span class="w"> </span>remove<span class="w"> </span><span class="s2">"main"</span>
 pbm<span class="w"> </span>profile<span class="w"> </span>add<span class="w"> </span><span class="s2">"different_name"</span><span class="w"> </span>/path/to/config.yaml
 </code></pre></div>
 <p>After renaming, use <code>--profile=main</code> to reference the main storage, and <code>--profile=&lt;different_name&gt;</code> to reference the external profile.</p>
 <h4 id="example-configuration-profile">Example: Configuration profile<a data-markdown-ignore class="headerlink" href="#example-configuration-profile" title="Permanent link">¶</a></h4>
-<div class="highlight"><span class="filename">minio.yaml</span><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
+<div class="language-yaml highlight"><span class="filename">minio.yaml</span><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3</span>
 <span class="w">  </span><span class="nt">s3</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">endpointUrl</span><span class="p">:</span><span class="w"> </span><span class="s">"http://localhost:9000"</span>
@@ -6811,19 +6811,19 @@ pbm<span class="w"> </span>profile<span class="w"> </span>add<span class="w"> </
 <span class="w">        </span><span class="nt">secret_access_key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mysecretkey</span>
 </code></pre></div>
 <p>To upload the configuration profile to PBM, use the <a href="../reference/pbm-commands.html#pbm-profile-add"><code>pbm profile add</code></a> command and specify the path to the profile.</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>profile<span class="w"> </span>add<span class="w"> </span>&lt;profile_name&gt;<span class="w"> </span>/path/to/profile.yaml
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>profile<span class="w"> </span>add<span class="w"> </span>&lt;profile_name&gt;<span class="w"> </span>/path/to/profile.yaml
 </code></pre></div>
 <p>To show the information about the external backup storage, use the <a href="../reference/pbm-commands.html#pbm-profile-show"><code>pbm profile show</code></a> command:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>profile<span class="w"> </span>show<span class="w"> </span>&lt;profile_name&gt;
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>profile<span class="w"> </span>show<span class="w"> </span>&lt;profile_name&gt;
 </code></pre></div>
 <p>See the full list of the configuration profile management commands in the <a href="../reference/pbm-commands.html">pbm commands</a> reference.</p>
 <h2 id="make-a-backup-to-an-external-storage">Make a backup to an external storage<a data-markdown-ignore class="headerlink" href="#make-a-backup-to-an-external-storage" title="Permanent link">¶</a></h2>
 <p>To make a backup to an external backup storage, pass the profile name with the <code>--profile</code> flag for the <code>pbm backup</code> command. For example, to run a physical backup and store it in the MinIO storage defined via the <code>minio</code> configuration profile, run the following command:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span>-t<span class="w"> </span>physical<span class="w"> </span>--profile<span class="o">=</span>minio<span class="w"> </span>--wait<span class="w"> </span>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span>-t<span class="w"> </span>physical<span class="w"> </span>--profile<span class="o">=</span>minio<span class="w"> </span>--wait<span class="w"> </span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Starting backup '2024-06-25T11:25:30Z'....Backup '2024-06-25T11:25:30Z' to remote store 's3://http://minio:9000/backup' has started
+<div class="language-text no-copy highlight"><pre><span></span><code>Starting backup '2024-06-25T11:25:30Z'....Backup '2024-06-25T11:25:30Z' to remote store 's3://http://minio:9000/backup' has started
 </code></pre></div>
 </details>
 <p>You can make any type of backups except snapshot-based ones on an external storage.</p>
@@ -6834,12 +6834,12 @@ pbm<span class="w"> </span>profile<span class="w"> </span>add<span class="w"> </
 <ol>
 <li>
 <p>List backups by running the <code>pbm list</code> or <code>pbm status</code> commands.</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>list
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>list
 </code></pre></div>
 <p>The output shows the backup names and timestamps. External backups are marked with an asterisk:</p>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Backup snapshots:
+<div class="language-text no-copy highlight"><pre><span></span><code>Backup snapshots:
   2024-06-25T10:53:57Z &lt;logical&gt; [restore_to_time: 2024-06-25T10:54:02Z]
   2024-06-25T10:54:55Z &lt;logical, *&gt; [restore_to_time: 2024-06-25T10:55:02Z]
   2024-06-25T10:57:49Z &lt;logical, *&gt; [restore_to_time: 2024-06-25T10:57:56Z]
@@ -6851,7 +6851,7 @@ PITR &lt;on&gt;:
 </li>
 <li>
 <p>To make a point-in-time restore, you must explicitly pass the backup name for the <code>pbm restore</code> command:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>--time<span class="o">=</span>&lt;timestamp&gt;<span class="w"> </span>--base-snapshot<span class="w"> </span>&lt;backup-name&gt;
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>--time<span class="o">=</span>&lt;timestamp&gt;<span class="w"> </span>--base-snapshot<span class="w"> </span>&lt;backup-name&gt;
 </code></pre></div>
 <div class="admonition admonition">
 <p class="admonition-title">Version added: <a href="../release-notes/2.14.0.html">2.14.0</a></p>
@@ -6869,7 +6869,7 @@ PITR &lt;on&gt;:
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Run the <code>pbm delete-backup</code> command and pass the backup name:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>delete-backup<span class="w"> </span><span class="m">2024</span>-06-25T10:54:55Z
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>delete-backup<span class="w"> </span><span class="m">2024</span>-06-25T10:54:55Z
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -6877,10 +6877,10 @@ PITR &lt;on&gt;:
 The <code>--profile</code> flag works only with the <code>--older-than</code> flag. If you pass it with the backup name, PBM fails the delete operation and reports an error.</p>
 <p>You can use either the <code>pbm delete-backup</code> command to include only backups, or <code>pbm cleanup</code> command to also include point-in-time recovery oplog slices:</p>
 <p>Example of the <code>pbm delete-backup</code> command:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>delete-backup<span class="w"> </span>--older-than<span class="w"> </span>30d<span class="w"> </span>--profile<span class="o">=</span>minio<span class="w"> </span>-y
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>delete-backup<span class="w"> </span>--older-than<span class="w"> </span>30d<span class="w"> </span>--profile<span class="o">=</span>minio<span class="w"> </span>-y
 </code></pre></div>
 <p>Example of the <code>pbm cleanup</code> command:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>cleanup<span class="w"> </span>--older-than<span class="w"> </span>30d<span class="w"> </span>--profile<span class="o">=</span>minio<span class="w"> </span>-y
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>cleanup<span class="w"> </span>--older-than<span class="w"> </span>30d<span class="w"> </span>--profile<span class="o">=</span>minio<span class="w"> </span>-y
 </code></pre></div>
 <p>When you omit the <code>--profile</code> flag, PBM deletes outdated data on the default (main) storage and automatically updates the metadata without requiring a manual resync.</p>
 </div>
@@ -7007,8 +7007,6 @@ The <code>--profile</code> flag works only with the <code>--older-than</code> fl
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

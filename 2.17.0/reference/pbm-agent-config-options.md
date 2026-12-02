@@ -2,9 +2,9 @@
 
 # pbm-agent configuration file options
 
-The following options are available for the `pbm-agent` configuration file. Read more about how to use the configuration file in the [Start pbm-agent using the configuration file](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/start-agent-with-config.html) chapter.
+The following options are available for the `pbm-agent` configuration file. Read more about how to use the configuration file in the [Start pbm-agent using the configuration file](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/start-agent-with-config.md) chapter.
 
-```
+```yaml
 mongodb-uri: mongodb://pbm:mysecret@localhost:27017/
 backup:
   dump-parallel-collections: 10

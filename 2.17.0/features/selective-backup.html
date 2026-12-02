@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/features/selective-backup.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/features/selective-backup.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/features/selective-backup.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6665,7 +6665,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>If users and roles exist in a database during the restore, they will be overwritten from the backup.</li>
 </ul>
 <p>To restore a specific namespace and include users and roles, run the following command:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>--ns<span class="o">=</span><span class="s2">"mydb.*"</span><span class="w"> </span>--with-users-and-roles<span class="w"> </span>&lt;backup-name&gt;
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>--ns<span class="o">=</span><span class="s2">"mydb.*"</span><span class="w"> </span>--with-users-and-roles<span class="w"> </span>&lt;backup-name&gt;
 </code></pre></div>
 <p>To dive deep into this topic, see the section <a href="../usage/restore-selective.html#restore-a-database-with-users-and-roles">selective restore with users and roles</a>.</p>
 <h2 id="restore-a-collection-under-a-different-name">Restore a collection under a different name<a data-markdown-ignore class="headerlink" href="#restore-a-collection-under-a-different-name" title="Permanent link">¶</a></h2>
@@ -6678,7 +6678,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>You have noticed that your e-commerce app returns incorrect or incomplete results on orders. You remember that everything was working fine yesterday, so it’s likely that recent changes to the database caused the issue. </p>
 <p>You have a backup and the oplog ranges that fully cover the previous day, 2024-11-15.</p>
 <p>To find out the issue, you can restore the <code>orders</code> collection under a different name up to the specified time alongside the current <code>orders</code> collection and compare them. You decide to restore to 14:00.</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>--time<span class="o">=</span><span class="m">2024</span>-11-15T14:00:00<span class="w"> </span>--ns-from<span class="o">=</span>goods.orders<span class="w"> </span>--ns-to<span class="o">=</span>goods.orders_prev
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>restore<span class="w"> </span>--time<span class="o">=</span><span class="m">2024</span>-11-15T14:00:00<span class="w"> </span>--ns-from<span class="o">=</span>goods.orders<span class="w"> </span>--ns-to<span class="o">=</span>goods.orders_prev
 </code></pre></div>
 <p>The <code>orders_prev</code> collection has the same data and indexes as the <code>orders</code> collection. It also has applied the same oplog operations as the <code>orders</code> collection allowing you to see exactly what has changed.</p>
 <p>Let’s say you discover that the <code>status</code> field now includes an extra <code>date</code> field. These changes went unnoticed, and the app’s code was not updated to handle them, leading to incorrect results. Now that you’ve identified the issue you can take necessary actions to fix it.</p>
@@ -6794,8 +6794,6 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

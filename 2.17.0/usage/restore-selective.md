@@ -2,11 +2,11 @@
 
 # Make a selective restore from a logical backup
 
-To restore a backup, use the [`pbm restore`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#pbm-restore) command supplying the backup name from which you intend to restore. Percona Backup for MongoDB identifies the type of the backup (physical, logical or [incremental](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/incremental-backup.html)) and restores the database up to the [restore_to_time](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/glossary.html#completion-time) timestamp (available in `pbm list` output starting with version 1.4.0).
+To restore a backup, use the [`pbm restore`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#pbm-restore) command supplying the backup name from which you intend to restore. Percona Backup for MongoDB identifies the type of the backup (physical, logical or [incremental](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/incremental-backup.md)) and restores the database up to the [restore_to_time](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/glossary.md#completion-time) timestamp (available in `pbm list` output starting with version 1.4.0).
 
 ## Before you start
 
-You can restore a specific database or a collection either from a full or a selective backup. Read about [known limitations of selective restores](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/known-limitations.html#selective-backups-and-restores).
+You can restore a specific database or a collection either from a full or a selective backup. Read about [known limitations of selective restores](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/known-limitations.md#selective-backups-and-restores).
 
 ## Restore a database with users and roles
 
@@ -20,19 +20,19 @@ Percona Backup for MongoDB allows you to perform selective restore of databases 
 
 1. List the backups
 
-   ```
+   ```bash
    pbm list
    ```
 
 1. To restore a specific database and include users and roles, run the following command.
 
-   ```
+   ```sh
    pbm restore --ns="mydb.*" --with-users-and-roles <backup-name>
    ```
 
    Note:
 
-   - Starting with version [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.html), before a restore operation is executed you have to confirm the action (to bypass it, add the `-y` or `--yes` flag).
+   - Starting with version [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.md), before a restore operation is executed you have to confirm the action (to bypass it, add the `-y` or `--yes` flag).
    - To restore without the users and roles, skip the `--with-users-and-roles` flag.
    - You can specify several namespaces as a comma-separated list for the `--ns` flag: `<db1.*>,<db2.*>`. For example, `--ns=customers.*,invoices.*`.
    - During the restore, Percona Backup for MongoDB retrieves the file for the specified database/collection and restores it.
@@ -48,7 +48,7 @@ Percona Backup for MongoDB allows you to perform selective restore of databases 
 
    Example
 
-   ```
+   ```sh
    pbm restore --ns="invoices.*" --with-users-and-roles 2025-03-10T10:44:52Z
    ```
 
@@ -72,7 +72,7 @@ Note that in version 2.8.0 you can restore a single collection and this collecti
 
 To restore a collection, pass the collection name from the backup for the `--ns-from` flag and the new name for the `--ns-to` flag:
 
-```
+```bash
 pbm restore <backup_name> --ns-from <database.collection> --ns-to <database.collection_new>
 ```
 
@@ -80,11 +80,11 @@ The new collection has the same data and indexes as the source collection. You m
 
 You can restore a collection under a new name up to the specified time. Instead of the backup name, specify the timestamp, the source collection name and the new name as follows:
 
-```
+```bash
 pbm restore --time=<timestamp> --ns-from <database.collection> --ns-to <database.collection_new>
 ```
 
-Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.html)
+Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.md)
 
 Before a restore operation is executed you have to confirm the action (to bypass it, add the `-y` or `--yes` flag).
 
@@ -97,8 +97,8 @@ After the restore is complete, do the following:
 
 ## Next steps
 
-[Point-in-time recovery](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-selective.html)
+[Point-in-time recovery](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-selective.md)
 
 ## Useful links
 
-- [View restore progress](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-progress.html)
+- [View restore progress](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-progress.md)

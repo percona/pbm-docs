@@ -15,7 +15,7 @@ The recommended and most convenient way to upgrade PBM is from Percona repositor
 
 1. Enable the repository
 
-   ```
+   ```bash
    sudo percona-release enable pbm release
    ```
 
@@ -29,19 +29,19 @@ Run all commands as root or via `sudo`.
 
 1. Stop `pbm-agent`
 
-   ```
+   ```bash
    sudo systemctl stop pbm-agent
    ```
 
 1. Install new packages
 
-   ```
+   ```bash
    sudo apt install percona-backup-mongodb
    ```
 
 1. Reload the `systemd` process
 
-   ```
+   ```bash
    sudo systemctl daemon-reload
    ```
 
@@ -51,7 +51,7 @@ Run all commands as root or via `sudo`.
 
 1. Start `pbm-agent`
 
-   ```
+   ```bash
    sudo systemctl start pbm-agent
    ```
 
@@ -61,13 +61,13 @@ Run all commands as root or via `sudo`.
 
 1. Stop `pbm-agent`
 
-   ```
+   ```bash
    sudo systemctl stop pbm-agent
    ```
 
 1. Install new packages
 
-   ```
+   ```bash
    sudo yum install percona-backup-mongodb
    ```
 
@@ -75,7 +75,7 @@ Run all commands as root or via `sudo`.
 
 Starting from v1.7.0, reload the `systemd` process to update the unit file with the following command:
 
-```
+```bash
 sudo systemctl daemon-reload
 ```
 
@@ -85,7 +85,7 @@ sudo systemctl daemon-reload
 
 1. Start `pbm-agent`
 
-   ```
+   ```bash
    sudo systemctl start pbm-agent
    ```
 
@@ -97,13 +97,13 @@ Run all commands as root or via `sudo`.
 
 1. List available versions
 
-   ```
+   ```bash
    sudo apt-cache madison percona-backup-mongodb
    ```
 
    Sample output
 
-   ```
+   ```text
    percona-backup-mongodb | 2.8.0-1.stretch | http://repo.percona.com/tools/apt stretch/main amd64 Packages
    percona-backup-mongodb | 2.7.0-1.stretch | http://repo.percona.com/tools/apt stretch/main amd64 Packages
    percona-backup-mongodb | 2.6.0-1.stretch | http://repo.percona.com/tools/apt stretch/main amd64 Packages
@@ -112,7 +112,7 @@ Run all commands as root or via `sudo`.
 
 1. Stop `pbm-agent`
 
-   ```
+   ```bash
    sudo systemctl stop pbm-agent
    ```
 
@@ -120,7 +120,7 @@ Run all commands as root or via `sudo`.
 
    Install a specific version packages. For example, to upgrade to Percona Backup for MongoDB 1.7.0, run the following command:
 
-   ```
+   ```bash
    sudo apt install percona-backup-mongodb=1.7.0-1.stretch
    ```
 
@@ -130,7 +130,7 @@ For a *filesystem-based backup storage*, grant read / write permissions to the b
 
 1. Start `pbm-agent`
 
-   ```
+   ```bash
    sudo systemctl start pbm-agent
    ```
 
@@ -140,13 +140,13 @@ Run all commands as root or via `sudo`.
 
 1. List available versions
 
-   ```
+   ```bash
    sudo yum list percona-backup-mongodb --showduplicates
    ```
 
    Sample output
 
-   ```
+   ```text
    Available Packages
    percona-backup-mongodb.x86_64    1.8-1.el7            pbm-release-x86_64
    percona-backup-mongodb.x86_64    1.8.0-1.el7          pbm-release-x86_64
@@ -158,7 +158,7 @@ Run all commands as root or via `sudo`.
 
 1. Stop `pbm-agent`
 
-   ```
+   ```bash
    sudo systemctl stop pbm-agent
    ```
 
@@ -166,7 +166,7 @@ Run all commands as root or via `sudo`.
 
    Install a specific version packages. For example, to upgrade to Percona Backup for MongoDB 1.7.1, run the following command:
 
-   ```
+   ```bash
    sudo yum install percona-backup-mongodb-1.7.1-1.el7
    ```
 
@@ -176,7 +176,7 @@ Run all commands as root or via `sudo`.
 
 1. Start `pbm-agent`
 
-   ```
+   ```bash
    sudo systemctl start pbm-agent
    ```
 

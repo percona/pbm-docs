@@ -2,23 +2,25 @@
 
 # Physical backups and restores
 
-Version added: [1.7.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.7.0.html)
+Version added: [1.7.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.7.0.md)
 
 Implementation history
 
 The following table lists the changes in the implementation of physical backups and the versions that introduced those changes:
 
-| Version                                                                                    | Description                                                                  |
-| ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| [2.0.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.0.0.html)   | Physical backups and restores, physical restore with data-at-rest encryption |
-| [2.3.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.3.0.html)   | Physical backups in mixed deployments                                        |
-| [2.10.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.10.0.html) | Physical restore with a fallback directory                                   |
+| Version                                                                                  | Description                                                                  |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| [2.0.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.0.0.md)   | Physical backups and restores, physical restore with data-at-rest encryption |
+| [2.3.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.3.0.md)   | Physical backups in mixed deployments                                        |
+| [2.10.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.10.0.md) | Physical restore with a fallback directory                                   |
 
 **Physical backup** refers to the process of copying physical files from the Percona Server for MongoDB `dbPath` data directory to the remote backup storage. These files include data files, journal, index files, etc. Percona Backup for MongoDB also copies the WiredTiger storage options to the backup’s metadata.
 
 **Physical restore** is the reverse process: `pbm-agents` shut down the `mongod` nodes, clean up the `dbPath` data directory and copy the physical files from the storage to it.
 
 The following diagram shows the physical restore flow:
+
+*Image: image*
 
 During the restore, the `pbm-agents` start a temporary, non-user-reachable instance for each `mongod` node using the WiredTiger storage options retrieved from the backup’s metadata. The logs for these “intermediate” starts are saved to a `pbm.restore.log` file inside each node’s `dbPath`. Upon successful restore, these log files are deleted. However, they remain for debugging if the restore were to fail.
 
@@ -30,7 +32,7 @@ During physical backups and restores, `pbm-agents` don’t export / import data 
 
 ## Availability and system requirements
 
-- For current Percona Backup for MongoDB versions, physical backups require Percona Server for MongoDB 7.0 or newer. For support on older Percona Server for MongoDB versions, see the compatibility matrix in [Supported versions](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/versions.html).
+- For current Percona Backup for MongoDB versions, physical backups require Percona Server for MongoDB 7.0 or newer. For support on older Percona Server for MongoDB versions, see the compatibility matrix in [Supported versions](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/versions.md).
 - WiredTiger storage engine, since physical backups heavily rely on the WiredTiger [`$backupCursor`](https://docs.percona.com/percona-server-for-mongodb/latest/backup-cursor.html) functionality.
 
 Warning
@@ -44,11 +46,11 @@ Percona Blog
 - [Physical Backup Support in Percona Backup for MongoDB](https://www.percona.com/blog/physical-backup-support-in-percona-backup-for-mongodb/)
 - [$backupCursorExtend in Percona Server for MongoDB](https://www.percona.com/blog/2021/06/07/experimental-feature-backupcursorextend-in-percona-server-for-mongodb/)
 
-[Make a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-physical.html) [Restore a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-physical.html)
+[Make a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-physical.md) [Restore a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-physical.md)
 
 ## Physical backups in mixed deployments
 
-Version added: [2.3.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.3.0.html)
+Version added: [2.3.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.3.0.md)
 
 You may run both MongoDB Community / Enterprise Edition nodes and Percona Server for MongoDB (PSMDB) nodes in your environment, for example, when migrating to or evaluating PSMDB.
 
@@ -56,21 +58,21 @@ You can make a physical, incremental or a snapshot-based backup in such a mixed 
 
 Physical, incremental and snapshot-based backups are only possible from PSMDB nodes since their implementation is based on the [`$backupCursorExtend`](https://docs.percona.com/percona-server-for-mongodb/latest/backup-cursor.html) functionality. When it’s time to make a backup, PBM searches the PSMDB node and makes a backup from it. The PSMDB node must not be an arbiter nor a delayed node.
 
-If more than 2 nodes are suitable for a backup, PBM selects the one with a higher [priority](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-priority.html). Note that if you override a priority for at least one node, PBM assigns priority `1.0` for the remaining nodes and uses the new priority list .
+If more than 2 nodes are suitable for a backup, PBM selects the one with a higher [priority](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-priority.md). Note that if you override a priority for at least one node, PBM assigns priority `1.0` for the remaining nodes and uses the new priority list .
 
-Consider the following flow for [incremental backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/incremental-backup.html): By default, PBM picks the node from where it made the incremental base backup when it makes subsequent backups. PBM assigns priority `3.0` to this node ensuring that it is the first in the list. If you change the node priority, make a new incremental base backup to ensure data continuity.
+Consider the following flow for [incremental backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/incremental-backup.md): By default, PBM picks the node from where it made the incremental base backup when it makes subsequent backups. PBM assigns priority `3.0` to this node ensuring that it is the first in the list. If you change the node priority, make a new incremental base backup to ensure data continuity.
 
 The physical restore in mixed deployments has no restrictions except the versions in backup and in the source cluster must match.
 
 ## Physical restores with data-at-rest encryption
 
-Version added: [2.0.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.0.0.html)
+Version added: [2.0.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.0.0.md)
 
 You can back up and restore data that is encrypted at rest. Thereby, you ensure data security and also comply with security requirements such as GDPR, HIPAA, PCI DSS, and PHI. If you use an external Key Management Service (KMS) such as HashiCorp Vault, OpenBao, or KMIP, you need the master encryption key identifier to restore the data. For security reasons, the encryption key is not stored or shown as part of the backup.
 
-During a backup, Percona Backup for MongoDB stores the encryption settings in the backup metadata. You can verify them using the [`pbm describe-backup`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.html#pbm-describe-backup) command.
+During a backup, Percona Backup for MongoDB stores the encryption settings in the backup metadata. You can verify them using the [`pbm describe-backup`](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md#pbm-describe-backup) command.
 
-Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.html)
+Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.md)
 
 Additionally, PBM stores the encryption key identifier in the backup metadata. You need Percona Server for MongoDB 7.0.22-12 and 8.0.12-4 or higher to use this feature. If you’re using older versions of Percona Server for MongoDB or PBM, you have to store the identifier externally and pass it in the restore configuration.
 
@@ -85,7 +87,7 @@ To learn more about master key rotation, refer to the following documentation:
 
 ## Physical restores with a fallback directory
 
-Version added: [2.10.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.10.0.html)
+Version added: [2.10.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.10.0.md)
 
 An unexpected error may occur during the physical restore phase, such as corrupted backup data files, network issues accessing backup storage or unexpected `pbm-agent` failures. When this happens, the files in the `dbPath` may be left in an inconsistent state and the affected `mongod` instance cannot be restarted. As a result, a replica set or shard in the cluster become non-operational. PBM becomes non-functional too, since it relies on MongoDB as both a communication channel and a metadata store.
 
@@ -133,7 +135,7 @@ To configure physical restores with a fallback directory, use either the PBM con
 
 Specify the following option in the PBM configuration file:
 
-```
+```yaml
 restore:
   fallbackEnabled: true
 ```
@@ -142,7 +144,7 @@ restore:
 
 You can start the restore with a fallback directory directly using the `--fallback-enabled` flag:
 
-```
+```bash
 pbm restore --time <time> --fallback-enabled=true
 ```
 
@@ -150,18 +152,18 @@ A restore can succeed on most nodes, but it might fail on a few, resulting in a 
 
 **Configuration file**
 
-```
+```yaml
 restore:
   allowPartlyDone: true
 ```
 
 **Command line**
 
-```
+```bash
 pbm restore --time <time> --fallback-enabled=true --allow-partly-done=true
 ```
 
-Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.html)
+Version added: [2.14.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.md)
 
 Before a restore operation is executed you have to confirm the action. To bypass the confirmation, add the `-y` or `--yes` flag.
 

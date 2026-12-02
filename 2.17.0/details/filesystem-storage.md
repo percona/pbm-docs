@@ -16,14 +16,14 @@ If you accidentally use a local directory instead of a remote mount, other nodes
 
 You can find [the configuration file template](https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields.
 
-```
+```yaml
 storage:
   type: filesystem
   filesystem:
     path: /data/local_backups
 ```
 
-For the description of configuration options, see [Configuration file options](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/configuration-options.html).
+For the description of configuration options, see [Configuration file options](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/configuration-options.md).
 
 ## Local filesystem storage
 

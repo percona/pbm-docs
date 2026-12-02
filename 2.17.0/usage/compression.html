@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/compression.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/compression.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/compression.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6473,7 +6473,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>By default, Percona Backup for MongoDB uses the <code>s2</code> compression method when making a backup.</p>
 <p>You can start a backup with a different compression method by passing the <code>--compression</code> flag to the <strong>pbm backup</strong> command.</p>
 <p>For example, to start a backup with <code>gzip</code> compression, use the following command:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span>--compression<span class="o">=</span>gzip
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span>--compression<span class="o">=</span>gzip
 </code></pre></div>
 <p>Supported compression types are: <code>gzip</code>, <code>snappy</code>, <code>lz4</code>, <code>pgzip</code>, <code>zstd</code>.  The <code>none</code> value means no compression is done during backup.</p>
 <h2 id="compression-level-setup">Compression level setup<a data-markdown-ignore class="headerlink" href="#compression-level-setup" title="Permanent link">¶</a></h2>
@@ -6621,8 +6621,6 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

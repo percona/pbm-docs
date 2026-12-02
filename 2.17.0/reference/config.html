@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/config.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/config.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/config.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6516,7 +6516,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h1 id="percona-backup-for-mongodb-configuration-in-a-cluster-or-non-sharded-replica-set">Percona Backup for MongoDB configuration in a cluster (or non-sharded replica set)<a data-markdown-ignore class="headerlink" href="#percona-backup-for-mongodb-configuration-in-a-cluster-or-non-sharded-replica-set" title="Permanent link">¶</a></h1>
 <p>The configuration information is stored in a single document of the <code>admin.pbmConfig</code> collection. That single copy is shared by all the <code>pbm-agent</code> processes in a cluster (or non-sharded replica set), and can be read or updated using the <code>pbm</code> CLI tool.</p>
 <p>You can see the whole config by running:</p>
-<div class="highlight"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">getSiblingDB</span><span class="p">(</span><span class="err">“</span><span class="nx">admin</span><span class="err">”</span><span class="p">).</span><span class="nx">pbmConfig</span><span class="p">.</span><span class="nx">findOne</span><span class="p">()</span>
+<div class="language-javascript highlight"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">getSiblingDB</span><span class="p">(</span><span class="err">“</span><span class="nx">admin</span><span class="err">”</span><span class="p">).</span><span class="nx">pbmConfig</span><span class="p">.</span><span class="nx">findOne</span><span class="p">()</span>
 </code></pre></div>
 <p>But you don’t have to use the <code>mongo</code> shell; the <code>pbm</code> CLI has a “config” subcommand to read and update it.</p>
 <p>Percona Backup for MongoDB config contains the following settings:</p>
@@ -6541,7 +6541,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>You can use <a href="https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml">the configuration file template <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and uncomment the required fields. Or use it as a sample when writing your own one.</p>
 <p>A config file must have a remote backup storage configuration. Find the config file examples for every supported remote backup storage in the Storage section. For more information about available config file options, see <a href="configuration-options.html">Configuration file options</a>.</p>
 <p>Use the following command to upload the config file. For example, the config file name is <code>pbm_config.yaml</code>:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span>pbm_config.yaml
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span>pbm_config.yaml
 </code></pre></div>
 <p>Execute the command while connecting to the config server replica set if it is a
 cluster. Otherwise, connect to the non-sharded replica set as normal. (See
@@ -6552,18 +6552,18 @@ cluster. Otherwise, connect to the non-sharded replica set as normal. (See
 </div>
 <h2 id="accessing-or-updating-single-config-values">Accessing or updating single config values<a data-markdown-ignore class="headerlink" href="#accessing-or-updating-single-config-values" title="Permanent link">¶</a></h2>
 <p>You can set a single value at a time. For nested values, use dot-concatenated key names as shown in the following example:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>storage.s3.bucket<span class="o">=</span><span class="s2">"operator-testing"</span>
+<div class="language-sh highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>storage.s3.bucket<span class="o">=</span><span class="s2">"operator-testing"</span>
 </code></pre></div>
 <p>You can specify just the key name to list a single value.  If set, the command returns the value.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_1_1">Success</label><label for="__tabbed_1_2">No value</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>storage.s3.bucket
+<div class="language-sh highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>storage.s3.bucket
 operator-testing
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>storage.s3.INVALID-KEY
+<div class="language-sh highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>storage.s3.INVALID-KEY
 Error:<span class="w"> </span>unable<span class="w"> </span>to<span class="w"> </span>get<span class="w"> </span>config<span class="w"> </span>key:<span class="w"> </span>invalid<span class="w"> </span>config<span class="w"> </span>key
 </code></pre></div>
 </div>
@@ -6578,7 +6578,7 @@ Error:<span class="w"> </span>unable<span class="w"> </span>to<span class="w"> <
 <li>As a post-restore step after a physical restore. After the data is copied back to the <code>mongod</code> nodes, you must manually trigger metadata synchronization from the backup storage.  </li>
 </ul>
 <p>To sync the metadata, run the following command in the cluster/replica set:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--force-resync
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--force-resync
 </code></pre></div>
 <hr>
 <div class="md-source-file">
@@ -6689,8 +6689,6 @@ Error:<span class="w"> </span>unable<span class="w"> </span>to<span class="w"> <
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

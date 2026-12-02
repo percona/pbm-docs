@@ -129,7 +129,7 @@ another maintenance of a server and don’t want to wait for the large backup to
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/cancel-backup.md"></head>
   
   
     
@@ -139,7 +139,7 @@ another maintenance of a server and don’t want to wait for the large backup to
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/cancel-backup.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/cancel-backup.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6405,14 +6405,14 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>You can cancel a running backup if, for example, you want to do
 another maintenance of a server and don’t want to wait for the large backup to finish first.</p>
 <p>To cancel the backup, use the <a href="../reference/pbm-commands.html#pbm-cancel-backup"><code>pbm cancel-backup</code></a> command.</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>cancel-backup
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>cancel-backup
 Backup<span class="w"> </span>cancellation<span class="w"> </span>has<span class="w"> </span>started
 </code></pre></div>
 <p>After the command execution, the backup is marked as canceled in the <a href="../troubleshoot/status.html">pbm status</a> output:</p>
-<div class="highlight"><pre><span></span><code>pbm<span class="w"> </span>status
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>status
 </code></pre></div>
 <p><strong>Output</strong>:</p>
-<div class="no-copy highlight"><pre><span></span><code>2020-04-30T18:05:26Z  Canceled at 2020-04-30T18:05:37Z
+<div class="language-text no-copy highlight"><pre><span></span><code>2020-04-30T18:05:26Z  Canceled at 2020-04-30T18:05:37Z
 </code></pre></div>
 <hr>
 <div class="md-source-file">
@@ -6523,8 +6523,6 @@ Backup<span class="w"> </span>cancellation<span class="w"> </span>has<span class
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       

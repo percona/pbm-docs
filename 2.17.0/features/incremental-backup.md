@@ -2,11 +2,11 @@
 
 # Incremental physical backups
 
-Version added: [2.0.3](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.0.3.html)
+Version added: [2.0.3](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.0.3.md)
 
 ## Considerations
 
-- Incremental backups made with Percona Backup for MongoDB prior to [2.1.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.1.0.html) are incompatible for restore with Percona Backup for MongoDB 2.1.0. This is because of the changed set of metadata files that are now stored in backups. These files are absent in backups made with previous PBM versions but are required for the restore with PBM 2.1.0.
+- Incremental backups made with Percona Backup for MongoDB prior to [2.1.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.1.0.md) are incompatible for restore with Percona Backup for MongoDB 2.1.0. This is because of the changed set of metadata files that are now stored in backups. These files are absent in backups made with previous PBM versions but are required for the restore with PBM 2.1.0.
 
   We recommend to make a new incremental base backup and start the incremental backup chain from it after the upgrade to Percona Backup for MongoDB 2.1.0
 
@@ -39,4 +39,4 @@ graph LR
 
    For sharded cluster, define the highest priority node for every replica set.
 
-[Make a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-incremental.html) [Restore a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-incremental.html)
+[Make a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-incremental.md) [Restore a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-incremental.md)

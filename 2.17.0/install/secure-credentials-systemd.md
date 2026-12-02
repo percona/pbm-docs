@@ -29,13 +29,13 @@ Storing credentials in plaintext significantly increases the risk of compromise.
 
   To check the installed `systemd` version on your system, run:
 
-  ```
+  ```bash
   systemctl --version
   ```
 
   Output
 
-  ```
+  ```sh
   systemd 252 (252.5-2ubuntu3)
   +PAM +AUDIT +SELINUX ...
   ```
@@ -59,25 +59,25 @@ Here are the steps to integrate PBM with systemd’s [System and service credent
 
 1. Create a **temporary PBM agent YAML config file** containing the `mongodb-uri` key with your connection string:
 
-   ```
+   ```sh
    echo "mongodb-uri: mongodb://pbmuser:secretpwd@localhost:27017/?authSource=admin" > pbm_uri.yaml
    ```
 
 1. Encrypt the credential using the local system key (and Trusted Platform Module version 2.0 if available):
 
-   ```
+   ```sh
    systemd-creds encrypt --name=pbm_connection.yaml pbm_uri.yaml pbm_connection.yaml.cred
    ```
 
 1. Securely delete the plain text file:
 
-   ```
+   ```sh
    shred -u pbm_uri.yaml
    ```
 
 1. Edit the systemd unit file (for example, `/lib/systemd/system/pbm-agent.service` on Debian/Ubuntu or `/usr/lib/systemd/system/pbm-agent.service` on RHEL-based distributions). In the `[Service]` section, add the `LoadCredentialEncrypted` and `PrivateMounts` directives, and update `ExecStart` to pass the decrypted credential file to `pbm-agent`:
 
-   ```
+   ```text
    [Service]
    LoadCredentialEncrypted=pbm_connection.yaml:/path/to/pbm_connection.yaml.cred
    PrivateMounts=yes
@@ -86,13 +86,13 @@ Here are the steps to integrate PBM with systemd’s [System and service credent
 
 1. Reload the systemd manager configuration:
 
-   ```
+   ```sh
    sudo systemctl daemon-reload
    ```
 
 1. Restart the PBM agent:
 
-   ```
+   ```sh
    sudo systemctl restart pbm-agent
    ```
 
@@ -107,6 +107,6 @@ Here are the steps to integrate PBM with systemd’s [System and service credent
 
 Run the following command to ensure the service can see the credential. This file is only accessible while the service is running and is stored in a secure, temporary directory.
 
-```
+```sh
 sudo cat /run/credentials/pbm-agent.service/pbm_connection.yaml
 ```

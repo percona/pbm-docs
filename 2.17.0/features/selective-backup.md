@@ -2,20 +2,20 @@
 
 # Selective backup and restore
 
-Version added: [2.0.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.0.0.html)
+Version added: [2.0.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.0.0.md)
 
 Implementation history
 
 The following table lists the changes in the implementation of selective backups and the versions that introduced those changes:
 
-| Version                                                                                    | Description                                                               |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| [2.0.3](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.0.3.html)   | Support for non-sharded collections in sharded clusters                   |
-| [2.1.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.1.0.html)   | Added support for sharded collections                                     |
-| [2.5.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.5.0.html)   | Ability to restore databases with users and roles                         |
-| [2.8.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.8.0.html)   | Ability to define multiple namespaces for backup                          |
-| [2.8.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.8.0.html)   | Ability to restore a single non-sharded collection under a different name |
-| [2.13.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.13.0.html) | Ability to backup specific databases along with their users and roles     |
+| Version                                                                                  | Description                                                               |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| [2.0.3](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.0.3.md)   | Support for non-sharded collections in sharded clusters                   |
+| [2.1.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.1.0.md)   | Added support for sharded collections                                     |
+| [2.5.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.5.0.md)   | Ability to restore databases with users and roles                         |
+| [2.8.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.8.0.md)   | Ability to define multiple namespaces for backup                          |
+| [2.8.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.8.0.md)   | Ability to restore a single non-sharded collection under a different name |
+| [2.13.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.13.0.md) | Ability to backup specific databases along with their users and roles     |
 
 You can back up and restore certain namespaces - databases or collections. For example, if your “Payments” collection in the “Customers” database was corrupted, you can restore only this collection from your full backup. Or, if your “Invoices” database contains sensitive data and must be backed up frequently, you can configure the backup of only this database.
 
@@ -36,7 +36,7 @@ With the selective backup and restore functionality, you have the following opti
 
 ## Sharded collections
 
-Version added: [2.1.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.1.0.html)
+Version added: [2.1.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.1.0.md)
 
 You can back up and restore sharded collections. During backup, `pbm-agents` on each shard save the documents for the specified databases/collections and the full oplog for the period of the backup process. A `pbm-agent` on the config server replica set saves router config documents from the `config` database required for restoring the selected namespaces.
 
@@ -57,7 +57,7 @@ During the selective restore, the primary shard for a database is set to the sta
 
 ### Overview
 
-Version added: [2.5.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.5.0.html)
+Version added: [2.5.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.5.0.md)
 
 You can restore the specified databases with users and roles that were created against them. This feature is useful for deployments where each user has an individual database and authenticates against it. In such a way, you can recover desired datasets to their state prior to data corruption or loss.
 
@@ -69,15 +69,15 @@ Consider these specifics of selective restore with users and roles:
 
 To restore a specific namespace and include users and roles, run the following command:
 
-```
+```bash
 pbm restore --ns="mydb.*" --with-users-and-roles <backup-name>
 ```
 
-To dive deep into this topic, see the section [selective restore with users and roles](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-selective.html#restore-a-database-with-users-and-roles).
+To dive deep into this topic, see the section [selective restore with users and roles](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-selective.md#restore-a-database-with-users-and-roles).
 
 ## Restore a collection under a different name
 
-Version added: [2.8.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.8.0.html)
+Version added: [2.8.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.8.0.md)
 
 You can restore a specific collection under a different name alongside the current collection up to a certain point in time. This is useful when you troubleshoot database issues and need to compare the data in both collections to identify what caused the database to misbehave. When you can see and edit the changes explicitly, you gain insight into your data and have confident control over it. As a result, your troubleshooting efforts significantly reduce.
 
@@ -91,7 +91,7 @@ You have a backup and the oplog ranges that fully cover the previous day, 2024-1
 
 To find out the issue, you can restore the `orders` collection under a different name up to the specified time alongside the current `orders` collection and compare them. You decide to restore to 14:00.
 
-```
+```bash
 pbm restore --time=2024-11-15T14:00:00 --ns-from=goods.orders --ns-to=goods.orders_prev
 ```
 
@@ -99,4 +99,4 @@ The `orders_prev` collection has the same data and indexes as the `orders` colle
 
 Let’s say you discover that the `status` field now includes an extra `date` field. These changes went unnoticed, and the app’s code was not updated to handle them, leading to incorrect results. Now that you’ve identified the issue you can take necessary actions to fix it.
 
-[Known limitations](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/known-limitations.html#selective-backups-and-restores) [Make a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-selective.html) [Restore a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-selective.html)
+[Known limitations](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/known-limitations.md#selective-backups-and-restores) [Make a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-selective.md) [Restore a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-selective.md)

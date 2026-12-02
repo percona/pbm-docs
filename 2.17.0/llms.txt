@@ -1,139 +1,148 @@
-# Percona Backup for MongoDB
+# Percona Backup for MongoDB 2.17.0
 
-> documentation
+> Percona Backup for MongoDB, an open source tool for consistent backups and point-in-time restores of MongoDB sharded clusters and replica sets, with installation, configuration and command reference
 
 Each page below is also available as markdown. For the documentation of all Percona products, see https://docs.percona.com/llms.txt.
 
 ## Overview
 
-- [Home](https://docs.percona.com/percona-backup-mongodb/2.17.0/index.md)
-- [Get help from Percona](https://docs.percona.com/percona-backup-mongodb/2.17.0/get-help.md)
-- [PBM commands](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md)
+- [Home](https://docs.percona.com/percona-backup-mongodb/2.17.0/index.md): Percona Backup for MongoDB (PBM) is an open source and distributed solution for consistent backups and restores of MongoDB sharded clusters and replica sets to a specific point in time. Check…
+- [Get help from Percona](https://docs.percona.com/percona-backup-mongodb/2.17.0/get-help.md): Our documentation guides are packed with information, but they can’t cover everything you need to know about Percona Backup for MongoDB. They also won’t cover every scenario you might come across.…
+- [PBM commands](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-commands.md): pbm CLI is the command line utility to control the backup system. This page describes pbm commands available in Percona Backup for MongoDB.
 
 ## Get started
 
-- [Quickstart](https://docs.percona.com/percona-backup-mongodb/2.17.0/installation.md)
-- [System-requirements](https://docs.percona.com/percona-backup-mongodb/2.17.0/system-requirements.md)
-- [From repositories](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/repos.md)
-- [Download tarballs](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/tarball.md)
-- [Build from source](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/source.md)
-- [Run in Docker](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/docker.md)
-- [Initial setup](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/initial-setup.md)
-- [Configure authentication in MongoDB](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/configure-authentication.md)
-- [Secure credentials with systemd](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/secure-credentials-systemd.md)
-- [Configure remote backup storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/backup-storage.md)
-- [Start the pbm-agent process](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/start-pbm-agent.md)
+- [Quickstart](https://docs.percona.com/percona-backup-mongodb/2.17.0/installation.md): Percona Backup for MongoDB (PBM) is an open source and distributed solution for consistent backups and restore of MongoDB sharded clusters and replica sets. Learn how PBM works.
+- [1. Install: System-requirements](https://docs.percona.com/percona-backup-mongodb/2.17.0/system-requirements.md): All pbm-agents in the cluster must be able to connect to all config server replica set nodes that could become a new primary. In non-sharded replica set deployments, this means connecting to all the…
+- [1. Install: From repositories](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/repos.md): To install the software from Percona repositories means to subscribe to them. Percona provides the percona-release repository management tool. It automatically enables the required repository so that…
+- [1. Install: Download tarballs](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/tarball.md): You can download Percona Backup for MongoDB from Percona website and install it:
+- [1. Install: Build from source](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/source.md)
+- [1. Install: Run in Docker](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/docker.md): Docker images of Percona Backup for MongoDB are hosted publicly on Docker Hub.
+- [2. Set up and configure: Initial setup](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/initial-setup.md): The following diagram outlines the installation and setup steps:
+- [Configure authentication in MongoDB](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/configure-authentication.md): Percona Backup for MongoDB uses the authentication and authorization subsystem of MongoDB. This means that to authenticate Percona Backup for MongoDB, you need to:
+- [2. Set up and configure: Secure credentials with systemd](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/secure-credentials-systemd.md)
+- [Configure remote backup storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/backup-storage.md): The easiest way to provide remote backup storage configuration is to specify it in a YAML config file and upload this file to Percona Backup for MongoDB using pbm CLI.
+- [2. Set up and configure: Start the pbm-agent process](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/start-pbm-agent.md): Start pbm-agent on every server with the mongod node installed.
 
 ## Backup and restore
 
-- [Backup and restore types](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/backup-types.md)
-- [Overview](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/logical.md)
-- [Make a logical backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/start-backup.md)
-- [Restore logical backups and time series collections](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore.md)
-- [Overview](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/physical.md)
-- [Make a physical backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-physical.md)
-- [Restore from a physical backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-physical.md)
-- [Overview](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/incremental-backup.md)
-- [Make an incremental backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-incremental.md)
-- [Restore from an incremental backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-incremental.md)
-- [Overview](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/selective-backup.md)
-- [Make a selective backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-selective.md)
-- [Make a selective restore](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-selective.md)
-- [Overview](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/snapshots.md)
-- [Make a snapshot-based backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-external.md)
-- [Restore from a snapshot-based backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-external.md)
-- [External restore with pbm-agent restart](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-external-agent-restart.md)
-- [Overview](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.md)
-- [From logical backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-tutorial.md)
-- [From physical backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-physical.md)
-- [From selective backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-selective.md)
-- [Backups in sharded clusters](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/backup-sharding.md)
-- [Restore from a backup into a new environment](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/restore-new-env.md)
-- [Restoring into a cluster / replica set with a different name](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/restore-remapping.md)
-- [Known limitations for backups and restores](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/known-limitations.md)
+- [Backup and restore types](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/backup-types.md): You can use several types of database backups and restores to develop your backup strategy.
+- [Logical: Overview](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/logical.md): Logical backup is the copying of the actual database data. A pbm-agent connects to the database, retrieves the data, and writes it to the remote backup storage.
+- [Logical: Make a logical backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/start-backup.md)
+- [Logical: Restore logical backups and time series collections](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore.md)
+- [Physical: Overview](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/physical.md): The following table lists the changes in the implementation of physical backups and the versions that introduced those changes:
+- [Physical: Make a physical backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-physical.md)
+- [Physical: Restore from a physical backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-physical.md)
+- [Incremental: Overview](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/incremental-backup.md)
+- [Incremental: Make an incremental backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-incremental.md)
+- [Incremental: Restore from an incremental backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-incremental.md)
+- [Selective: Overview](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/selective-backup.md): The following table lists the changes in the implementation of selective backups and the versions that introduced those changes:
+- [Selective: Make a selective backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-selective.md)
+- [Selective: Make a selective restore](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-selective.md)
+- [Snapshot-based: Overview](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/snapshots.md)
+- [Snapshot-based: Make a snapshot-based backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-external.md)
+- [Snapshot-based: Restore from a snapshot-based backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-external.md)
+- [Snapshot-based: External restore with pbm-agent restart](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-external-agent-restart.md): Percona Backup for MongoDB supports restarting pbm-agent only at the copyReady step during an external (snapshot-based) restore. At this stage, mongod is stopped, and the datadir has been cleared.…
+- [Point-in-time recovery: Overview](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.md): The following table lists the changes in the implementation of point-in-time recovery and the versions that introduced those changes:
+- [Point-in-time recovery: From logical backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-tutorial.md)
+- [Point-in-time recovery: From physical backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-physical.md)
+- [Point-in-time recovery: From selective backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-selective.md): Before you start:
+- [Backups in sharded clusters](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/backup-sharding.md): In sharded clusters, one of the pbm-agent processes for every shard and the config server replica set writes backup snapshots into the remote backup storage directly. For logical backups, pbm-agents…
+- [Restore from a backup into a new environment](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/restore-new-env.md): To restore a backup from one environment to a new one, ensure the following:
+- [Restoring into a cluster / replica set with a different name](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/restore-remapping.md): Starting with version 1.8.0, you can restore logical backups into a new environment that has the same or more number of shards and these shards have different replica set names. Starting with version…
+- [Known limitations for backups and restores](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/known-limitations.md): PBM supports various backup and restore types. Some of them have known limitations. This page lists them per backup / restore type and serves as a single source of truth for known limitations.
 
 ## Manage backups
 
-- [List backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/list-backup.md)
-- [View detailed information about a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/describe-backup.md)
-- [Schedule backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/schedule-backup.md)
-- [Cancel a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/cancel-backup.md)
-- [Backup lifecycle management](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-lifecycle-management.md)
-- [Delete backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/delete-backup.md)
-- [View restore progress](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-progress.md)
-- [Adjust node priority for backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-priority.md)
-- [Configure backup compression](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/compression.md)
-- [Replay oplog from arbitrary start time](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/oplog-replay.md)
-- [View backup logs](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/logs.md)
-- [Backup management via PMM](https://docs.percona.com/percona-backup-mongodb/2.17.0/pmm.md)
+- [List backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/list-backup.md): Use the pbm list command to view all completed backups.
+- [View detailed information about a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/describe-backup.md): To view a detailed information about a backup, run the following command:
+- [Schedule backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/schedule-backup.md): We recommend using crond or similar services to schedule backup snapshots.
+- [Cancel a backup](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/cancel-backup.md): You can cancel a running backup if, for example, you want to do another maintenance of a server and don’t want to wait for the large backup to finish first.
+- [Backup lifecycle management](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-lifecycle-management.md): Backup lifecycle management helps you control how long Percona Backup for MongoDB (PBM) keeps backups. You define a retention policy, and PBM identifies the backups that have aged out and can be…
+- [Delete backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/delete-backup.md): Use pbm delete-backup to delete backup snapshots and pbm delete-pitr to delete point-in-time recovery oplog slices. Use the pbm cleanup --older-than command to automate backup storage cleanup.
+- [View restore progress](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-progress.md): You can track the status of both physical and logical restores. This gives you a clear understanding of the restore progress so that you can react accordingly.
+- [Adjust node priority for backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-priority.md): By default, the pbm-agent to do a backup is elected randomly among secondary nodes in a replica set. In sharded cluster deployments, the pbm-agent is elected among the secondary nodes in every shard…
+- [Configure backup compression](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/compression.md): By default, Percona Backup for MongoDB uses the s2 compression method when making a backup.
+- [Replay oplog from arbitrary start time](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/oplog-replay.md): You can have PBM save oplog slices without the mandatory base backup snapshot. This behavior is controlled by the pitr.oplogOnly configuration parameter:
+- [View backup logs](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/logs.md): You can see the logs from all pbm-agents in your MongoDB environment using pbm CLI. This reduces time for finding required information when troubleshooting issues.
+- [Backup management via PMM](https://docs.percona.com/percona-backup-mongodb/2.17.0/pmm.md): You can manage backups not only via the command line, but also via the web interface using Percona Monitoring and Management (PMM). This way you don’t have to manually run commands on multiple…
 
 ## Storage
 
-- [Remote backup storage overview](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/storage-configuration.md)
-- [AWS S3 storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/s3-storage.md)
-- [Overview](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/oci-storage.md)
-- [Workload Identity authentication (OCI)](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/oci-wif.md)
-- [MinIO and S3-compatible storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/minio.md)
-- [Google Cloud Storage (GCS)](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/gcs.md)
-- [Workload Identity authentication](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/workload-identity-auth.md)
-- [Azure Blob storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/azure.md)
-- [Alibaba Cloud Object Storage Service (OSS)](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/oss.md)
+- [Remote backup storage overview](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/storage-configuration.md): Backup storage is a critical component of any database backup strategy. It serves as a secure, reliable place for your MongoDB data backups, ensuring that your data is protected and can be recovered…
+- [AWS S3 storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/s3-storage.md): Percona Backup for MongoDB (PBM) works with AWS S3 and other S3-compatible storage services. We test PBM with the following services:
+- [Oracle Cloud Infrastructure (OCI) Object Storage: Overview](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/oci-storage.md): Percona Backup for MongoDB (PBM) supports OCI Object Storage as a remote backup destination through a dedicated OCI native driver. PBM connects to OCI Object Storage using one of the following…
+- [Oracle Cloud Infrastructure (OCI) Object Storage: Workload Identity authentication (OCI)](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/oci-wif.md): Percona Backup for MongoDB (PBM) supports multiple authentication methods for Oracle Cloud Infrastructure (OCI) Object Storage, including Workload Identity. With Workload Identity, PBM can access OCI…
+- [MinIO and S3-compatible storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/minio.md): Percona Backup for MongoDB (PBM) works with both AWS S3 and other S3-compatible storage services. We test S3-compatible storage services with PBM using MinIO.
+- [Google Cloud Storage (GCS)](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/gcs.md): You can use Google Cloud Storage (GCS) as a remote backup storage for Percona Backup for MongoDB.
+- [Workload Identity authentication](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/workload-identity-auth.md): Percona Backup for MongoDB (PBM) now supports Workload Identity Federation (WIF) for authenticating with Google Cloud Storage (GCS).
+- [Azure Blob storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/azure.md): Companies with Microsoft-based infrastructure can set up Percona Backup for MongoDB with less administrative efforts by using Microsoft Azure Blob Storage as the remote backup storage.
+- [Alibaba Cloud Object Storage Service (OSS)](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/oss.md): If you operate in Asia-Pacific region or China and/or use the Alibaba Cloud infrastructure, you can use the Alibaba Cloud Object Storage Service (OSS) as a remote backup storage for Percona Backup…
 - [Filesystem storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/filesystem-storage.md)
-- [Multiple endpoints to the same storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/endpoint-map.md)
-- [Multiple storages for backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.md)
-- [Manage large backup files upload](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/split-merge-backup.md)
+- [Multiple endpoints to the same storage](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/endpoint-map.md): In environments where pbm-agents run on servers that are distributed across several data centers, accessing the same remote backup storage can become challenging. This can be due to complex network…
+- [Multiple storages for backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/multi-storage.md): A good practice in a backup policy is to follow the 3-to-1 rule: have 3 copies of data stored on 2 different storages and have 1 copy kept offsite. Instead of transferring data to multiple storages…
+- [Manage large backup files upload](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/split-merge-backup.md): As your database grows, so do your backups. Eventually, a collection or index may become so large that its backup file exceeds the maximum object size limit of your cloud or local storage. When this…
 
 ## Configuration file
 
-- [Percona Backup for MongoDB configuration in a cluster](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/config.md)
+- [Percona Backup for MongoDB configuration in a cluster](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/config.md): The configuration information is stored in a single document of the admin.pbmConfig collection. That single copy is shared by all the pbm-agent processes in a cluster (or non-sharded replica set)…
 - [Remote backup storage options](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/configuration-options.md)
 - [Point-in-time recovery options](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pitr-options.md)
 - [Backup options](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/backup-options.md)
 - [Restore options](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/restore-options.md)
-- [Logging options](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/logging-options.md)
-- [pbm-agent configuration file options](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-agent-config-options.md)
+- [Logging options](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/logging-options.md): The following options are for the pbm-agent configuration. Read more about it in the Start pbm-agent using the configuration file chapter.
+- [pbm-agent configuration file options](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/pbm-agent-config-options.md): The following options are available for the pbm-agent configuration file. Read more about how to use the configuration file in the Start pbm-agent using the configuration file chapter.
 
 ## Administer PBM
 
-- [Administer PBM](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/overview.md)
-- [PBM configuration via pipelines](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/configure-remotely.md)
-- [Automate access to S3 buckets for PBM](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/automate-s3-access.md)
-- [Output pbm-agent logs to a file](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/logpath.md)
-- [Start pbm-agent using the configuration file](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/start-agent-with-config.md)
-- [Adjust PBM configuration when the number of replica set members changes](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/change-nodes.md)
-- [Upgrade PBM](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/upgrading.md)
-- [Remove PBM](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/uninstalling.md)
+- [Administer PBM](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/overview.md): Need to fine-tune PBM to effectively manage your day-to-day operations? This section is the right place to be. Find what you can do with PBM in the followng topics:
+- [PBM configuration via pipelines](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/configure-remotely.md): To apply or update the configuration, Percona Backup for MongoDB reads the configuration file on the filesystem. When you run PBM remotely (in a cloud as Docker containers or pods in Kubernetes), you…
+- [Automate access to S3 buckets for PBM](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/automate-s3-access.md): When you run Percona Backup for MongoDB in AWS environment (on EC2 instances or using EKS), you can automate access to AWS S3 buckets for Percona Backup for MongoDB. Percona Backup for MongoDB uses…
+- [Output pbm-agent logs to a file](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/logpath.md): By default, each pbm-agent writes its logs to the following paths:
+- [Start pbm-agent using the configuration file](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/start-agent-with-config.md): A pbm-agent requires a MongoDB connection string URI to start. You can define it either via the environment variable or use the configuration file. The latter option enables you to specify additional…
+- [Adjust PBM configuration when the number of replica set members changes](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/change-nodes.md): You may add or remove replica set members depending on your workload. With the default configuration for node priorities and mongod binary paths, PBM scales up or down automatically.
+- [Upgrade PBM](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/upgrading.md): The recommended and most convenient way to upgrade PBM is from Percona repositories.
+- [Remove PBM](https://docs.percona.com/percona-backup-mongodb/2.17.0/manage/uninstalling.md): Follow these steps to remove Percona Backup for MongoDB (PBM) from your environment.
 
 ## Compatibility with MongoDB
 
-- [Compatibility with MongoDB](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/versions.md)
-- [Comparison with MongoDB](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/comparison.md)
-- [Supported MongoDB deployments](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/deployments.md)
+- [Compatibility with MongoDB](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/versions.md): Percona Backup for MongoDB is compatible with:
+- [Comparison with MongoDB](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/comparison.md): Percona Backup for MongoDB is a fully supported community backup solution that can perform cluster-wide consistent backups in MongoDB. The following table compares Percona Backup for MongoDB with the…
+- [Supported MongoDB deployments](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/deployments.md): Percona Backup for MongoDB works with sharded clusters and replica sets. It doesn’t work on standalone MongoDB instances. This is because Percona Backup for MongoDB requires oplog to guarantee backup…
 
 ## Troubleshooting & FAQ
 
-- [Overview](https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/index.md)
-- [Diagnose PBM](https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/troubleshooting.md)
-- [Check status](https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/status.md)
-- [Diagnostics report](https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/pbm-report.md)
-- [Partially done physical restores](https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/restore-partial.md)
-- [Troubleshoot backup management via PMM](https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/pbm-pmm.md)
+- [Overview](https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/index.md): If you encounter issues when working with Percona Backup for MongoDB, consult the topics in this section:
+- [Diagnose PBM](https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/troubleshooting.md): Percona Backup for MongoDB provides diagnostics tools to operate data backups.
+- [Check status](https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/status.md): You can check the status of Percona Backup for MongoDB running in your MongoDB environment using the pbm status command.
+- [Diagnostics report](https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/pbm-report.md): When troubleshooting issues with backups and restores, viewing logs and PBM status may sometimes not be enough to identify the root of the issue.
+- [Partially done physical restores](https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/restore-partial.md): When you restore a physical backup, the operation can result in the following statuses:
+- [Troubleshoot backup management via PMM](https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/pbm-pmm.md): If you are facing issues with physical backups and restores via PMM, follow these troubleshooting steps:
 - [FAQ](https://docs.percona.com/percona-backup-mongodb/2.17.0/troubleshoot/faq.md)
 
 ## PBM internals
 
-- [PBM internals](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/architecture.md)
-- [pbm-agent](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/pbm-agent.md)
-- [PBM CLI](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/cli.md)
-- [PBM control collections](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/control-collections.md)
-- [How PBM works](https://docs.percona.com/percona-backup-mongodb/2.17.0/intro.md)
-- [Authentication](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/authentication.md)
-- [PBM user database roles](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/pbm-user-roles.md)
+- [PBM internals](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/architecture.md): Percona Backup for MongoDB consists of the following components:
+- [pbm-agent](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/pbm-agent.md): A pbm-agent is a process that runs backup, restore, delete, and other operations available with Percona Backup for MongoDB.
+- [PBM CLI](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/cli.md): pbm CLI is the command line tool with which you operate Percona Backup for MongoDB. pbm provides the pbm command that you will use manually in the shell. It will also work as a command that can be…
+- [PBM control collections](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/control-collections.md): The config and state (current and historical) for backups is stored in collections in the MongoDB cluster or non-sharded replica set itself. These are put in the system admin db to keep them cleanly…
+- [How PBM works](https://docs.percona.com/percona-backup-mongodb/2.17.0/intro.md): Even in a highly-available architecture, such as with MongoDB replication, backups are still required even though losing one server is not fatal. Be it a complete or partial data disaster, you can…
+- [Authentication](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/authentication.md): Percona Backup for MongoDB has no authentication and authorization subsystem of its own —— it uses that of MongoDB. This means that pbm CLI and pbm-agent require only a valid MongoDB connection URI…
+- [PBM user database roles](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/pbm-user-roles.md): Percona Backup for MongoDB requires a dedicated database user holding a specific set of MongoDB roles. The table below gives a quick overview; the sections that follow explain why each role is needed…
 
-## Release notes
+## Reference
+
+- [About Percona Backup for MongoDB documentation](https://docs.percona.com/percona-backup-mongodb/2.17.0/about-docs.md): This documentation provides comprehensive information about the features and operation guide for Percona Backup for MongoDB (PBM). Reference materials on PBM commands and configuration file options…
+- [Software Bill of Materials](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/sboms-pbm.md): A Software Bill of Materials (SBOM) is a machine-readable inventory of the components and dependencies included in a software release. It helps you understand what is included in a build and assess…
+- [Glossary](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/glossary.md)
+- [Copyright and licensing](https://docs.percona.com/percona-backup-mongodb/2.17.0/copyright.md)
+- [Trademark policy](https://docs.percona.com/percona-backup-mongodb/2.17.0/trademark-policy.md): This Trademark Policy is to ensure that users of Percona-branded products or services know that what they receive has really been developed, approved, tested and maintained by Percona. Trademarks…
+- [Code of conduct](https://docs.percona.com/percona-backup-mongodb/2.17.0/CODE_OF_CONDUCT.md): All Percona Products follow the Percona Community Code of Conduct.
+
+## Optional
 
 - [Release notes](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes.md)
-- [Percona Backup for MongoDB 2.17.0 (2026-10-14)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.17.0.md)
+- [Release notes: PBM 2.x: {{pbm.full_name}} 2.17.0 ({{date.2_17_0}})](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.17.0.md)
 - [Percona Backup for MongoDB 2.16.0 (2026-09-24)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.16.0.md)
 - [Percona Backup for MongoDB 2.15.0 (2026-06-17)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.15.0.md)
 - [Percona Backup for MongoDB 2.14.0 (2026-04-29)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.md)
@@ -160,37 +169,25 @@ Each page below is also available as markdown. For the documentation of all Perc
 - [Percona Backup for MongoDB 2.0.2 (2022-10-27)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.0.2.md)
 - [Percona Backup for MongoDB 2.0.1 (2022-10-12)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.0.1.md)
 - [Percona Backup for MongoDB 2.0.0 (2022-09-21)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.0.0.md)
-- [Percona Backup for MongoDB 1.8.1 (2022-07-12)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.8.1.md)
+- [Release notes: PBM 1.x: Percona Backup for MongoDB 1.8.1 (2022-07-12)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.8.1.md)
 - [Percona Backup for MongoDB 1.8.0 (2022-06-09)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.8.0.md)
 - [Percona Backup for MongoDB 1.7.0 (2022-04-18)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.7.0.md)
-- [Percona Backup for MongoDB 1.6.1 (2021-11-04)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.6.1.md)
-- [Percona Backup for MongoDB 1.6.0 (2021-08-16)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.6.0.md)
-- [Percona Backup for MongoDB 1.5.0 (2021-05-10)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.5.0.md)
-- [Percona Backup for MongoDB 1.4.1 (2021-01-28)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.4.1.md)
-- [Percona Backup for MongoDB 1.4.0 (2020-12-24)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.4.0.md)
-- [Percona Backup for MongoDB 1.3.4 (2020-11-19)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.3.4.md)
-- [Percona Backup for MongoDB 1.3.3 (2020-11-04)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.3.3.md)
-- [Percona Backup for MongoDB 1.3.2 (2020-10-14)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.3.2.md)
-- [Percona Backup for MongoDB 1.3.1 (2020-09-03)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.3.1.md)
-- [Percona Backup for MongoDB 1.3.0 (2020-08-26)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.3.0.md)
-- [Percona Backup for MongoDB 1.2.1 (2020-07-27)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.2.1.md)
-- [Percona Backup for MongoDB 1.2.0 (2020-05-13)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.2.0.md)
-- [Percona Backup for MongoDB 1.1.3 (2020-04-14)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.1.3.md)
-- [Percona Backup for MongoDB 1.1.1 (2020-01-31)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.1.1.md)
-- [Percona Backup for MongoDB 1.1.0 (2020-01-16)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.1.0.md)
-- [Percona Backup for MongoDB 1.0.0 (2019-09-19)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.0.0.md)
-- [Percona Backup for MongoDB 0.5.0 (2019-06-17)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/0.5.0.md)
-
-## Reference
-
-- [About Percona Backup for MongoDB documentation](https://docs.percona.com/percona-backup-mongodb/2.17.0/about-docs.md)
-- [Software Bill of Materials](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/sboms-pbm.md)
-- [Glossary](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/glossary.md)
-- [Copyright and licensing](https://docs.percona.com/percona-backup-mongodb/2.17.0/copyright.md)
-- [Trademark policy](https://docs.percona.com/percona-backup-mongodb/2.17.0/trademark-policy.md)
-- [Code of conduct](https://docs.percona.com/percona-backup-mongodb/2.17.0/CODE_OF_CONDUCT.md)
-
-## Optional
-
-- [Legal Notice](https://docs.percona.com/percona-backup-mongodb/2.17.0/legal-notice.md)
+- [Release notes: PBM 1.x: Percona Backup for MongoDB 1.6.1 (2021-11-04)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.6.1.md)
+- [Release notes: PBM 1.x: Percona Backup for MongoDB 1.6.0 (2021-08-16)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.6.0.md)
+- [Release notes: PBM 1.x: Percona Backup for MongoDB 1.5.0 (2021-05-10)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.5.0.md)
+- [Release notes: PBM 1.x: Percona Backup for MongoDB 1.4.1 (2021-01-28)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.4.1.md)
+- [Release notes: PBM 1.x: Percona Backup for MongoDB 1.4.0 (2020-12-24)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.4.0.md)
+- [Release notes: PBM 1.x: Percona Backup for MongoDB 1.3.4 (2020-11-19)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.3.4.md)
+- [Release notes: PBM 1.x: Percona Backup for MongoDB 1.3.3 (2020-11-04)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.3.3.md)
+- [Release notes: PBM 1.x: Percona Backup for MongoDB 1.3.2 (2020-10-14)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.3.2.md)
+- [Release notes: PBM 1.x: Percona Backup for MongoDB 1.3.1 (2020-09-03)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.3.1.md)
+- [Release notes: PBM 1.x: Percona Backup for MongoDB 1.3.0 (2020-08-26)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.3.0.md)
+- [Release notes: PBM 1.x: Percona Backup for MongoDB 1.2.1 (2020-07-27)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.2.1.md)
+- [Release notes: PBM 1.x: Percona Backup for MongoDB 1.2.0 (2020-05-13)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.2.0.md)
+- [Release notes: PBM 1.x: Percona Backup for MongoDB 1.1.3 (2020-04-14)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.1.3.md)
+- [Release notes: PBM 1.x: Percona Backup for MongoDB 1.1.1 (2020-01-31)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.1.1.md)
+- [Release notes: PBM 1.x: Percona Backup for MongoDB 1.1.0 (2020-01-16)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.1.0.md): Percona is happy to announce the release of Percona Backup for MongoDB 1.1.0 on January 16, 2020.
+- [Release notes: PBM 1.x: Percona Backup for MongoDB 1.0.0 (2019-09-19)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.0.0.md): Percona is happy to announce the GA release of our latest software product Percona Backup for MongoDB 1.0.0 on September 19, 2019.
+- [Release notes: PBM 1.x: Percona Backup for MongoDB 0.5.0 (2019-06-17)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/0.5.0.md): Percona is pleased to announce the early release of Percona Backup for MongoDB 0.5.0 of our latest software product on June 17, 2019. The GA version of Percona Backup for MongoDB is scheduled to be…
+- [Legal Notice](https://docs.percona.com/percona-backup-mongodb/2.17.0/legal-notice.md): You are interacting with an AI-powered chatbot that provides automated responses for general information about our IT services and software. Responses may be inaccurate or incomplete and do not…
 

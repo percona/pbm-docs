@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-selective.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-selective.md" tabindex="-1">https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/pitr-selective.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6484,13 +6484,13 @@ Available for logical backups.</p>
 </ol>
 <h2 id="restore-the-specified-database-or-collection-to-a-designated-point-in-time">Restore the specified database or collection to a designated point in time<a data-markdown-ignore class="headerlink" href="#restore-the-specified-database-or-collection-to-a-designated-point-in-time" title="Permanent link">¶</a></h2>
 <p>Run the restore command as follows:</p>
-<div class="highlight"><pre><span></span><code>```bash
+<div class="language-text highlight"><pre><span></span><code>```bash
 pbm restore --base-snapshot &lt;backup_name&gt; --time &lt;timestamp&gt; \
 --ns &lt;db.collection&gt;
 ```
 </code></pre></div>
 <p>To restore the desired database to a point in time, <strong>along with users and roles</strong> run:</p>
-<div class="highlight"><pre><span></span><code>```bash
+<div class="language-text highlight"><pre><span></span><code>```bash
 pbm restore --time &lt;timestamp&gt; --ns "db.*" --with-users-and-roles
 ```
 </code></pre></div>
@@ -6610,8 +6610,6 @@ pbm restore --time &lt;timestamp&gt; --ns "db.*" --with-users-and-roles
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/promptremover.js"></script>
       
