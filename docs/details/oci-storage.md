@@ -234,11 +234,15 @@ and `storage.oci.enableIMDS`. These options support
 [Oracle Alloy :octicons-link-external-16:](https://docs.oracle.com/en-us/iaas/Content/dedicated/alloy/oracle-alloy-overview.htm){:target="_blank"}
 environments.
 
-Use these settings when the OCI SDK does not recognize your region. PBM provides the following configuration options:
+Use region metadata to add regions the OCI SDK does not recognize. Provide the
+Object Storage endpoint separately when it cannot be derived from the region
+metadata. These options support Oracle Alloy environments.
 
-- Region metadata from a file, `OCI_REGION_METADATA`, or `storage.oci.enableIMDS`
-
-- An optional Object Storage endpoint override with `storage.oci.endpointUrl`
+- Add region metadata to `~/.oci/regions-config.json` or set it in
+  `OCI_REGION_METADATA`.
+- On OCI Compute, set `storage.oci.enableIMDS: true` to look up metadata for
+  the instance's region.
+- Set `storage.oci.endpointUrl` to specify the Object Storage endpoint directly.
 
 #### Before you begin
 
