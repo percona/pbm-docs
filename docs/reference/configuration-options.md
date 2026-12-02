@@ -753,7 +753,10 @@ See [Custom regions and realms](../details/oci-storage.md#custom-regions-and-rea
 Supply metadata for other regions through
 `~/.oci/regions-config.json` or `OCI_REGION_METADATA`.
 
-Setting `storage.oci.enableIMDS` to `false` disables IMDS lookup for region metadata after you restart the agents. This option does not disable instance-principal authentication. Restarting the agents also clears cached region metadata.
+Set `storage.oci.enableIMDS` to `false` to disable IMDS lookup for region metadata.
+Restart the agents for the change to take effect.
+The option does not disable instance-principal authentication.
+An agent restart also clears cached region metadata.
 
 See [Custom regions and realms](../details/oci-storage.md#custom-regions-and-realms) for setup instructions.
 
