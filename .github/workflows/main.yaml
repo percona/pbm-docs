@@ -24,11 +24,15 @@ jobs:
         with:
           python-version: '3.x'
 
-      # Extract release from YAML
-      - name: Extract release from variables
+      - name: Determine documentation series
+        shell: bash
         run: |
-          RELEASE=$(grep '^release:' variables.yml | awk '{print $2}' | tr -d "'")
-          echo "RELEASE=$RELEASE" >> $GITHUB_ENV
+          release=$(awk '/^release:/ {print $2}' variables.yml | tr -d "'")
+          if [[ ! "$release" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Expected a major.minor.patch release in variables.yml"
+            exit 1
+          fi
+          echo "DOCS_SERIES=${release%.*}" >> "$GITHUB_ENV"
 #          PRUNED_VERSION=$(grep '^pruned_version:' variables.yml | awk '{print $2}' | tr -d "'")
 #          echo "PRUNED_VERSION=$PRUNED_VERSION" >> $GITHUB_ENV
 
@@ -54,11 +58,22 @@ jobs:
 
       # Deploy docs
       - name: Deploy docs
+        shell: bash
         env:
           MKDOCS_GIT_COMMITTERS_APIKEY: ${{ secrets.ROBOT_TOKEN }}
         run: |
-          mike deploy $RELEASE -u latest -b publish -p
-          mike set-default latest -b publish -p
+          # Reuse the .0 URL for every patch in the series.
+          mike deploy "${DOCS_SERIES}.0" latest --title "$DOCS_SERIES" --update-aliases --branch publish
+
+          # Shorten existing .0 labels while keeping their URLs.
+          mike list --json --branch publish |
+            jq -r '.[] | select(.title == .version) | .version | select(test("^[0-9]+\\.[0-9]+\\.0$"))' |
+            while IFS= read -r slot; do
+              mike retitle "$slot" "${slot%.0}" --branch publish
+            done
+
+          mike set-default latest --branch publish
+          git push origin publish
 #          mike delete $PRUNED_VERSION -b publish -p
 
       # Drop the credential as soon as it's no longer needed
