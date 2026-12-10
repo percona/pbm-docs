@@ -8,7 +8,7 @@ Each page below is also available as markdown. For the documentation of all Perc
 
 # Percona Backup for MongoDB documentation
 
-This is the documentation for the latest release, **PBM 2.17.0** ([Release Notes](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.17.0.md)).
+This is the documentation for the latest release, **PBM 2.17.1** ([Release Notes](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.17.1.md)).
 
 Percona Backup for MongoDB (PBM) is an open source and distributed solution for consistent backups and restores of [MongoDB sharded clusters and replica sets](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/deployments.md) to a specific point in time. Check [supported MongoDB versions](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/versions.md).
 
@@ -1293,13 +1293,13 @@ Find the link to the binary tarballs under the **Generic Linux** menu item on [P
 1. Fetch the binary tarball. Replace the version in the URL with your required version.
 
    ```bash
-   wget https://downloads.percona.com/downloads/percona-backup-mongodb/percona-backup-mongodb-2.17.0/binary/tarball/percona-backup-mongodb-2.17.0-x86_64.tar.gz
+   wget https://downloads.percona.com/downloads/percona-backup-mongodb/percona-backup-mongodb-2.17.1/binary/tarball/percona-backup-mongodb-2.17.1-x86_64.tar.gz
    ```
 
 1. Extract the tarball
 
    ```bash
-   tar -xf percona-backup-mongodb-2.17.0-x86_64.tar.gz
+   tar -xf percona-backup-mongodb-2.17.1-x86_64.tar.gz
    ```
 
 1. Export the location of the binaries to the `PATH` variable
@@ -1307,7 +1307,7 @@ Find the link to the binary tarballs under the **Generic Linux** menu item on [P
    For example, if you’ve extracted the tarball to your `home` directory, the command would be the following:
 
    ```bash
-   export PATH=~/percona-backup-mongodb-2.17.0/:$PATH
+   export PATH=~/percona-backup-mongodb-2.17.1/:$PATH
    ```
 
 After the installation completes, you have the following tools:
@@ -1531,7 +1531,7 @@ Where:
 
 - `container-name` is the name you want to assign to your container.
 - `PBM_MONGODB_URI` is a [MongoDB Connection URI](https://docs.mongodb.com/manual/reference/connection-string/) string used to connect to MongoDB nodes. See the [Initial setup](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/initial-setup.md) how to create the PBM user.
-- `tag` is the tag specifying the version you need. For example, `2.17.0`. Docker identifies the architecture (x86_64 or ARM64) and pulls the respective image. See the [full list of tags](https://hub.docker.com/r/perconalab/percona-backup-mongodb/tags).
+- `tag` is the tag specifying the version you need. For example, `2.17.1`. Docker identifies the architecture (x86_64 or ARM64) and pulls the respective image. See the [full list of tags](https://hub.docker.com/r/perconalab/percona-backup-mongodb/tags).
 
 Note that every MongoDB node (including replica set secondary members and config server replica set nodes) requires a separate instance of Percona Backup for MongoDB. Thus, a typical, 3-node MongoDB replica set requires three instances of Percona Backup for MongoDB.
 
@@ -1901,7 +1901,7 @@ Percona Backup for MongoDB needs its own dedicated S3 bucket exclusively for bac
 
 ## Procedure
 
-1. Create a config file (e.g. `pbm_config.yaml`). You can use the [template configuration file](https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml) and modify it as needed.
+1. Create a config file (e.g. `pbm_config.yaml`). You can use the [template configuration file](https://github.com/percona/percona-backup-mongodb/blob/v2.17.1/packaging/conf/pbm-conf-reference.yml) and modify it as needed.
 
    **Amazon AWS**
 
@@ -3748,9 +3748,9 @@ Sample output
 Cluster:
 ========
 rs1:
-  - rs1/rs101:27017 [S], Bkp Prio: [1.0], PITR Prio: [2.5]: pbm-agent [v2.17.0] OK
-  - rs1/rs102:27017 [P], Bkp Prio: [0.5], PITR Prio: [2.0]: pbm-agent [v2.17.0] OK
-  - rs1/rs103:27017 [S], Bkp Prio: [1.0], PITR Prio: [1.0]: pbm-agent [v2.17.0] OK
+  - rs1/rs101:27017 [S], Bkp Prio: [1.0], PITR Prio: [2.5]: pbm-agent [v2.17.1] OK
+  - rs1/rs102:27017 [P], Bkp Prio: [0.5], PITR Prio: [2.0]: pbm-agent [v2.17.1] OK
+  - rs1/rs103:27017 [S], Bkp Prio: [1.0], PITR Prio: [1.0]: pbm-agent [v2.17.1] OK
 ```
 
 PBM saves oplog slices from the node with the highest priority. If this node is not responding, it selects the next priority node. If there are several nodes with the same priority, one of them is randomly elected for saving oplog slices.
@@ -5570,7 +5570,7 @@ Important
 
 Percona Backup for MongoDB (PBM) needs its own dedicated S3 bucket exclusively for backup-related files. Ensure that this [bucket is created](#storage-bucket-creation) and managed solely by PBM.
 
-This is the example for the basic configuration of AWS S3 storage in Percona Backup for MongoDB. You can find [the configuration file template](https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields.
+This is the example for the basic configuration of AWS S3 storage in Percona Backup for MongoDB. You can find [the configuration file template](https://github.com/percona/percona-backup-mongodb/blob/v2.17.1/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields.
 
 ```yaml
 storage:
@@ -6336,7 +6336,7 @@ Important
 
 Percona Backup for MongoDB (PBM) needs its own dedicated S3 bucket exclusively for backup-related files. Ensure that this [bucket is created](#bucket-creation) and managed solely by PBM.
 
-This is the example for the basic configuration of MinIO and other S3-compatible storage services in Percona Backup for MongoDB. You can find [the configuration file template](https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields.
+This is the example for the basic configuration of MinIO and other S3-compatible storage services in Percona Backup for MongoDB. You can find [the configuration file template](https://github.com/percona/percona-backup-mongodb/blob/v2.17.1/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields.
 
 ```yaml
 storage:
@@ -6481,7 +6481,7 @@ After the bucket is created, apply the proper [permissions for PBM to use the bu
 
 ## Configuration example
 
-You can find [the configuration file template](https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields.
+You can find [the configuration file template](https://github.com/percona/percona-backup-mongodb/blob/v2.17.1/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields.
 
 ```yaml
 storage:
@@ -6633,7 +6633,7 @@ To use Workload Identity with GCS, you must have the following:
          workloadIdentity: true
    ```
 
-   PBM will then use the ADC credentials provided by the environment (rather than a static JSON private key). You can find [the configuration file template](https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields.
+   PBM will then use the ADC credentials provided by the environment (rather than a static JSON private key). You can find [the configuration file template](https://github.com/percona/percona-backup-mongodb/blob/v2.17.1/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields.
 
 ## Use case: GCE Virtual Machine (simplest path)
 
@@ -6782,7 +6782,7 @@ After the bucket is created, apply the proper [permissions for PBM to use the bu
 
 ## Configuration example
 
-You can find [the configuration file template](https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields.
+You can find [the configuration file template](https://github.com/percona/percona-backup-mongodb/blob/v2.17.1/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields.
 
 ```yaml
 storage:
@@ -7006,7 +7006,7 @@ If you accidentally use a local directory instead of a remote mount, other nodes
 
 ### Configuration example
 
-You can find [the configuration file template](https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields.
+You can find [the configuration file template](https://github.com/percona/percona-backup-mongodb/blob/v2.17.1/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields.
 
 ```yaml
 storage:
@@ -7372,7 +7372,7 @@ Run [`pbm config --list`](https://docs.percona.com/percona-backup-mongodb/2.17.0
 
 If you are initializing a cluster or a non-sharded replica set for the first time, it is simplest to write the whole config as a YAML file and use the `pbm config --file` command to upload all the values in one command.
 
-You can use [the configuration file template](https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields. Or use it as a sample when writing your own one.
+You can use [the configuration file template](https://github.com/percona/percona-backup-mongodb/blob/v2.17.1/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields. Or use it as a sample when writing your own one.
 
 A config file must have a remote backup storage configuration. Find the config file examples for every supported remote backup storage in the Storage section. For more information about available config file options, see [Configuration file options](https://docs.percona.com/percona-backup-mongodb/2.17.0/reference/configuration-options.md).
 
@@ -9345,7 +9345,7 @@ If you adjusted any of these configurations, here’s what you need to do to ens
 
 1. [Set up and start](https://docs.percona.com/percona-backup-mongodb/2.17.0/install/initial-setup.md) `pbm-agent` on a new node.
 
-   Before doing so, you may see the following error in `pbm status` output on your running replica set: `rs202:30202 [S]: pbm-agent [v2.17.0] FAILED status: ERROR with lost agent, last heartbeat: 1748531485`. This is expected behavior.
+   Before doing so, you may see the following error in `pbm status` output on your running replica set: `rs202:30202 [S]: pbm-agent [v2.17.1] FAILED status: ERROR with lost agent, last heartbeat: 1748531485`. This is expected behavior.
 
 1. Adjust PBM configuration for [node priorities for backups](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/backup-priority.md), [oplog slices](https://docs.percona.com/percona-backup-mongodb/2.17.0/features/point-in-time-recovery.md#adjust-node-priority-for-oplog-slices) or [define custom paths to mongod binaries](https://docs.percona.com/percona-backup-mongodb/2.17.0/usage/restore-physical.md#define-a-mongod-binary-location) to include the new node.
 
@@ -9359,7 +9359,7 @@ If you adjusted any of these configurations, here’s what you need to do to ens
    sudo systemctl stop pbm-agent
    ```
 
-   You may see the error like the following in the `pbm status` output on the remaining nodes: `- rs202:30202 [S]: pbm-agent [v2.17.0] FAILED status: > ERROR with lost agent, last heartbeat: 1748531485`. This is expected behavior.
+   You may see the error like the following in the `pbm status` output on the remaining nodes: `- rs202:30202 [S]: pbm-agent [v2.17.1] FAILED status: > ERROR with lost agent, last heartbeat: 1748531485`. This is expected behavior.
 
 1. Remove the replica set member
 
@@ -9655,7 +9655,7 @@ The Restore compatibility column indicates if you can restore from the backup ma
 
 | PBM version         | Logical                                                                                                                                                                                                 | Physical                                                                                                                                                                                                                            | Incremental physical                                                                                                                                                                                                                                                                                                                                                                                              | Restore backward compatibility |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| **2.11.0 - 2.17.0** | [7.0.x](https://docs.percona.com/percona-server-for-mongodb/7.0/), [8.0.x](https://docs.percona.com/percona-server-for-mongodb/8.0/)                                                                    | [7.0.x](https://docs.percona.com/percona-server-for-mongodb/7.0/), [8.0.x](https://docs.percona.com/percona-server-for-mongodb/8.0/)                                                                                                | [7.0.x](https://docs.percona.com/percona-server-for-mongodb/7.0/), [8.0.x](https://docs.percona.com/percona-server-for-mongodb/8.0/)                                                                                                                                                                                                                                                                              | Yes                            |
+| **2.11.0 - 2.17.1** | [7.0.x](https://docs.percona.com/percona-server-for-mongodb/7.0/), [8.0.x](https://docs.percona.com/percona-server-for-mongodb/8.0/)                                                                    | [7.0.x](https://docs.percona.com/percona-server-for-mongodb/7.0/), [8.0.x](https://docs.percona.com/percona-server-for-mongodb/8.0/)                                                                                                | [7.0.x](https://docs.percona.com/percona-server-for-mongodb/7.0/), [8.0.x](https://docs.percona.com/percona-server-for-mongodb/8.0/)                                                                                                                                                                                                                                                                              | Yes                            |
 | **2.8.0 - 2.10.0**  | [6.0.x](https://docs.percona.com/percona-server-for-mongodb/6.0/), [7.0.x](https://docs.percona.com/percona-server-for-mongodb/7.0/), [8.0.x](https://docs.percona.com/percona-server-for-mongodb/8.0/) | [6.0.x](https://docs.percona.com/percona-server-for-mongodb/6.0/), [7.0.x](https://docs.percona.com/percona-server-for-mongodb/7.0/), [8.0.x](https://docs.percona.com/percona-server-for-mongodb/8.0/)                             | [6.0.x](https://docs.percona.com/percona-server-for-mongodb/6.0/), [7.0.x](https://docs.percona.com/percona-server-for-mongodb/7.0/), [8.0.x](https://docs.percona.com/percona-server-for-mongodb/8.0/)                                                                                                                                                                                                           | Yes                            |
 | **2.6.0 - 2.7.0**   | [5.0.x](https://docs.percona.com/percona-server-for-mongodb/5.0/), [6.0.x](https://docs.percona.com/percona-server-for-mongodb/6.0/), [7.0.x](https://docs.percona.com/percona-server-for-mongodb/7.0/) | [5.0.x](https://docs.percona.com/percona-server-for-mongodb/5.0/), [6.0.x](https://docs.percona.com/percona-server-for-mongodb/6.0/), [7.0.x](https://docs.percona.com/percona-server-for-mongodb/7.0/)                             | [5.0.14-12](https://docs.percona.com/percona-server-for-mongodb/5.0/release_notes/5.0.14-12.html), [6.0.3-2](https://docs.percona.com/percona-server-for-mongodb/6.0/release_notes/6.0.3-2.html) and higher, [7.0.x](https://docs.percona.com/percona-server-for-mongodb/7.0/)                                                                                                                                    | Yes                            |
 | **2.2.0 - 2.5.0**   | [4.4.x](https://docs.percona.com/percona-server-for-mongodb/4.4/) and higher                                                                                                                            | [4.4.6-8](https://docs.percona.com/percona-server-for-mongodb/4.4/release_notes/4.4.6-8.html) and higher, 5.0.x, 6.0.x                                                                                                              | [4.4.18-18](https://docs.percona.com/percona-server-for-mongodb/4.4/release_notes/4.4.18-18.html), [5.0.14-12](https://docs.percona.com/percona-server-for-mongodb/5.0/release_notes/5.0.14-12.html), [6.0.3-2](https://docs.percona.com/percona-server-for-mongodb/6.0/release_notes/6.0.3-2.html) and higher                                                                                                    | Yes                            |
@@ -9671,7 +9671,7 @@ The Restore compatibility column indicates if you can restore from the backup ma
 
 | PBM version         | Logical backups  | Restore backward compatibility |
 | ------------------- | ---------------- | ------------------------------ |
-| **2.11.0 - 2.17.0** | 7.0.x and higher | Yes                            |
+| **2.11.0 - 2.17.1** | 7.0.x and higher | Yes                            |
 | **2.8.0 - 2.10.0**  | 6.0.x and higher | Yes                            |
 | **2.6.0 - 2.7.0**   | 5.0.x and higher | Yes                            |
 | **2.2.0 - 2.5.0**   | 4.4.x and higher | Yes                            |
@@ -10592,9 +10592,9 @@ An SBOM helps you:
 
 | Distribution method | SBOM location                                                                                         |
 | ------------------- | ----------------------------------------------------------------------------------------------------- |
-| Binary tarball      | `percona-backup-mongodb-2.17.0/percona-backup-mongodb-2.17.0.cdx.json`                                |
-| RPM package         | `/usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.0.cdx.json`                        |
-| DEB package         | `/usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.0.cdx.json`                        |
+| Binary tarball      | `percona-backup-mongodb-2.17.1/percona-backup-mongodb-2.17.1.cdx.json`                                |
+| RPM package         | `/usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.1.cdx.json`                        |
+| DEB package         | `/usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.1.cdx.json`                        |
 | Docker image        | Embedded in the image and available as an attached OCI artifact. See [Docker images](#docker-images). |
 
 ## Verifying and scanning the SBOM
@@ -10605,13 +10605,13 @@ The examples below use [Trivy](https://trivy.dev/) . You can also use other Cycl
 
 ```bash
 # Confirm the SBOM is bundled
-tar tzf percona-backup-mongodb-2.17.0-x86_64.tar.gz | grep cdx.json
+tar tzf percona-backup-mongodb-2.17.1-x86_64.tar.gz | grep cdx.json
 
 # Extract and scan
-tar xzf percona-backup-mongodb-2.17.0-x86_64.tar.gz \
-    -C /tmp percona-backup-mongodb-2.17.0/percona-backup-mongodb-2.17.0.cdx.json
+tar xzf percona-backup-mongodb-2.17.1-x86_64.tar.gz \
+    -C /tmp percona-backup-mongodb-2.17.1/percona-backup-mongodb-2.17.1.cdx.json
 trivy sbom --severity HIGH,CRITICAL --ignore-unfixed \
-    /tmp/percona-backup-mongodb-2.17.0/percona-backup-mongodb-2.17.0.cdx.json
+    /tmp/percona-backup-mongodb-2.17.1/percona-backup-mongodb-2.17.1.cdx.json
 ```
 
 ### RPM package
@@ -10622,7 +10622,7 @@ rpm -ql percona-backup-mongodb | grep cdx.json
 
 # Scan it (replace 9.x with your RHEL/OL version)
 trivy sbom --severity HIGH,CRITICAL --ignore-unfixed --distro redhat/9.x \
-    /usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.0.cdx.json
+    /usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.1.cdx.json
 ```
 
 ### DEB package
@@ -10633,7 +10633,7 @@ dpkg -L percona-backup-mongodb | grep cdx.json
 
 # Scan it
 trivy sbom --severity HIGH,CRITICAL --ignore-unfixed \
-    /usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.0.cdx.json
+    /usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.1.cdx.json
 ```
 
 ### Docker images
@@ -10651,7 +10651,7 @@ Each PBM Docker image (Docker Hub `percona/percona-backup-mongodb`, PerconaLab `
 
 ```bash
 trivy image --severity HIGH,CRITICAL --ignore-unfixed --sbom-sources oci \
-    docker.io/percona/percona-backup-mongodb:2.17.0
+    docker.io/percona/percona-backup-mongodb:2.17.1
 ```
 
 #### Scan the embedded SBOM
@@ -10660,8 +10660,8 @@ To scan the embedded SBOM from inside the container image:
 
 ```bash
 docker run --rm -it --entrypoint cat \
-    docker.io/percona/percona-backup-mongodb:2.17.0 \
-    /usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.0.cdx.json \
+    docker.io/percona/percona-backup-mongodb:2.17.1 \
+    /usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.1.cdx.json \
     | trivy sbom --severity HIGH,CRITICAL --ignore-unfixed -
 ```
 
@@ -10672,7 +10672,7 @@ You can use the [ORAS CLI](https://oras.land/) to discover and download OCI-atta
 ```bash
 # Use the per-architecture tag to resolve directly to the image manifest
 oras discover --format tree \
-    docker.io/percona/percona-backup-mongodb:2.17.0-amd64
+    docker.io/percona/percona-backup-mongodb:2.17.1-amd64
 
 # Pull the SBOM artifact using the digest from the discover output
 oras pull docker.io/percona/percona-backup-mongodb@sha256:<referrer-digest>
@@ -10851,6 +10851,7 @@ If you witness or experience unacceptable behavior, let us know as soon as possi
 
 # Percona Backup for MongoDB release notes
 
+- [Percona Backup for MongoDB 2.17.1](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.17.1.md)
 - [Percona Backup for MongoDB 2.17.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.17.0.md)
 - [Percona Backup for MongoDB 2.16.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.16.0.md)
 - [Percona Backup for MongoDB 2.15.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.15.0.md)
@@ -10898,6 +10899,28 @@ If you witness or experience unacceptable behavior, let us know as soon as possi
 - [Percona Backup for MongoDB 1.1.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.1.0.md)
 - [Percona Backup for MongoDB 1.0.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/1.0.0.md)
 - [Percona Backup for MongoDB 0.5.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/0.5.0.md)
+
+# Percona Backup for MongoDB 2.17.1 (2026-12-10)
+
+[Installation](https://docs.percona.com/percona-backup-mongodb/2.17.0/installation.md)
+
+Percona Backup for MongoDB (PBM) is a distributed, low-impact solution for creating consistent backups of MongoDB sharded clusters and replica sets, and restoring them to a specific point in time.
+
+PBM 2.17.1 updates dependencies to address security issues identified in PBM’s packaged binaries.
+
+## Changelog
+
+### Improvement
+
+- [PBM-1902](https://perconadev.atlassian.net/browse/PBM-1902): Red Hat certification scans (claircore) no longer fail on the SBOMs shipped with PBM packages, tarballs, and Docker images. The SBOMs now include a dependencies entry for the root component. This field is optional in CycloneDX 1.6, and the rest of the SBOM content is unchanged.
+
+### Security fixes
+
+- [PBM-1901](https://perconadev.atlassian.net/browse/PBM-1901): Updated PBM dependencies and the Go toolchain to address the following vulnerabilities:
+
+  - [CVE-2026-116587](https://github.com/advisories/GHSA-mgcc-cww5-fp2q) : Updated `github.com/go-jose/go-jose/v4` to 4.1.6. Crafted RSA parameters in JSON Web Keys (JWKs) can cause excessive CPU consumption during parsing.
+  - [CVE-2026-78661](https://www.cve.org/CVERecord?id=CVE-2026-78661) : Updated `golang.org/x/net` to 0.62.0. Crafted HTML input can cause excessive resource consumption during parsing.
+  - [CVE-2026-111943](https://www.cve.org/CVERecord?id=CVE-2026-111943) : Updated the Go toolchain. Go’s `crypto/x509` package rejects specified untrusted intermediate certificates during certificate verification.
 
 # Percona Backup for MongoDB 2.17.0 (2026-10-14)
 
@@ -10949,7 +10972,6 @@ For example, if the previous incremental backup was made on another node, PBM ex
 - [PBM-1795](https://perconadev.atlassian.net/browse/PBM-1795): Eliminated a storage download deadlock that could prevent physical PITR from completing.
 - [PBM-1802](https://perconadev.atlassian.net/browse/PBM-1802): Backups with stale heartbeats can now be deleted, even if their metadata shows a `starting` or `running` state.
 - [PBM-1813](https://perconadev.atlassian.net/browse/PBM-1813): Fixed logical restore failures caused by bucket data validation errors in time series collections backed up under high write throughput.
-- [PBM-1817](https://perconadev.atlassian.net/browse/PBM-1817): Corrected physical PITR to apply index creation and deletion commands from the oplog, as well as index changes made with `collMod`.
 - [PBM-1817](https://perconadev.atlassian.net/browse/PBM-1817): Corrected physical PITR to apply index creation and deletion commands from the oplog, as well as index changes made with `collMod`.
 
 # Percona Backup for MongoDB 2.16.0 (2026-09-24)

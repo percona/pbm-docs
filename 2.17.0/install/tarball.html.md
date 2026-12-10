@@ -28,13 +28,13 @@ Find the link to the binary tarballs under the **Generic Linux** menu item on [P
 1. Fetch the binary tarball. Replace the version in the URL with your required version.
 
    ```bash
-   wget https://downloads.percona.com/downloads/percona-backup-mongodb/percona-backup-mongodb-2.17.0/binary/tarball/percona-backup-mongodb-2.17.0-x86_64.tar.gz
+   wget https://downloads.percona.com/downloads/percona-backup-mongodb/percona-backup-mongodb-2.17.1/binary/tarball/percona-backup-mongodb-2.17.1-x86_64.tar.gz
    ```
 
 1. Extract the tarball
 
    ```bash
-   tar -xf percona-backup-mongodb-2.17.0-x86_64.tar.gz
+   tar -xf percona-backup-mongodb-2.17.1-x86_64.tar.gz
    ```
 
 1. Export the location of the binaries to the `PATH` variable
@@ -42,7 +42,7 @@ Find the link to the binary tarballs under the **Generic Linux** menu item on [P
    For example, if you’ve extracted the tarball to your `home` directory, the command would be the following:
 
    ```bash
-   export PATH=~/percona-backup-mongodb-2.17.0/:$PATH
+   export PATH=~/percona-backup-mongodb-2.17.1/:$PATH
    ```
 
 After the installation completes, you have the following tools:

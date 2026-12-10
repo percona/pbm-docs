@@ -2,7 +2,7 @@
 
 # Percona Backup for MongoDB documentation
 
-This is the documentation for the latest release, **PBM 2.17.0** ([Release Notes](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.17.0.md)).
+This is the documentation for the latest release, **PBM 2.17.1** ([Release Notes](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.17.1.md)).
 
 Percona Backup for MongoDB (PBM) is an open source and distributed solution for consistent backups and restores of [MongoDB sharded clusters and replica sets](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/deployments.md) to a specific point in time. Check [supported MongoDB versions](https://docs.percona.com/percona-backup-mongodb/2.17.0/details/versions.md).
 

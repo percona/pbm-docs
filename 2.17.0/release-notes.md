@@ -2,6 +2,7 @@
 
 # Percona Backup for MongoDB release notes
 
+- [Percona Backup for MongoDB 2.17.1](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.17.1.md)
 - [Percona Backup for MongoDB 2.17.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.17.0.md)
 - [Percona Backup for MongoDB 2.16.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.16.0.md)
 - [Percona Backup for MongoDB 2.15.0](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.15.0.md)

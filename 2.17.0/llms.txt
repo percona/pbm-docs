@@ -142,7 +142,8 @@ Each page below is also available as markdown. For the documentation of all Perc
 ## Optional
 
 - [Release notes](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes.md)
-- [Release notes: PBM 2.x: {{pbm.full_name}} 2.17.0 ({{date.2_17_0}})](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.17.0.md)
+- [Release notes: PBM 2.x: {{pbm.full_name}} 2.17.1 ({{date.2_17_1}})](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.17.1.md)
+- [Percona Backup for MongoDB 2.17.0 (2026-10-14)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.17.0.md)
 - [Percona Backup for MongoDB 2.16.0 (2026-09-24)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.16.0.md)
 - [Percona Backup for MongoDB 2.15.0 (2026-06-17)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.15.0.md)
 - [Percona Backup for MongoDB 2.14.0 (2026-04-29)](https://docs.percona.com/percona-backup-mongodb/2.17.0/release-notes/2.14.0.md)

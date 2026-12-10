@@ -4345,6 +4345,8 @@
       
         
       
+        
+      
     
     
     
@@ -4384,6 +4386,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="release-notes/2.17.1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Percona Backup for MongoDB 2.17.1 (2026-12-10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -6987,7 +7017,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
       
         <li class="md-nav__item">
-  <a href="#section-9" class="md-nav__link">
+  <a href="#manage-overview" class="md-nav__link">
     <span class="md-ellipsis">
       
         Administer PBM
@@ -7081,7 +7111,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
       
         <li class="md-nav__item">
-  <a href="#section-10" class="md-nav__link">
+  <a href="#details-versions" class="md-nav__link">
     <span class="md-ellipsis">
       
         Compatibility with MongoDB
@@ -7214,7 +7244,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
       
         <li class="md-nav__item">
-  <a href="#section-12" class="md-nav__link">
+  <a href="#details-architecture" class="md-nav__link">
     <span class="md-ellipsis">
       
         PBM internals
@@ -7297,7 +7327,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
       
         <li class="md-nav__item">
-  <a href="#section-13" class="md-nav__link">
+  <a href="#release-notes" class="md-nav__link">
     <span class="md-ellipsis">
       
         Release notes
@@ -7441,13 +7471,16 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>
 <img src="_images/Percona_Color_Dark.svg" alt="Percona logo" />
 </p>
-<h1>Backup for MongoDB 2.16.0</h1>
+
+
+
+<h1>Percona Backup for MongoDB 2.17.1</h1>
 
 <h1>Percona Backup for MongoDB, an open source tool for consistent backups and point-in-time restores of MongoDB sharded clusters and replica sets, with installation, configuration and command reference</h1>
  
-<h2>2.16.0 (September 24, 2026)</h2></section><section class="print-page"><div id="print-page-toc"><nav role="navigation" class="print-page-toc-nav"><h1 class="print-page-toc-title">Table of Contents</h1><ul><li><a href="#index">Home</a></li><li><a href="#get-help">Get help from Percona</a></li><li><a href="#section-3">Get started</a><ul><li><a href="#installation">Quickstart</a></li><li><a href="#section-3-2">1. Install</a></li><li><a href="#section-3-3">2. Set up and configure</a></li></ul></li><li><a href="#section-4">Backup and restore</a><ul><li><a href="#features-backup-types">Backup and restore types</a></li><li><a href="#section-4-2">Logical</a></li><li><a href="#section-4-3">Physical</a></li><li><a href="#section-4-4">Incremental</a></li><li><a href="#section-4-5">Selective</a></li><li><a href="#section-4-6">Snapshot-based</a></li><li><a href="#section-4-7">Point-in-time recovery</a></li><li><a href="#features-backup-sharding">Backups in sharded clusters</a></li><li><a href="#features-restore-new-env">Restore from a backup into a new environment</a></li><li><a href="#features-restore-remapping">Restoring into a cluster / replica set with a different name</a></li><li><a href="#features-known-limitations">Known limitations for backups and restores</a></li></ul></li><li><a href="#section-5">Manage backups</a><ul><li><a href="#usage-list-backup">List backups</a></li><li><a href="#usage-describe-backup">View detailed information about a backup</a></li><li><a href="#usage-schedule-backup">Schedule backups</a></li><li><a href="#usage-cancel-backup">Cancel a backup</a></li><li><a href="#usage-backup-lifecycle-management">Backup lifecycle management</a></li><li><a href="#usage-delete-backup">Delete backups</a></li><li><a href="#usage-restore-progress">View restore progress</a></li><li><a href="#usage-backup-priority">Adjust node priority for backups</a></li><li><a href="#usage-compression">Configure backup compression</a></li><li><a href="#usage-oplog-replay">Replay oplog from arbitrary start time</a></li><li><a href="#usage-logs">View backup logs</a></li><li><a href="#pmm">Backup management via PMM</a></li></ul></li><li><a href="#section-6">Storage</a><ul><li><a href="#details-storage-configuration">Remote backup storage overview</a></li><li><a href="#details-s3-storage">AWS S3 storage</a></li><li><a href="#section-6-3">Oracle Cloud Infrastructure (OCI) Object Storage</a></li><li><a href="#details-minio">MinIO and S3-compatible storage</a></li><li><a href="#details-gcs">Google Cloud Storage (GCS)</a></li><li><a href="#details-workload-identity-auth">Workload Identity authentication</a></li><li><a href="#details-azure">Azure Blob storage</a></li><li><a href="#details-oss">Alibaba Cloud Object Storage Service (OSS)</a></li><li><a href="#details-filesystem-storage">Filesystem storage</a></li><li><a href="#details-endpoint-map">Multiple endpoints to the same storage</a></li><li><a href="#features-multi-storage">Multiple storages for backups</a></li><li><a href="#features-split-merge-backup">Manage large backup files upload</a></li></ul></li><li><a href="#reference-pbm-commands">PBM commands</a></li><li><a href="#section-8">Configuration file</a><ul><li><a href="#reference-config">Percona Backup for MongoDB configuration in a cluster</a></li><li><a href="#reference-configuration-options">Remote backup storage options</a></li><li><a href="#reference-pitr-options">Point-in-time recovery options</a></li><li><a href="#reference-backup-options">Backup options</a></li><li><a href="#reference-restore-options">Restore options</a></li><li><a href="#reference-logging-options">Logging options</a></li><li><a href="#reference-pbm-agent-config-options">pbm-agent configuration file options</a></li></ul></li><li><a href="#section-9">Administer PBM</a><ul><li><a href="#manage-configure-remotely">PBM configuration via pipelines</a></li><li><a href="#manage-automate-s3-access">Automate access to S3 buckets for PBM</a></li><li><a href="#manage-logpath">Output pbm-agent logs to a file</a></li><li><a href="#manage-start-agent-with-config">Start pbm-agent using the configuration file</a></li><li><a href="#manage-change-nodes">Adjust PBM configuration when the number of replica set members changes</a></li><li><a href="#manage-upgrading">Upgrade PBM</a></li><li><a href="#manage-uninstalling">Remove PBM</a></li></ul></li><li><a href="#section-10">Compatibility with MongoDB</a><ul><li><a href="#features-comparison">Comparison with MongoDB</a></li><li><a href="#details-deployments">Supported MongoDB deployments</a></li></ul></li><li><a href="#section-11">Troubleshooting & FAQ</a><ul><li><a href="#troubleshoot-index">Overview</a></li><li><a href="#troubleshoot-troubleshooting">Diagnose PBM</a></li><li><a href="#troubleshoot-status">Check status</a></li><li><a href="#troubleshoot-pbm-report">Diagnostics report</a></li><li><a href="#troubleshoot-restore-partial">Partially done physical restores</a></li><li><a href="#troubleshoot-pbm-pmm">Troubleshoot backup management via PMM</a></li><li><a href="#troubleshoot-faq">FAQ</a></li></ul></li><li><a href="#section-12">PBM internals</a><ul><li><a href="#details-pbm-agent">pbm-agent</a></li><li><a href="#details-cli">PBM CLI</a></li><li><a href="#details-control-collections">PBM control collections</a></li><li><a href="#intro">How PBM works</a></li><li><a href="#details-authentication">Authentication</a></li><li><a href="#details-pbm-user-roles">PBM user database roles</a></li></ul></li><li><a href="#section-13">Release notes</a><ul><li><a href="#section-13-1">PBM 2.x</a></li><li><a href="#section-13-2">PBM 1.x</a></li></ul></li><li><a href="#section-14">Reference</a><ul><li><a href="#about-docs">About Percona Backup for MongoDB documentation</a></li><li><a href="#reference-sboms-pbm">Software Bill of Materials</a></li><li><a href="#reference-glossary">Glossary</a></li><li><a href="#copyright">Copyright and licensing</a></li><li><a href="#trademark-policy">Trademark policy</a></li><li><a href="#code_of_conduct">Code of conduct</a></li></ul></li></ul></nav></div></section><section class="print-page" id="index" heading-number="1"><html><head></head><body><h1 id="index-percona-backup-for-mongodb-documentation">Percona Backup for MongoDB documentation<a class="headerlink" href="#index-percona-backup-for-mongodb-documentation" title="Permanent link">¶</a></h1>
+<h2>2.17.1 (December 10, 2026)</h2></section><section class="print-page"><div id="print-page-toc"><nav role="navigation" class="print-page-toc-nav"><h1 class="print-page-toc-title">Table of Contents</h1><ul><li><a href="#index">Home</a></li><li><a href="#get-help">Get help from Percona</a></li><li><a href="#section-3">Get started</a><ul><li><a href="#installation">Quickstart</a></li><li><a href="#section-3-2">1. Install</a></li><li><a href="#section-3-3">2. Set up and configure</a></li></ul></li><li><a href="#section-4">Backup and restore</a><ul><li><a href="#features-backup-types">Backup and restore types</a></li><li><a href="#section-4-2">Logical</a></li><li><a href="#section-4-3">Physical</a></li><li><a href="#section-4-4">Incremental</a></li><li><a href="#section-4-5">Selective</a></li><li><a href="#section-4-6">Snapshot-based</a></li><li><a href="#section-4-7">Point-in-time recovery</a></li><li><a href="#features-backup-sharding">Backups in sharded clusters</a></li><li><a href="#features-restore-new-env">Restore from a backup into a new environment</a></li><li><a href="#features-restore-remapping">Restoring into a cluster / replica set with a different name</a></li><li><a href="#features-known-limitations">Known limitations for backups and restores</a></li></ul></li><li><a href="#section-5">Manage backups</a><ul><li><a href="#usage-list-backup">List backups</a></li><li><a href="#usage-describe-backup">View detailed information about a backup</a></li><li><a href="#usage-schedule-backup">Schedule backups</a></li><li><a href="#usage-cancel-backup">Cancel a backup</a></li><li><a href="#usage-backup-lifecycle-management">Backup lifecycle management</a></li><li><a href="#usage-delete-backup">Delete backups</a></li><li><a href="#usage-restore-progress">View restore progress</a></li><li><a href="#usage-backup-priority">Adjust node priority for backups</a></li><li><a href="#usage-compression">Configure backup compression</a></li><li><a href="#usage-oplog-replay">Replay oplog from arbitrary start time</a></li><li><a href="#usage-logs">View backup logs</a></li><li><a href="#pmm">Backup management via PMM</a></li></ul></li><li><a href="#section-6">Storage</a><ul><li><a href="#details-storage-configuration">Remote backup storage overview</a></li><li><a href="#details-s3-storage">AWS S3 storage</a></li><li><a href="#section-6-3">Oracle Cloud Infrastructure (OCI) Object Storage</a></li><li><a href="#details-minio">MinIO and S3-compatible storage</a></li><li><a href="#details-gcs">Google Cloud Storage (GCS)</a></li><li><a href="#details-workload-identity-auth">Workload Identity authentication</a></li><li><a href="#details-azure">Azure Blob storage</a></li><li><a href="#details-oss">Alibaba Cloud Object Storage Service (OSS)</a></li><li><a href="#details-filesystem-storage">Filesystem storage</a></li><li><a href="#details-endpoint-map">Multiple endpoints to the same storage</a></li><li><a href="#features-multi-storage">Multiple storages for backups</a></li><li><a href="#features-split-merge-backup">Manage large backup files upload</a></li></ul></li><li><a href="#reference-pbm-commands">PBM commands</a></li><li><a href="#section-8">Configuration file</a><ul><li><a href="#reference-config">Percona Backup for MongoDB configuration in a cluster</a></li><li><a href="#reference-configuration-options">Remote backup storage options</a></li><li><a href="#reference-pitr-options">Point-in-time recovery options</a></li><li><a href="#reference-backup-options">Backup options</a></li><li><a href="#reference-restore-options">Restore options</a></li><li><a href="#reference-logging-options">Logging options</a></li><li><a href="#reference-pbm-agent-config-options">pbm-agent configuration file options</a></li></ul></li><li><a href="#manage-overview">Administer PBM</a><ul><li><a href="#manage-configure-remotely">PBM configuration via pipelines</a></li><li><a href="#manage-automate-s3-access">Automate access to S3 buckets for PBM</a></li><li><a href="#manage-logpath">Output pbm-agent logs to a file</a></li><li><a href="#manage-start-agent-with-config">Start pbm-agent using the configuration file</a></li><li><a href="#manage-change-nodes">Adjust PBM configuration when the number of replica set members changes</a></li><li><a href="#manage-upgrading">Upgrade PBM</a></li><li><a href="#manage-uninstalling">Remove PBM</a></li></ul></li><li><a href="#details-versions">Compatibility with MongoDB</a><ul><li><a href="#features-comparison">Comparison with MongoDB</a></li><li><a href="#details-deployments">Supported MongoDB deployments</a></li></ul></li><li><a href="#section-11">Troubleshooting & FAQ</a><ul><li><a href="#troubleshoot-index">Overview</a></li><li><a href="#troubleshoot-troubleshooting">Diagnose PBM</a></li><li><a href="#troubleshoot-status">Check status</a></li><li><a href="#troubleshoot-pbm-report">Diagnostics report</a></li><li><a href="#troubleshoot-restore-partial">Partially done physical restores</a></li><li><a href="#troubleshoot-pbm-pmm">Troubleshoot backup management via PMM</a></li><li><a href="#troubleshoot-faq">FAQ</a></li></ul></li><li><a href="#details-architecture">PBM internals</a><ul><li><a href="#details-pbm-agent">pbm-agent</a></li><li><a href="#details-cli">PBM CLI</a></li><li><a href="#details-control-collections">PBM control collections</a></li><li><a href="#intro">How PBM works</a></li><li><a href="#details-authentication">Authentication</a></li><li><a href="#details-pbm-user-roles">PBM user database roles</a></li></ul></li><li><a href="#release-notes">Release notes</a><ul><li><a href="#section-13-1">PBM 2.x</a></li><li><a href="#section-13-2">PBM 1.x</a></li></ul></li><li><a href="#section-14">Reference</a><ul><li><a href="#about-docs">About Percona Backup for MongoDB documentation</a></li><li><a href="#reference-sboms-pbm">Software Bill of Materials</a></li><li><a href="#reference-glossary">Glossary</a></li><li><a href="#copyright">Copyright and licensing</a></li><li><a href="#trademark-policy">Trademark policy</a></li><li><a href="#code_of_conduct">Code of conduct</a></li></ul></li></ul></nav></div></section><section class="print-page" id="index" heading-number="1"><html><head></head><body><h1 id="index-percona-backup-for-mongodb-documentation">Percona Backup for MongoDB documentation<a class="headerlink" href="#index-percona-backup-for-mongodb-documentation" title="Permanent link">¶</a></h1>
 <div class="admonition note">
-<p>This is the documentation for the latest release, <strong>PBM 2.17.0</strong> (<a href="#release-notes-2.17.0">Release Notes</a>).</p>
+<p>This is the documentation for the latest release, <strong>PBM 2.17.1</strong> (<a href="#release-notes-2.17.1">Release Notes</a>).</p>
 </div>
 <p>Percona Backup for MongoDB (PBM) is an open source and distributed solution for consistent backups and restores of <a href="#details-deployments">MongoDB sharded clusters and replica sets</a> to a specific point in time. Check <a href="#details-versions">supported MongoDB versions</a>.</p>
 <p>Here’s how you can make backups on a running server and/or restore your database to a specific point in time:</p>
@@ -7677,18 +7710,18 @@ MongoDB cluster (or non-sharded replica set). You don’t need to start it on th
 <ol>
 <li>
 <p>Fetch the binary tarball. Replace the version in the URL with your required version.</p>
-<div class="language-bash highlight" id="install-tarball-__highlight_1"><pre><span></span><code>wget<span class="w"> </span>https://downloads.percona.com/downloads/percona-backup-mongodb/percona-backup-mongodb-2.17.0/binary/tarball/percona-backup-mongodb-2.17.0-x86_64.tar.gz
+<div class="language-bash highlight" id="install-tarball-__highlight_1"><pre><span></span><code>wget<span class="w"> </span>https://downloads.percona.com/downloads/percona-backup-mongodb/percona-backup-mongodb-2.17.1/binary/tarball/percona-backup-mongodb-2.17.1-x86_64.tar.gz
 </code></pre></div>
 </li>
 <li>
 <p>Extract the tarball</p>
-<div class="language-bash highlight" id="install-tarball-__highlight_2"><pre><span></span><code>tar<span class="w"> </span>-xf<span class="w"> </span>percona-backup-mongodb-2.17.0-x86_64.tar.gz
+<div class="language-bash highlight" id="install-tarball-__highlight_2"><pre><span></span><code>tar<span class="w"> </span>-xf<span class="w"> </span>percona-backup-mongodb-2.17.1-x86_64.tar.gz
 </code></pre></div>
 </li>
 <li>
 <p>Export the location of the binaries to the <code>PATH</code> variable</p>
 <p>For example, if you’ve extracted the tarball to your <code>home</code> directory, the command would be the following:</p>
-<div class="language-bash highlight" id="install-tarball-__highlight_3"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span>~/percona-backup-mongodb-2.17.0/:<span class="nv">$PATH</span>
+<div class="language-bash highlight" id="install-tarball-__highlight_3"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span>~/percona-backup-mongodb-2.17.1/:<span class="nv">$PATH</span>
 </code></pre></div>
 </li>
 </ol>
@@ -7900,7 +7933,7 @@ COPY<span class="w"> </span>--from<span class="o">=</span>pbm<span class="w"> </
 <ul>
 <li><code>container-name</code> is the name you want to assign to your container.</li>
 <li><code>PBM_MONGODB_URI</code> is a <a href="https://docs.mongodb.com/manual/reference/connection-string/">MongoDB Connection URI <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> string used to connect to MongoDB nodes. See the <a href="#install-initial-setup">Initial setup</a> how to create the PBM user. </li>
-<li><code>tag</code> is the tag specifying the version you need. For example, <code>2.17.0</code>. Docker identifies the architecture (x86_64 or ARM64) and pulls the respective image. See the <a href="https://hub.docker.com/r/perconalab/percona-backup-mongodb/tags">full list of tags</a>.</li>
+<li><code>tag</code> is the tag specifying the version you need. For example, <code>2.17.1</code>. Docker identifies the architecture (x86_64 or ARM64) and pulls the respective image. See the <a href="https://hub.docker.com/r/perconalab/percona-backup-mongodb/tags">full list of tags</a>.</li>
 </ul>
 <p>Note that every MongoDB node (including replica set secondary members and config server replica set nodes) requires a separate instance of Percona Backup for MongoDB. Thus, a typical, 3-node MongoDB replica set requires three instances of Percona Backup for MongoDB.</p>
 <h2 aria-level="4" id="install-docker-set-up-percona-backup-for-mongodb">Set up Percona Backup for MongoDB<a class="headerlink" href="#install-docker-set-up-percona-backup-for-mongodb" title="Permanent link">¶</a></h2>
@@ -8205,7 +8238,7 @@ ExecStart=/usr/bin/pbm-agent -f %d/pbm_connection.yaml
 <h2 aria-level="4" class="power-number" id="install-backup-storage-procedure">Procedure<a class="headerlink" href="#install-backup-storage-procedure" title="Permanent link">¶</a></h2>
 <ol>
 <li>
-<p>Create a config file (e.g. <code>pbm_config.yaml</code>). You can use the <a href="https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml">template configuration file <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and modify it as needed.</p>
+<p>Create a config file (e.g. <code>pbm_config.yaml</code>). You can use the <a href="https://github.com/percona/percona-backup-mongodb/blob/v2.17.1/packaging/conf/pbm-conf-reference.yml">template configuration file <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and modify it as needed.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:6"><input checked="checked" id="install-backup-storage-__tabbed_1_1" name="install-backup-storage-__tabbed_1" type="radio"><input id="install-backup-storage-__tabbed_1_2" name="install-backup-storage-__tabbed_1" type="radio"><input id="install-backup-storage-__tabbed_1_3" name="install-backup-storage-__tabbed_1" type="radio"><input id="install-backup-storage-__tabbed_1_4" name="install-backup-storage-__tabbed_1" type="radio"><input id="install-backup-storage-__tabbed_1_5" name="install-backup-storage-__tabbed_1" type="radio"><input id="install-backup-storage-__tabbed_1_6" name="install-backup-storage-__tabbed_1" type="radio"><div class="tabbed-labels"><label for="install-backup-storage-__tabbed_1_1"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.64 10.38c0 .25.02.45.07.62.05.12.12.28.21.46.04.04.05.1.05.15 0 .07-.04.13-.13.2l-.42.28c-.06.04-.12.06-.17.06-.07 0-.13-.04-.2-.1-.09-.1-.17-.2-.24-.31-.06-.11-.13-.24-.2-.39-.52.61-1.17.92-1.96.92-.56 0-1-.16-1.33-.48-.32-.32-.49-.75-.49-1.29 0-.55.2-1 .6-1.36.41-.34.95-.52 1.63-.52.23 0 .44.02.71.06.23.03.5.08.76.14v-.48c0-.51-.1-.84-.31-1.07-.22-.21-.57-.3-1.08-.3-.24 0-.48.03-.72.08-.25.06-.49.13-.72.23-.11.04-.2.07-.23.08-.05.02-.08.02-.11.02-.09 0-.14-.06-.14-.2v-.33c0-.1.01-.18.05-.23q.045-.075.18-.12c.24-.14.51-.24.84-.32a4 4 0 0 1 1.04-.13q1.185 0 1.74.54c.37.36.55.91.55 1.64v2.15zm-2.7 1.02c.22 0 .44-.04.68-.12s.45-.23.63-.43c.11-.13.19-.27.25-.43 0-.16.05-.35.05-.58v-.27c-.2-.07-.4-.07-.62-.12a7 7 0 0 0-.62-.04c-.45 0-.77.09-.99.27s-.32.43-.32.76c0 .32.07.56.24.71.16.17.39.25.7.25m5.34.71a.6.6 0 0 1-.28-.06c-.03-.05-.08-.14-.12-.26L8.32 6.65c-.04-.15-.06-.22-.06-.27 0-.11.05-.17.16-.17h.65c.13 0 .22.02.26.07.06.04.1.13.14.26l1.11 4.4 1.04-4.4c.03-.13.07-.22.13-.26.05-.04.14-.07.25-.07h.55c.12 0 .21.02.26.07.05.04.1.13.13.26L14 11l1.14-4.46c.04-.13.09-.22.13-.26.06-.04.14-.07.26-.07h.62c.11 0 .17.06.17.17 0 .03-.01.07-.02.12 0 0-.02.08-.04.15l-1.61 5.14c-.04.14-.08.21-.15.26-.04.04-.13.07-.24.07h-.57c-.13 0-.19-.02-.27-.07a.45.45 0 0 1-.12-.26L12.27 7.5l-1.03 4.28q-.045.195-.12.27a.5.5 0 0 1-.27.06zm8.55.18c-.33 0-.7-.04-1.03-.12s-.59-.17-.76-.26a.5.5 0 0 1-.21-.19.4.4 0 0 1-.04-.18v-.34c0-.14.05-.2.15-.2h.12c.04 0 .1.05.17.08.22.1.47.18.73.23.27.05.54.08.79.08.42 0 .75-.07.97-.22.23-.17.35-.36.35-.63 0-.19-.07-.34-.18-.47-.12-.12-.35-.24-.67-.34l-.97-.3c-.48-.16-.84-.38-1.06-.68a1.58 1.58 0 0 1-.33-.97c0-.28.06-.52.18-.73.12-.22.28-.4.46-.55.22-.15.44-.26.71-.34q.39-.12.84-.12.21 0 .45.03c.14.02.28.05.42.07.14.04.26.07.38.11s.2.08.28.12c.09.05.16.1.2.16s.06.13.06.22v.32q0 .21-.15.21c-.05 0-.14-.03-.26-.08-.37-.17-.8-.26-1.27-.26-.38 0-.66.06-.89.19-.2.12-.31.32-.31.59 0 .19.07.35.2.47.13.13.38.25.73.37l.95.3c.48.14.82.36 1.03.64q.3.405.3.93c0 .28-.06.54-.17.77-.12.22-.28.42-.5.58-.19.17-.44.29-.72.38s-.62.13-.95.13m1.25 3.24C17.89 17.14 14.71 18 12 18c-3.85 0-7.3-1.42-9.91-3.77-.21-.19-.02-.44.23-.29 2.82 1.63 6.29 2.62 9.89 2.62 2.43 0 5.1-.5 7.55-1.56.37-.15.68.26.32.53M21 14.5c-.29-.37-1.86-.18-2.57-.1-.21.03-.24-.16-.05-.3 1.25-.87 3.31-.6 3.54-.33.24.3-.06 2.36-1.23 3.34-.19.15-.36.07-.28-.11.27-.68.86-2.16.59-2.5"></path></svg></span> Amazon AWS</label><label for="install-backup-storage-__tabbed_1_2"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.207.006a2.16 2.16 0 0 0-1.62.582 2.15 2.15 0 0 0-.095 3.035l3.408 3.55a3.042 3.042 0 0 1-.663 4.688l-.463.239V7.285a15.42 15.42 0 0 0-8.018 10.487v.017l6.549-3.328v7.621L13.779 24V13.682l.897-.463a4.443 4.443 0 0 0 1.22-7.03l-3.37-3.525a.75.75 0 0 1 .037-1.055.75.75 0 0 1 1.056.038l.467.486-.006.006 4.07 4.244a.057.057 0 0 0 .082 0 .06.06 0 0 0 0-.07l-3.14-5.143-.149.143.149-.145C14.494.393 13.829.054 13.207.006m-.902 9.865v2.994l-4.152 2.149a14 14 0 0 1 2.767-3.928 14 14 0 0 1 1.385-1.215"></path></svg></span> S3-compatible (MinIO)</label><label for="install-backup-storage-__tabbed_1_3"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M23 14.75C23 18.2 20.2 21 16.75 21h-9.5C3.8 21 1 18.2 1 14.75c0-2.14 1.08-4.03 2.71-5.15C4.58 5.82 7.96 3 12 3s7.42 2.82 8.29 6.6A6.22 6.22 0 0 1 23 14.75M16.63 17c1.31 0 2.37-1.06 2.37-2.37 0-1.28-1-2.33-2.28-2.38l.03-.5a4.754 4.754 0 0 0-8.32-3.14c1.5.29 2.8 1.11 3.71 2.25L9.5 13.5c-.42-.73-1.21-1.25-2.12-1.25-1.32 0-2.38 1.06-2.38 2.38 0 1.27 1 2.3 2.25 2.37z"></path></svg></span> GCS (service account)</label><label for="install-backup-storage-__tabbed_1_4"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.05 4.24 6.56 18.05 2 18l5.09-8.76zm.7 1.09L22 19.76H6.74l9.3-1.66-4.87-5.79z"></path></svg></span> Microsoft Azure Blob Storage</label><label for="install-backup-storage-__tabbed_1_5">Alibaba Cloud Storage</label><label for="install-backup-storage-__tabbed_1_6"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 3h6v4H3zm12 7h6v4h-6zm0 7h6v4h-6zm-2-4H7v5h6v2H5V9h2v2h6z"></path></svg></span> Shared local filesystem</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -9883,9 +9916,9 @@ Node <a href="#usage-backup-priority">priority</a> affects the nodes that are se
 <div class="language-text no-copy highlight" id="features-point-in-time-recovery-__highlight_8"><pre><span></span><code>Cluster:
 ========
 rs1:
-  - rs1/rs101:27017 [S], Bkp Prio: [1.0], PITR Prio: [2.5]: pbm-agent [v2.17.0] OK
-  - rs1/rs102:27017 [P], Bkp Prio: [0.5], PITR Prio: [2.0]: pbm-agent [v2.17.0] OK
-  - rs1/rs103:27017 [S], Bkp Prio: [1.0], PITR Prio: [1.0]: pbm-agent [v2.17.0] OK
+  - rs1/rs101:27017 [S], Bkp Prio: [1.0], PITR Prio: [2.5]: pbm-agent [v2.17.1] OK
+  - rs1/rs102:27017 [P], Bkp Prio: [0.5], PITR Prio: [2.0]: pbm-agent [v2.17.1] OK
+  - rs1/rs103:27017 [S], Bkp Prio: [1.0], PITR Prio: [1.0]: pbm-agent [v2.17.1] OK
 </code></pre></div>
 </details>
 <p>PBM saves oplog slices from the node with the highest priority. If this node is not responding, it selects the next priority node. If there are several nodes with the same priority, one of them is randomly elected for saving oplog slices.</p>
@@ -11455,7 +11488,7 @@ Waiting for delete to be done .[done]
 <p class="admonition-title">Important</p>
 <p>Percona Backup for MongoDB (PBM) needs its own dedicated S3 bucket exclusively for backup-related files. Ensure that this <a href="#details-s3-storage-storage-bucket-creation">bucket is created</a> and managed solely by PBM.</p>
 </div>
-<p>This is the example for the basic configuration of AWS S3 storage in Percona Backup for MongoDB. You can find <a href="https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml">the configuration file template <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and uncomment the required fields.</p>
+<p>This is the example for the basic configuration of AWS S3 storage in Percona Backup for MongoDB. You can find <a href="https://github.com/percona/percona-backup-mongodb/blob/v2.17.1/packaging/conf/pbm-conf-reference.yml">the configuration file template <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and uncomment the required fields.</p>
 <div class="language-yaml highlight" id="details-s3-storage-__highlight_3"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3</span>
 <span class="w">  </span><span class="nt">s3</span><span class="p">:</span>
@@ -12108,7 +12141,7 @@ oci<span class="w"> </span>iam<span class="w"> </span>policy<span class="w"> </s
 <p class="admonition-title">Important</p>
 <p>Percona Backup for MongoDB (PBM) needs its own dedicated S3 bucket exclusively for backup-related files. Ensure that this <a href="#details-minio-bucket-creation">bucket is created</a> and managed solely by PBM.</p>
 </div>
-<p>This is the example for the basic configuration of MinIO and other S3-compatible storage services in Percona Backup for MongoDB. You can find <a href="https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml">the configuration file template <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and uncomment the required fields.</p>
+<p>This is the example for the basic configuration of MinIO and other S3-compatible storage services in Percona Backup for MongoDB. You can find <a href="https://github.com/percona/percona-backup-mongodb/blob/v2.17.1/packaging/conf/pbm-conf-reference.yml">the configuration file template <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and uncomment the required fields.</p>
 <div class="language-yaml highlight" id="details-minio-__highlight_4"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">minio</span>
 <span class="w">  </span><span class="nt">minio</span><span class="p">:</span>
@@ -12230,7 +12263,7 @@ oci<span class="w"> </span>iam<span class="w"> </span>policy<span class="w"> </s
 </ol>
 <p>After the bucket is created, apply the proper <a href="#details-storage-configuration-permissions-setup">permissions for PBM to use the bucket</a>.</p>
 <h2 aria-level="3" id="details-gcs-configuration-example">Configuration example<a class="headerlink" href="#details-gcs-configuration-example" title="Permanent link">¶</a></h2>
-<p>You can find <a href="https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml">the configuration file template <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and uncomment the required fields.</p>
+<p>You can find <a href="https://github.com/percona/percona-backup-mongodb/blob/v2.17.1/packaging/conf/pbm-conf-reference.yml">the configuration file template <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and uncomment the required fields.</p>
 <div class="language-yaml highlight" id="details-gcs-__highlight_3"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gcs</span>
 <span class="w"> </span><span class="nt">gcs</span><span class="p">:</span>
@@ -12385,7 +12418,7 @@ In this example, <code>chunkSize</code> is omitted, so PBM uses the 16 MiB defau
 <span class="w">    </span><span class="nt">credentials</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">workloadIdentity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
-PBM will then use the ADC credentials provided by the environment (rather than a static JSON private key). You can find <a href="https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml">the configuration file template <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and uncomment the required fields.<p></p>
+PBM will then use the ADC credentials provided by the environment (rather than a static JSON private key). You can find <a href="https://github.com/percona/percona-backup-mongodb/blob/v2.17.1/packaging/conf/pbm-conf-reference.yml">the configuration file template <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and uncomment the required fields.<p></p>
 </li>
 </ol>
 <h2 aria-level="3" id="details-workload-identity-auth-use-case-gce-virtual-machine-simplest-path">Use case: GCE Virtual Machine (simplest path)<a class="headerlink" href="#details-workload-identity-auth-use-case-gce-virtual-machine-simplest-path" title="Permanent link">¶</a></h2>
@@ -12515,7 +12548,7 @@ PBM will then use the ADC credentials provided by the environment (rather than a
 </div>
 <p>After the bucket is created, apply the proper <a href="#details-storage-configuration-permissions-setup">permissions for PBM to use the bucket</a>.</p>
 <h2 aria-level="3" id="details-azure-configuration-example">Configuration example<a class="headerlink" href="#details-azure-configuration-example" title="Permanent link">¶</a></h2>
-<p>You can find <a href="https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml">the configuration file template <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and uncomment the required fields.</p>
+<p>You can find <a href="https://github.com/percona/percona-backup-mongodb/blob/v2.17.1/packaging/conf/pbm-conf-reference.yml">the configuration file template <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and uncomment the required fields.</p>
 <div class="language-yaml highlight" id="details-azure-__highlight_7"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">azure</span>
 <span class="w">  </span><span class="nt">azure</span><span class="p">:</span>
@@ -12703,7 +12736,7 @@ PBM will then use the ADC credentials provided by the environment (rather than a
 <p>If you accidentally use a local directory instead of a remote mount, other nodes will not be able to access backup files. This will likely cause errors during restore operations, as <strong>pbm-agent</strong> processes on other replica set members cannot access backup archives stored on a local-only directory.</p>
 </div>
 <h3 aria-level="4" id="details-filesystem-storage-configuration-example">Configuration example<a class="headerlink" href="#details-filesystem-storage-configuration-example" title="Permanent link">¶</a></h3>
-<p>You can find <a href="https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml">the configuration file template <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and uncomment the required fields.</p>
+<p>You can find <a href="https://github.com/percona/percona-backup-mongodb/blob/v2.17.1/packaging/conf/pbm-conf-reference.yml">the configuration file template <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and uncomment the required fields.</p>
 <div class="language-yaml highlight" id="details-filesystem-storage-__highlight_1"><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">filesystem</span>
 <span class="w">  </span><span class="nt">filesystem</span><span class="p">:</span>
@@ -14528,7 +14561,7 @@ http://minio:9000/mybackups
 <h2 aria-level="3" id="reference-config-insert-the-whole-percona-backup-for-mongodb-config-from-a-yaml-file">Insert the whole Percona Backup for MongoDB config from a YAML file<a class="headerlink" href="#reference-config-insert-the-whole-percona-backup-for-mongodb-config-from-a-yaml-file" title="Permanent link">¶</a></h2>
 <p>If you are initializing a cluster or a non-sharded replica set for the first time, it is simplest to write the whole config as a YAML file and use the
 <code>pbm config --file</code> command to upload all the values in one command.</p>
-<p>You can use <a href="https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml">the configuration file template <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and uncomment the required fields. Or use it as a sample when writing your own one.</p>
+<p>You can use <a href="https://github.com/percona/percona-backup-mongodb/blob/v2.17.1/packaging/conf/pbm-conf-reference.yml">the configuration file template <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and uncomment the required fields. Or use it as a sample when writing your own one.</p>
 <p>A config file must have a remote backup storage configuration. Find the config file examples for every supported remote backup storage in the Storage section. For more information about available config file options, see <a href="#reference-configuration-options">Configuration file options</a>.</p>
 <p>Use the following command to upload the config file. For example, the config file name is <code>pbm_config.yaml</code>:</p>
 <div class="language-bash highlight" id="reference-config-__highlight_2"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span>pbm_config.yaml
@@ -15593,7 +15626,14 @@ restore:
 <p><em>Type</em>: boolean <br>
 <em>Required</em>: NO <br>
 <em>Default</em>: <code>false</code></p>
-<p>Output log messages in JSON format. If set to <code>false</code> or undefined, logs are written in the default text format.</p></body></html></section></section><section class='print-page md-section' id='section-9' heading-number='9'><h1>Administer PBM<a class='headerlink' href='#section-9' title='Permanent link'></a></h1><section class="print-page" id="manage-configure-remotely" heading-number="9.1"><html><head></head><body><h1 aria-level="2" id="manage-configure-remotely-percona-backup-for-mongodb-configuration-via-pipelines">Percona Backup for MongoDB configuration via pipelines<a class="headerlink" href="#manage-configure-remotely-percona-backup-for-mongodb-configuration-via-pipelines" title="Permanent link">¶</a></h1>
+<p>Output log messages in JSON format. If set to <code>false</code> or undefined, logs are written in the default text format.</p></body></html></section></section><section class="print-page" id="manage-overview" heading-number="9"><html><head></head><body><h1 id="manage-overview-overview">Overview<a class="headerlink" href="#manage-overview-overview" title="Permanent link">¶</a></h1>
+<p>Need to fine-tune PBM to effectively manage your day-to-day operations? This section is the right place to be. Find what you can do with PBM in the followng topics:</p>
+<ul>
+<li><a href="#manage-configure-remotely">Configure PBM via pipelines</a></li>
+<li><a href="#manage-automate-s3-access">Automate access to S3 buckets for PBM</a></li>
+<li><a href="#manage-upgrading">Upgrade PBM</a></li>
+<li><a href="#manage-uninstalling">Remove PBM</a></li>
+</ul></body></html></section><section class="print-page" id="manage-configure-remotely" heading-number="9.1"><html><head></head><body><h1 aria-level="2" id="manage-configure-remotely-percona-backup-for-mongodb-configuration-via-pipelines">Percona Backup for MongoDB configuration via pipelines<a class="headerlink" href="#manage-configure-remotely-percona-backup-for-mongodb-configuration-via-pipelines" title="Permanent link">¶</a></h1>
 <div class="admonition admonition">
 <p class="admonition-title">Version added: 2.0.1</p>
 </div>
@@ -16005,7 +16045,7 @@ ExecStart=/usr/bin/pbm-agent -f /etc/pbm-agent.yaml
 <li>Add a new <code>mongod</code> node to a replica set </li>
 <li>
 <p><a href="#install-initial-setup">Set up and start</a> <code>pbm-agent</code> on a new node. </p>
-<p>Before doing so,  you may see the following error in <code>pbm status</code> output on your running replica set: <code>rs202:30202 [S]: pbm-agent [v2.17.0] FAILED status: ERROR with lost agent, last heartbeat: 1748531485</code>. This is expected behavior.</p>
+<p>Before doing so,  you may see the following error in <code>pbm status</code> output on your running replica set: <code>rs202:30202 [S]: pbm-agent [v2.17.1] FAILED status: ERROR with lost agent, last heartbeat: 1748531485</code>. This is expected behavior.</p>
 </li>
 <li>
 <p>Adjust PBM configuration for <a href="#usage-backup-priority">node priorities for backups</a>, <a href="#features-point-in-time-recovery-adjust-node-priority-for-oplog-slices">oplog slices</a> or <a href="#usage-restore-physical-define-a-mongod-binary-location">define custom paths to mongod binaries</a> to include the new node.</p>
@@ -16019,7 +16059,7 @@ ExecStart=/usr/bin/pbm-agent -f /etc/pbm-agent.yaml
 <div class="language-bash highlight" id="manage-change-nodes-__highlight_1"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>pbm-agent
 </code></pre></div>
 <p>You may see the error like the following in the <code>pbm status</code> output on the remaining nodes:
-<code>- rs202:30202 [S]: pbm-agent [v2.17.0] FAILED status: &gt; ERROR with lost agent, last heartbeat: 1748531485</code>. This is expected behavior.</p>
+<code>- rs202:30202 [S]: pbm-agent [v2.17.1] FAILED status: &gt; ERROR with lost agent, last heartbeat: 1748531485</code>. This is expected behavior.</p>
 </li>
 <li>
 <p>Remove the replica set member</p>
@@ -16271,7 +16311,131 @@ percona-backup-mongodb.x86_64    1.5.0-1.el7          pbm-release-x86_64
 </code></pre></div>
 <p><strong>In a sharded cluster</strong>, run this same command on <strong>each shard’s primary</strong> as well as on the <strong>config server replica set</strong> — dropping the user in one place doesn’t remove it from the others.</p>
 </li>
-</ol></body></html></section></section><section class='print-page md-section' id='section-10' heading-number='10'><h1>Compatibility with MongoDB<a class='headerlink' href='#section-10' title='Permanent link'></a></h1><section class="print-page" id="features-comparison" heading-number="10.1"><html><head></head><body><h1 aria-level="2" id="features-comparison-comparison-with-mongodb">Comparison with MongoDB<a class="headerlink" href="#features-comparison-comparison-with-mongodb" title="Permanent link">¶</a></h1>
+</ol></body></html></section><section class="print-page" id="details-versions" heading-number="10"><html><head></head><body><h1 id="details-versions-supported-mongodb-versions">Supported MongoDB versions<a class="headerlink" href="#details-versions-supported-mongodb-versions" title="Permanent link">¶</a></h1>
+<p>Percona Backup for MongoDB is compatible with:</p>
+<ul>
+<li>MongoDB Community / Enterprise Edition with <a href="https://docs.mongodb.com/manual/replication/">MongoDB Replication <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> enabled. Percona Backup for MongoDB supports only <em>logical backups</em>.</li>
+<li>Percona Server for MongoDB for all <a href="#features-backup-types">supported backup types</a>. For logical backups, make sure <a href="https://docs.mongodb.com/manual/replication/">MongoDB Replication <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> is enabled. For physical and incremental backups, make sure WiredTiger is set as the storage engine.</li>
+</ul>
+<p>Refer to the compatibility matrices below to check which MongoDB versions your current PBM release supports for backups and restores. </p>
+<div class="admonition note">
+<p>End-of-life MongoDB versions may work with PBM, but they are not tested for compatibility. Consider upgrading to the newer MongoDB or Percona Server for MongoDB version. </p>
+</div>
+<h2 id="details-versions-percona-server-for-mongodb-compatibility-matrix">Percona Server for MongoDB compatibility matrix<a class="headerlink" href="#details-versions-percona-server-for-mongodb-compatibility-matrix" title="Permanent link">¶</a></h2>
+<p>The following table lists the Percona Server for MongoDB versions supported for each backup type.</p>
+<p>Each entry indicates the PBM version that introduces changes in the supported Percona Server for MongoDB versions.</p>
+<p>The Restore compatibility column indicates if you can restore from the backup made with the previous version of PBM.</p>
+<table>
+<thead>
+<tr>
+<th>PBM version</th>
+<th>Logical</th>
+<th>Physical</th>
+<th>Incremental physical</th>
+<th>Restore backward compatibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2.11.0 - 2.17.1</strong></td>
+<td><a href="https://docs.percona.com/percona-server-for-mongodb/7.0/">7.0.x</a>, <a href="https://docs.percona.com/percona-server-for-mongodb/8.0/">8.0.x</a></td>
+<td><a href="https://docs.percona.com/percona-server-for-mongodb/7.0/">7.0.x</a>, <a href="https://docs.percona.com/percona-server-for-mongodb/8.0/">8.0.x</a></td>
+<td><a href="https://docs.percona.com/percona-server-for-mongodb/7.0/">7.0.x</a>, <a href="https://docs.percona.com/percona-server-for-mongodb/8.0/">8.0.x</a></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>2.8.0 - 2.10.0</strong></td>
+<td><a href="https://docs.percona.com/percona-server-for-mongodb/6.0/">6.0.x</a>, <a href="https://docs.percona.com/percona-server-for-mongodb/7.0/">7.0.x</a>, <a href="https://docs.percona.com/percona-server-for-mongodb/8.0/">8.0.x</a></td>
+<td><a href="https://docs.percona.com/percona-server-for-mongodb/6.0/">6.0.x</a>, <a href="https://docs.percona.com/percona-server-for-mongodb/7.0/">7.0.x</a>, <a href="https://docs.percona.com/percona-server-for-mongodb/8.0/">8.0.x</a></td>
+<td><a href="https://docs.percona.com/percona-server-for-mongodb/6.0/">6.0.x</a>, <a href="https://docs.percona.com/percona-server-for-mongodb/7.0/">7.0.x</a>, <a href="https://docs.percona.com/percona-server-for-mongodb/8.0/">8.0.x</a></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>2.6.0 - 2.7.0</strong></td>
+<td><a href="https://docs.percona.com/percona-server-for-mongodb/5.0/">5.0.x</a>, <a href="https://docs.percona.com/percona-server-for-mongodb/6.0/">6.0.x</a>, <a href="https://docs.percona.com/percona-server-for-mongodb/7.0/">7.0.x</a></td>
+<td><a href="https://docs.percona.com/percona-server-for-mongodb/5.0/">5.0.x</a>, <a href="https://docs.percona.com/percona-server-for-mongodb/6.0/">6.0.x</a>, <a href="https://docs.percona.com/percona-server-for-mongodb/7.0/">7.0.x</a></td>
+<td><a href="https://docs.percona.com/percona-server-for-mongodb/5.0/release_notes/5.0.14-12.html">5.0.14-12</a>, <a href="https://docs.percona.com/percona-server-for-mongodb/6.0/release_notes/6.0.3-2.html">6.0.3-2</a> and higher, <a href="https://docs.percona.com/percona-server-for-mongodb/7.0/">7.0.x</a></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>2.2.0 - 2.5.0</strong></td>
+<td><a href="https://docs.percona.com/percona-server-for-mongodb/4.4/">4.4.x</a> and higher</td>
+<td><a href="https://docs.percona.com/percona-server-for-mongodb/4.4/release_notes/4.4.6-8.html">4.4.6-8</a> and higher, 5.0.x, 6.0.x</td>
+<td><a href="https://docs.percona.com/percona-server-for-mongodb/4.4/release_notes/4.4.18-18.html">4.4.18-18</a>, <a href="https://docs.percona.com/percona-server-for-mongodb/5.0/release_notes/5.0.14-12.html">5.0.14-12</a>, <a href="https://docs.percona.com/percona-server-for-mongodb/6.0/release_notes/6.0.3-2.html">6.0.3-2</a> and higher</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>2.1.0</strong></td>
+<td>4.4.x and higher</td>
+<td><a href="https://docs.percona.com/percona-server-for-mongodb/4.4/release_notes/4.4.6-8.html">4.4.6-8</a>, <a href="https://docs.percona.com/percona-server-for-mongodb/5.0/">5.0.x</a>, <a href="https://docs.percona.com/percona-server-for-mongodb/6.0/">6.0.x</a></td>
+<td><a href="https://docs.percona.com/percona-server-for-mongodb/4.2/release_notes/4.2.24-24.html">4.2.24-24</a>, <a href="https://docs.percona.com/percona-server-for-mongodb/4.4/release_notes/4.4.18-18.html">4.4.18-18</a>, <a href="https://docs.percona.com/percona-server-for-mongodb/5.0/release_notes/5.0.14-12.html">5.0.14-12</a>, <a href="https://docs.percona.com/percona-server-for-mongodb/6.0/release_notes/6.0.3-2.html">6.0.3-2</a> and higher</td>
+<td>No. A fresh backup is required</td>
+</tr>
+<tr>
+<td><strong>1.7.0</strong></td>
+<td>4.2 and higher</td>
+<td>tech preview: <a href="https://docs.percona.com/percona-server-for-mongodb/4.2/release_notes/4.2.15-16.html">4.2.15-16</a>, <a href="https://docs.percona.com/percona-server-for-mongodb/4.4/release_notes/4.4.6-8.html">4.4.6-8</a>, 5.0 and higher</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>1.6.1</strong></td>
+<td>3.6 and higher</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>N/A</td>
+</tr>
+</tbody>
+</table>
+<h2 id="details-versions-mongodb-community-enterprise-edition-compatibility-matrix">MongoDB Community / Enterprise Edition compatibility matrix<a class="headerlink" href="#details-versions-mongodb-community-enterprise-edition-compatibility-matrix" title="Permanent link">¶</a></h2>
+<p>This table lists the supported MongoDB Community and Enterprise Edition versions for logical backups. Each entry indicates the new PBM version that introduces changes in the supported MongoDB versions. </p>
+<p>The Restore compatibility column indicates if you can restore from the backup made with the previous version of PBM.</p>
+<table>
+<thead>
+<tr>
+<th>PBM version</th>
+<th>Logical backups</th>
+<th>Restore backward compatibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2.11.0 - 2.17.1</strong></td>
+<td>7.0.x and higher</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>2.8.0 - 2.10.0</strong></td>
+<td>6.0.x and higher</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>2.6.0 - 2.7.0</strong></td>
+<td>5.0.x and higher</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>2.2.0 - 2.5.0</strong></td>
+<td>4.4.x and higher</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>2.1.0</strong></td>
+<td>4.4.x and higher</td>
+<td>No. A fresh backup is required</td>
+</tr>
+<tr>
+<td><strong>1.7.0</strong></td>
+<td>4.2 and higher</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>1.6.1</strong></td>
+<td>3.6 and higher</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></body></html></section><section class="print-page" id="features-comparison" heading-number="10.1"><html><head></head><body><h1 aria-level="2" id="features-comparison-comparison-with-mongodb">Comparison with MongoDB<a class="headerlink" href="#features-comparison-comparison-with-mongodb" title="Permanent link">¶</a></h1>
 <p>Percona Backup for MongoDB is a fully supported community backup solution that can perform cluster-wide consistent backups in MongoDB. The following table compares Percona Backup for MongoDB with the MongoDB backup solutions:</p>
 <table>
 <thead>
@@ -16367,7 +16531,7 @@ percona-backup-mongodb.x86_64    1.5.0-1.el7          pbm-release-x86_64
 <div class="admonition admonition">
 <p class="admonition-title">See also</p>
 <p>MongoDB Documentation: <a href="https://docs.mongodb.com/manual/tutorial/convert-standalone-to-replica-set/">Convert a Standalone to a Replica Set</a></p>
-</div></body></html></section></section><section class='print-page md-section' id='section-11' heading-number='11'><h1>Troubleshooting & FAQ<a class='headerlink' href='#section-11' title='Permanent link'></a></h1><section class="print-page" id="troubleshoot-index" heading-number="11.1"><html><head></head><body><h1 aria-level="2" id="troubleshoot-index-overview">Overview<a class="headerlink" href="#troubleshoot-index-overview" title="Permanent link">¶</a></h1>
+</div></body></html></section><section class='print-page md-section' id='section-11' heading-number='11'><h1>Troubleshooting & FAQ<a class='headerlink' href='#section-11' title='Permanent link'></a></h1><section class="print-page" id="troubleshoot-index" heading-number="11.1"><html><head></head><body><h1 aria-level="2" id="troubleshoot-index-overview">Overview<a class="headerlink" href="#troubleshoot-index-overview" title="Permanent link">¶</a></h1>
 <p>If you encounter issues when working with Percona Backup for MongoDB, consult the topics in this section:</p>
 <ul>
 <li><a href="#troubleshoot-troubleshooting">Diagnose PBM</a></li>
@@ -16746,7 +16910,24 @@ requiring manual intervention.</p>
 <li>If you’ve set the <a href="https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-net.bindIp"><code>bindIP</code> <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> configuration parameter for your <code>mongod</code> or <code>mongos</code> processes, ensure that the <code>localhost</code> value is included in the list of allowed IP addresses. The <code>pbm-agent</code> process connects to its local MongoDB node using a standalone type of connection. </li>
 <li>Make sure the MongoDB connection URI string for pbm-agents includes <code>localhost</code> as part of the host information. </li>
 <li>In the MongoDB connection URI string for the PBM CLI, exclude the <code>authSource</code> parameter as it otherwise enforces authorization.</li>
-</ol></body></html></section></section><section class='print-page md-section' id='section-12' heading-number='12'><h1>PBM internals<a class='headerlink' href='#section-12' title='Permanent link'></a></h1><section class="print-page" id="details-pbm-agent" heading-number="12.1"><html><head></head><body><h1 aria-level="2" id="details-pbm-agent-pbm-agent">pbm-agent<a class="headerlink" href="#details-pbm-agent-pbm-agent" title="Permanent link">¶</a></h1>
+</ol></body></html></section></section><section class="print-page" id="details-architecture" heading-number="12"><html><head></head><body><h1 id="details-architecture-architecture">Architecture<a class="headerlink" href="#details-architecture-architecture" title="Permanent link">¶</a></h1>
+<p>Percona Backup for MongoDB consists of the following components:</p>
+<ul>
+<li>
+<p><a href="#reference-glossary-pbm-agent"><code>pbm-agent</code></a> is a process running on <strong>every</strong> <code>mongod</code> node that is not an arbiter node within the cluster or within a replica set that performs backup and restore operations.</p>
+</li>
+<li>
+<p><a href="#reference-glossary-pbm-cli"><code>pbm</code> CLI</a> is a command-line utility that instructs <code>pbm-agents</code> to perform an operation.</p>
+</li>
+<li>
+<p><a href="#reference-glossary-pbm-control-collections">PBM Control collections</a> are special collections in MongoDB that store the configuration data and backup states. Both <code>pbm</code> CLI and <code>pbm-agent</code> use PBM Control collections to check backup status in MongoDB and communicate with each other.</p>
+</li>
+<li>
+<p>Remote backup storage is where Percona Backup for MongoDB saves backups. It can be either <a href="#reference-glossary-s3-compatible-storage">an S3 compatible storage</a> or a filesystem-type storage.</p>
+</li>
+</ul>
+<p>The following diagram illustrates how Percona Backup for MongoDB components communicate with MongoDB.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="_images/pbm-architecture.png" data-desc-position="bottom"><img align="center" alt="image" src="_images/pbm-architecture.png"></a></p></body></html></section><section class="print-page" id="details-pbm-agent" heading-number="12.1"><html><head></head><body><h1 aria-level="2" id="details-pbm-agent-pbm-agent">pbm-agent<a class="headerlink" href="#details-pbm-agent-pbm-agent" title="Permanent link">¶</a></h1>
 <p>A <code>pbm-agent</code> is a process that runs backup, restore, delete, and other operations available with Percona Backup for MongoDB.</p>
 <p>A <code>pbm-agent</code> instance must run for <strong>every</strong> <code>mongod</code> instance that is not an arbiter node. This includes replica set nodes that are currently secondaries and config server replica set nodes in a sharded cluster.</p>
 <p>An operation is triggered when the <a href="#reference-glossary-pbm-cli"><code>pbm</code> CLI</a> makes an update to the <a href="#reference-glossary-pbm-control-collections">PBM Control collection</a>. All <code>pbm-agents</code> monitor changes to the PBM control collections, but only one <code>pbm-agent</code> in each replica set will be elected to execute an operation. The elections are done by a random choice among secondary nodes. If no secondary nodes respond, then the <code>pbm-agent</code> on the primary node is elected for an operation.</p>
@@ -17054,7 +17235,82 @@ This role is scoped to the <code>admin</code> database only. It does not grant r
 <div class="admonition note">
 <p class="admonition-title">Compliance note</p>
 <p>This is the most privileged role in the set. It is intentionally custom and narrowly justified by gaps in MongoDB’s built-in role model. This role is assigned to a dedicated service account (<code>pbmuser</code>) used exclusively by the PBM agent process — not by any human operator or application.</p>
-</div></body></html></section></section><section class='print-page md-section' id='section-13' heading-number='13'><h1>Release notes<a class='headerlink' href='#section-13' title='Permanent link'></a></h1><section class='print-page md-section' id='section-13-1' heading-number='13.1'><h1 aria-level="2">PBM 2.x<a class='headerlink' href='#section-13-1' title='Permanent link'></a></h1><section class="print-page" id="release-notes-2.17.0" heading-number="13.1.1"><html><head></head><body><h1 aria-level="3" id="release-notes-2.17.0-percona-backup-for-mongodb-2170-2026-10-14">Percona Backup for MongoDB 2.17.0 (2026-10-14)<a class="headerlink" href="#release-notes-2.17.0-percona-backup-for-mongodb-2170-2026-10-14" title="Permanent link">¶</a></h1>
+</div></body></html></section><section class="print-page" id="release-notes" heading-number="13"><html><head></head><body><h1 id="release-notes-percona-backup-for-mongodb-release-notes">Percona Backup for MongoDB release notes<a class="headerlink" href="#release-notes-percona-backup-for-mongodb-release-notes" title="Permanent link">¶</a></h1>
+<ul>
+<li><a href="#release-notes-2.17.1">Percona Backup for MongoDB 2.17.1</a></li>
+<li><a href="#release-notes-2.17.0">Percona Backup for MongoDB 2.17.0</a></li>
+<li><a href="#release-notes-2.16.0">Percona Backup for MongoDB 2.16.0</a></li>
+<li><a href="#release-notes-2.15.0">Percona Backup for MongoDB 2.15.0</a></li>
+<li><a href="#release-notes-2.14.0">Percona Backup for MongoDB 2.14.0</a></li>
+<li><a href="#release-notes-2.13.0">Percona Backup for MongoDB 2.13.0</a></li>
+<li><a href="#release-notes-2.12.0">Percona Backup for MongoDB 2.12.0</a></li>
+<li><a href="#release-notes-2.11.0">Percona Backup for MongoDB 2.11.0</a></li>
+<li><a href="#release-notes-2.10.0">Percona Backup for MongoDB 2.10.0</a></li>
+<li><a href="#release-notes-2.9.1">Percona Backup for MongoDB 2.9.1</a></li>
+<li><a href="#release-notes-2.9.0">Percona Backup for MongoDB 2.9.0</a></li>
+<li><a href="#release-notes-2.8.0">Percona Backup for MongoDB 2.8.0</a></li>
+<li><a href="#release-notes-2.7.0">Percona Backup for MongoDB 2.7.0</a></li>
+<li><a href="#release-notes-2.6.0">Percona Backup for MongoDB 2.6.0</a></li>
+<li><a href="#release-notes-2.5.0">Percona Backup for MongoDB 2.5.0</a></li>
+<li><a href="#release-notes-2.4.1">Percona Backup for MongoDB 2.4.1</a></li>
+<li><a href="#release-notes-2.4.0">Percona Backup for MongoDB 2.4.0</a></li>
+<li><a href="#release-notes-2.3.1">Percona Backup for MongoDB 2.3.1</a></li>
+<li><a href="#release-notes-2.3.0">Percona Backup for MongoDB 2.3.0</a></li>
+<li><a href="#release-notes-2.2.1">Percona Backup for MongoDB 2.2.1</a></li>
+<li><a href="#release-notes-2.2.0">Percona Backup for MongoDB 2.2.0</a></li>
+<li><a href="#release-notes-2.1.0">Percona Backup for MongoDB 2.1.0</a></li>
+<li><a href="#release-notes-2.0.5">Percona Backup for MongoDB 2.0.5</a></li>
+<li><a href="#release-notes-2.0.4">Percona Backup for MongoDB 2.0.4</a></li>
+<li><a href="#release-notes-2.0.3">Percona Backup for MongoDB 2.0.3</a></li>
+<li><a href="#release-notes-2.0.2">Percona Backup for MongoDB 2.0.2</a></li>
+<li><a href="#release-notes-2.0.1">Percona Backup for MongoDB 2.0.1</a></li>
+<li><a href="#release-notes-2.0.0">Percona Backup for MongoDB 2.0.0</a></li>
+<li><a href="#release-notes-1.8.1">Percona Backup for MongoDB 1.8.1</a></li>
+<li><a href="#release-notes-1.8.0">Percona Backup for MongoDB 1.8.0</a></li>
+<li><a href="#release-notes-1.7.0">Percona Backup for MongoDB 1.7.0</a></li>
+<li><a href="#release-notes-1.6.1">Percona Backup for MongoDB 1.6.1</a></li>
+<li><a href="#release-notes-1.6.0">Percona Backup for MongoDB 1.6.0</a></li>
+<li><a href="#release-notes-1.5.0">Percona Backup for MongoDB 1.5.0</a></li>
+<li><a href="#release-notes-1.4.1">Percona Backup for MongoDB 1.4.1</a></li>
+<li><a href="#release-notes-1.4.0">Percona Backup for MongoDB 1.4.0</a></li>
+<li><a href="#release-notes-1.3.4">Percona Backup for MongoDB 1.3.4</a></li>
+<li><a href="#release-notes-1.3.3">Percona Backup for MongoDB 1.3.3</a></li>
+<li><a href="#release-notes-1.3.2">Percona Backup for MongoDB 1.3.2</a></li>
+<li><a href="#release-notes-1.3.1">Percona Backup for MongoDB 1.3.1</a></li>
+<li><a href="#release-notes-1.3.0">Percona Backup for MongoDB 1.3.0</a></li>
+<li><a href="#release-notes-1.2.1">Percona Backup for MongoDB 1.2.1</a></li>
+<li><a href="#release-notes-1.2.0">Percona Backup for MongoDB 1.2.0</a></li>
+<li><a href="#release-notes-1.1.3">Percona Backup for MongoDB 1.1.3</a></li>
+<li><a href="#release-notes-1.1.1">Percona Backup for MongoDB 1.1.1</a></li>
+<li><a href="#release-notes-1.1.0">Percona Backup for MongoDB 1.1.0</a></li>
+<li><a href="#release-notes-1.0.0">Percona Backup for MongoDB 1.0.0</a></li>
+<li><a href="#release-notes-0.5.0">Percona Backup for MongoDB 0.5.0</a></li>
+</ul></body></html></section><section class='print-page md-section' id='section-13-1' heading-number='13.1'><h1 aria-level="2">PBM 2.x<a class='headerlink' href='#section-13-1' title='Permanent link'></a></h1><section class="print-page" id="release-notes-2.17.1" heading-number="13.1.1"><html><head></head><body><h1 aria-level="3" id="release-notes-2.17.1-percona-backup-for-mongodb-2171-2026-12-10">Percona Backup for MongoDB 2.17.1 (2026-12-10)<a class="headerlink" href="#release-notes-2.17.1-percona-backup-for-mongodb-2171-2026-12-10" title="Permanent link">¶</a></h1>
+<p><a class="md-button" href="#installation">Installation</a></p>
+<p>Percona Backup for MongoDB (PBM) is a distributed, low-impact solution for creating consistent backups of MongoDB sharded clusters and replica sets, and restoring them to a specific point in time.</p>
+<p>PBM 2.17.1 updates dependencies to address security issues identified in PBM’s packaged binaries.</p>
+<h2 aria-level="4" id="release-notes-2.17.1-changelog">Changelog<a class="headerlink" href="#release-notes-2.17.1-changelog" title="Permanent link">¶</a></h2>
+<h3 aria-level="5" id="release-notes-2.17.1-improvement">Improvement<a class="headerlink" href="#release-notes-2.17.1-improvement" title="Permanent link">¶</a></h3>
+<ul>
+<li><a href="https://perconadev.atlassian.net/browse/PBM-1902">PBM-1902</a>: Red Hat certification scans (claircore) no longer fail on the SBOMs shipped with PBM packages, tarballs, and Docker images. The SBOMs now include a dependencies entry for the root component. This field is optional in CycloneDX 1.6, and the rest of the SBOM content is unchanged.</li>
+</ul>
+<h3 aria-level="5" id="release-notes-2.17.1-security-fixes">Security fixes<a class="headerlink" href="#release-notes-2.17.1-security-fixes" title="Permanent link">¶</a></h3>
+<ul>
+<li>
+<p><a href="https://perconadev.atlassian.net/browse/PBM-1901">PBM-1901</a>: Updated PBM dependencies and the Go toolchain to address the following vulnerabilities:</p>
+<ul>
+<li>
+<p><a href="https://github.com/advisories/GHSA-mgcc-cww5-fp2q" target="_blank">CVE-2026-116587 <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>: Updated <code>github.com/go-jose/go-jose/v4</code> to 4.1.6. Crafted RSA parameters in JSON Web Keys (JWKs) can cause excessive CPU consumption during parsing.</p>
+</li>
+<li>
+<p><a href="https://www.cve.org/CVERecord?id=CVE-2026-78661" target="_blank">CVE-2026-78661 <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>: Updated <code>golang.org/x/net</code> to 0.62.0. Crafted HTML input can cause excessive resource consumption during parsing.</p>
+</li>
+<li>
+<p><a href="https://www.cve.org/CVERecord?id=CVE-2026-111943" target="_blank">CVE-2026-111943 <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>: Updated the Go toolchain. Go’s <code>crypto/x509</code> package rejects specified untrusted intermediate certificates during certificate verification.</p>
+</li>
+</ul>
+</li>
+</ul></body></html></section><section class="print-page" id="release-notes-2.17.0" heading-number="13.1.2"><html><head></head><body><h1 aria-level="3" id="release-notes-2.17.0-percona-backup-for-mongodb-2170-2026-10-14">Percona Backup for MongoDB 2.17.0 (2026-10-14)<a class="headerlink" href="#release-notes-2.17.0-percona-backup-for-mongodb-2170-2026-10-14" title="Permanent link">¶</a></h1>
 <p><a class="md-button" href="#installation">Installation</a></p>
 <p>Percona Backup for MongoDB (PBM) is a distributed, low-impact solution for creating consistent backups of MongoDB sharded clusters and replica sets, and restoring them to a specific point in time.</p>
 <p>PBM 2.17.0 improves physical point-in-time recovery (PITR) and restores of time series collections. It also helps you identify why an incremental backup failed and delete backups left in an unfinished state.</p>
@@ -17107,10 +17363,7 @@ This role is scoped to the <code>admin</code> database only. It does not grant r
 <li>
 <p><a href="https://perconadev.atlassian.net/browse/PBM-1817">PBM-1817</a>: Corrected physical PITR to apply index creation and deletion commands from the oplog, as well as index changes made with <code>collMod</code>.</p>
 </li>
-<li>
-<p><a href="https://perconadev.atlassian.net/browse/PBM-1817">PBM-1817</a>: Corrected physical PITR to apply index creation and deletion commands from the oplog, as well as index changes made with <code>collMod</code>.</p>
-</li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.16.0" heading-number="13.1.2"><html><head></head><body><h1 aria-level="3" id="release-notes-2.16.0-percona-backup-for-mongodb-2160-2026-09-24">Percona Backup for MongoDB 2.16.0 (2026-09-24)<a class="headerlink" href="#release-notes-2.16.0-percona-backup-for-mongodb-2160-2026-09-24" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.16.0" heading-number="13.1.3"><html><head></head><body><h1 aria-level="3" id="release-notes-2.16.0-percona-backup-for-mongodb-2160-2026-09-24">Percona Backup for MongoDB 2.16.0 (2026-09-24)<a class="headerlink" href="#release-notes-2.16.0-percona-backup-for-mongodb-2160-2026-09-24" title="Permanent link">¶</a></h1>
 <p><a class="md-button" href="#installation">Installation</a></p>
 <p>Percona Backup for MongoDB (PBM) is a distributed, low-impact solution for creating consistent backups of MongoDB sharded clusters and replica sets, and restoring them to a specific point in time.</p>
 <p>PBM 2.16.0 introduces lifecycle policies for managing backup retention and experimental parallel uploads to Google Cloud Storage (GCS). Moreover, it extends platform support to Debian 13 (x64 and ARM64) and Red Hat Enterprise Linux 10, and compatibility to MongoDB Community and Percona Server for MongoDB 8.3.</p>
@@ -17282,7 +17535,7 @@ This role is scoped to the <code>admin</code> database only. It does not grant r
 <li>
 <p><a href="https://perconadev.atlassian.net/browse/PBM-1799">PBM-1799</a>: Fixed logical restores from GCS when backup files were split and <code>storage.gcs.prefix</code> was configured.</p>
 </li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.15.0" heading-number="13.1.3"><html><head></head><body><h1 aria-level="3" id="release-notes-2.15.0-percona-backup-for-mongodb-2150-2026-06-17">Percona Backup for MongoDB 2.15.0 (2026-06-17)<a class="headerlink" href="#release-notes-2.15.0-percona-backup-for-mongodb-2150-2026-06-17" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.15.0" heading-number="13.1.4"><html><head></head><body><h1 aria-level="3" id="release-notes-2.15.0-percona-backup-for-mongodb-2150-2026-06-17">Percona Backup for MongoDB 2.15.0 (2026-06-17)<a class="headerlink" href="#release-notes-2.15.0-percona-backup-for-mongodb-2150-2026-06-17" title="Permanent link">¶</a></h1>
 <p><a class="md-button" href="#installation">Installation</a></p>
 <p>Percona Backup for MongoDB (PBM) is a distributed, low-impact solution for creating consistent backups of MongoDB sharded clusters and replica sets, and restoring them to a specific point in time.</p>
 <h2 aria-level="4" id="release-notes-2.15.0-release-highlights">Release highlights<a class="headerlink" href="#release-notes-2.15.0-release-highlights" title="Permanent link">¶</a></h2>
@@ -17345,7 +17598,7 @@ This role is scoped to the <code>admin</code> database only. It does not grant r
 <h3 aria-level="5" id="release-notes-2.15.0-fixed-bugs">Fixed bugs<a class="headerlink" href="#release-notes-2.15.0-fixed-bugs" title="Permanent link">¶</a></h3>
 <ul>
 <li><a href="https://perconadev.atlassian.net/browse/PBM-1687">PBM-1687</a>: Fixed an issue where point-in-time recovery (PITR) was blocked when two backup commands were executed simultaneously.</li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.14.0" heading-number="13.1.4"><html><head></head><body><h1 aria-level="3" id="release-notes-2.14.0-percona-backup-for-mongodb-2140-2026-04-29">Percona Backup for MongoDB 2.14.0 (2026-04-29)<a class="headerlink" href="#release-notes-2.14.0-percona-backup-for-mongodb-2140-2026-04-29" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.14.0" heading-number="13.1.5"><html><head></head><body><h1 aria-level="3" id="release-notes-2.14.0-percona-backup-for-mongodb-2140-2026-04-29">Percona Backup for MongoDB 2.14.0 (2026-04-29)<a class="headerlink" href="#release-notes-2.14.0-percona-backup-for-mongodb-2140-2026-04-29" title="Permanent link">¶</a></h1>
 <p><a class="md-button" href="#installation">Installation</a></p>
 <p>Percona Backup for MongoDB (PBM) is a distributed, low-impact solution for creating consistent backups of MongoDB sharded clusters and replica sets, and restoring them to a specific point in time.</p>
 <h2 aria-level="4" id="release-notes-2.14.0-release-highlights">Release highlights<a class="headerlink" href="#release-notes-2.14.0-release-highlights" title="Permanent link">¶</a></h2>
@@ -17437,7 +17690,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <li>
 <p><a href="https://perconadev.atlassian.net/browse/PBM-1683">PBM-1683</a>: Fixed an issue where <code>pbm describe-backup</code> reported an incorrect, inflated value for <code>size_uncompressed_h</code> on non-base incremental backups. This field now accurately reflects the uncompressed size of the incremental data rather than cumulative or bloated values.</p>
 </li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.13.0" heading-number="13.1.5"><html><head></head><body><h1 aria-level="3" id="release-notes-2.13.0-percona-backup-for-mongodb-2130-2026-03-03">Percona Backup for MongoDB 2.13.0 (2026-03-03)<a class="headerlink" href="#release-notes-2.13.0-percona-backup-for-mongodb-2130-2026-03-03" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.13.0" heading-number="13.1.6"><html><head></head><body><h1 aria-level="3" id="release-notes-2.13.0-percona-backup-for-mongodb-2130-2026-03-03">Percona Backup for MongoDB 2.13.0 (2026-03-03)<a class="headerlink" href="#release-notes-2.13.0-percona-backup-for-mongodb-2130-2026-03-03" title="Permanent link">¶</a></h1>
 <p><a class="md-button" href="#installation">Installation</a></p>
 <p>Percona Backup for MongoDB (PBM) is a distributed, low-impact solution for creating consistent backups of MongoDB sharded clusters and replica sets, and restoring them to a specific point in time.</p>
 <h2 aria-level="4" id="release-notes-2.13.0-release-highlights">Release Highlights<a class="headerlink" href="#release-notes-2.13.0-release-highlights" title="Permanent link">¶</a></h2>
@@ -17514,7 +17767,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <li>
 <p><a href="https://perconadev.atlassian.net/browse/PBM-1691">PBM-1691</a>: Resolved an issue where the PBM CLI exposed SSE credentials in JSON output.</p>
 </li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.12.0" heading-number="13.1.6"><html><head></head><body><h1 aria-level="3" id="release-notes-2.12.0-percona-backup-for-mongodb-2120-2025-11-04">Percona Backup for MongoDB 2.12.0 (2025-11-04)<a class="headerlink" href="#release-notes-2.12.0-percona-backup-for-mongodb-2120-2025-11-04" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.12.0" heading-number="13.1.7"><html><head></head><body><h1 aria-level="3" id="release-notes-2.12.0-percona-backup-for-mongodb-2120-2025-11-04">Percona Backup for MongoDB 2.12.0 (2025-11-04)<a class="headerlink" href="#release-notes-2.12.0-percona-backup-for-mongodb-2120-2025-11-04" title="Permanent link">¶</a></h1>
 <p><a class="md-button" href="#installation">Installation</a></p>
 <p>Percona Backup for MongoDB is a distributed, low-impact solution for creating consistent backups of MongoDB sharded clusters and replica sets, and for restoring those backups to a specific point in time.</p>
 <h2 aria-level="4" id="release-notes-2.12.0-release-highlights">Release Highlights<a class="headerlink" href="#release-notes-2.12.0-release-highlights" title="Permanent link">¶</a></h2>
@@ -17594,7 +17847,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <li>
 <p><a href="https://perconadev.atlassian.net/browse/PBM-1627">PBM-1627</a> - GCS storage retry configurations now correctly interpret time units (e.g., ’60s’) and include a new <code>ChunkRetryDeadline</code> setting to manage upload timeouts.</p>
 </li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.11.0" heading-number="13.1.7"><html><head></head><body><h1 aria-level="3" id="release-notes-2.11.0-percona-backup-for-mongodb-2110-2025-09-25">Percona Backup for MongoDB 2.11.0 (2025-09-25)<a class="headerlink" href="#release-notes-2.11.0-percona-backup-for-mongodb-2110-2025-09-25" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.11.0" heading-number="13.1.8"><html><head></head><body><h1 aria-level="3" id="release-notes-2.11.0-percona-backup-for-mongodb-2110-2025-09-25">Percona Backup for MongoDB 2.11.0 (2025-09-25)<a class="headerlink" href="#release-notes-2.11.0-percona-backup-for-mongodb-2110-2025-09-25" title="Permanent link">¶</a></h1>
 <p><a class="md-button" href="#installation">Installation</a></p>
 <p>Percona Backup for MongoDB is a distributed, low-impact solution for creating consistent backups of MongoDB sharded clusters and replica sets, and for restoring those backups to a specific point in time.</p>
 <h2 aria-level="4" id="release-notes-2.11.0-release-highlights">Release Highlights<a class="headerlink" href="#release-notes-2.11.0-release-highlights" title="Permanent link">¶</a></h2>
@@ -17620,7 +17873,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <li><a href="https://perconadev.atlassian.net/browse/PBM-1583">PBM-1583</a>: PBM now keeps all routing collections in the target cluster and clears contents in all of them except the <code>config.system.sessions</code> collection during logical restores to avoid the “Time monotonicity violation” error</li>
 <li><a href="https://perconadev.atlassian.net/browse/PBM-1591">PBM-1591</a>: Logical backups now complete successfully even when time series collections share the same name across different databases.</li>
 <li><a href="https://perconadev.atlassian.net/browse/PBM-1604">PBM-1604</a>: PBM CLI now correctly waits for restore completion in single-node replica set setups without reporting false errors.</li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.10.0" heading-number="13.1.8"><html><head></head><body><h1 aria-level="3" id="release-notes-2.10.0-percona-backup-for-mongodb-2100-2025-06-26">Percona Backup for MongoDB 2.10.0 (2025-06-26)<a class="headerlink" href="#release-notes-2.10.0-percona-backup-for-mongodb-2100-2025-06-26" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.10.0" heading-number="13.1.9"><html><head></head><body><h1 aria-level="3" id="release-notes-2.10.0-percona-backup-for-mongodb-2100-2025-06-26">Percona Backup for MongoDB 2.10.0 (2025-06-26)<a class="headerlink" href="#release-notes-2.10.0-percona-backup-for-mongodb-2100-2025-06-26" title="Permanent link">¶</a></h1>
 <p><a class="md-button" href="#installation">Installation</a></p>
 <p>Percona Backup for MongoDB is a distributed, low-impact solution for creating consistent backups of MongoDB sharded clusters and replica sets, and for restoring those backups to a specific point in time.</p>
 <h2 aria-level="4" id="release-notes-2.10.0-release-highlights">Release Highlights<a class="headerlink" href="#release-notes-2.10.0-release-highlights" title="Permanent link">¶</a></h2>
@@ -17733,7 +17986,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <li>
 <p><a href="https://perconadev.atlassian.net/browse/PBM-1564">PBM-1564</a> - Fixed the issue with  incremental backups failing with the error “source backup is stored on a different storage” by improving the storage identity checks so that only the properties that identify the storage such as region,  bucket name or prefix path are checked</p>
 </li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.9.1" heading-number="13.1.9"><html><head></head><body><h1 aria-level="3" id="release-notes-2.9.1-percona-backup-for-mongodb-291-2025-03-27">Percona Backup for MongoDB 2.9.1 (2025-03-27)<a class="headerlink" href="#release-notes-2.9.1-percona-backup-for-mongodb-291-2025-03-27" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.9.1" heading-number="13.1.10"><html><head></head><body><h1 aria-level="3" id="release-notes-2.9.1-percona-backup-for-mongodb-291-2025-03-27">Percona Backup for MongoDB 2.9.1 (2025-03-27)<a class="headerlink" href="#release-notes-2.9.1-percona-backup-for-mongodb-291-2025-03-27" title="Permanent link">¶</a></h1>
 <p><a class="md-button" href="#installation">Installation</a></p>
 <p>Percona Backup for MongoDB is a distributed, low-impact solution for creating consistent backups of MongoDB sharded clusters and replica sets, and for restoring those backups to a specific point in time.</p>
 <p>This release fixes the issue that prevented PBM from taking physical backups in deployments using both MongoDB Community and Percona Server for MongoDB.</p>
@@ -17741,7 +17994,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <h3 aria-level="5" id="release-notes-2.9.1-bugs-fixed">Bugs Fixed<a class="headerlink" href="#release-notes-2.9.1-bugs-fixed" title="Permanent link">¶</a></h3>
 <ul>
 <li><a href="https://perconadev.atlassian.net/browse/PBM-1512">PBM-1512</a> - Resolved the issue preventing PBM from taking physical backups in deployments with MongoDB Community and Percona Server for MongoDB</li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.9.0" heading-number="13.1.10"><html><head></head><body><h1 aria-level="3" id="release-notes-2.9.0-percona-backup-for-mongodb-290-2025-02-19">Percona Backup for MongoDB 2.9.0 (2025-02-19)<a class="headerlink" href="#release-notes-2.9.0-percona-backup-for-mongodb-290-2025-02-19" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.9.0" heading-number="13.1.11"><html><head></head><body><h1 aria-level="3" id="release-notes-2.9.0-percona-backup-for-mongodb-290-2025-02-19">Percona Backup for MongoDB 2.9.0 (2025-02-19)<a class="headerlink" href="#release-notes-2.9.0-percona-backup-for-mongodb-290-2025-02-19" title="Permanent link">¶</a></h1>
 <p><a class="md-button" href="#installation">Installation</a></p>
 <p>Percona Backup for MongoDB is a distributed, low-impact solution for creating consistent backups of MongoDB sharded clusters and replica sets, and for restoring those backups to a specific point in time.</p>
 <h2 aria-level="4" id="release-notes-2.9.0-release-highlights">Release Highlights<a class="headerlink" href="#release-notes-2.9.0-release-highlights" title="Permanent link">¶</a></h2>
@@ -17782,7 +18035,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <li>
 <p><a href="https://perconadev.atlassian.net/browse/PBM-1485">PBM-1485</a> - Fixed the issue with <code>pbm-agent</code> starts by fixing the typo in pbm-agent.init file</p>
 </li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.8.0" heading-number="13.1.11"><html><head></head><body><h1 aria-level="3" id="release-notes-2.8.0-percona-backup-for-mongodb-280-2024-12-12">Percona Backup for MongoDB 2.8.0 (2024-12-12)<a class="headerlink" href="#release-notes-2.8.0-percona-backup-for-mongodb-280-2024-12-12" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.8.0" heading-number="13.1.12"><html><head></head><body><h1 aria-level="3" id="release-notes-2.8.0-percona-backup-for-mongodb-280-2024-12-12">Percona Backup for MongoDB 2.8.0 (2024-12-12)<a class="headerlink" href="#release-notes-2.8.0-percona-backup-for-mongodb-280-2024-12-12" title="Permanent link">¶</a></h1>
 <p><a class="md-button" href="#installation">Installation</a></p>
 <p>Percona Backup for MongoDB is a distributed, low-impact solution for creating consistent backups of MongoDB sharded clusters and replica sets, and for restoring those backups to a specific point in time.</p>
 <h2 aria-level="4" id="release-notes-2.8.0-release-highlights">Release Highlights<a class="headerlink" href="#release-notes-2.8.0-release-highlights" title="Permanent link">¶</a></h2>
@@ -17864,7 +18117,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <li>
 <p><a href="https://perconadev.atlassian.net/browse/PBM-1441">PBM-1441</a> - Add a License file to Docker image to pass Red Hat’s certification</p>
 </li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.7.0" heading-number="13.1.12"><html><head></head><body><h1 aria-level="3" id="release-notes-2.7.0-percona-backup-for-mongodb-270-2024-10-09">Percona Backup for MongoDB 2.7.0 (2024-10-09)<a class="headerlink" href="#release-notes-2.7.0-percona-backup-for-mongodb-270-2024-10-09" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.7.0" heading-number="13.1.13"><html><head></head><body><h1 aria-level="3" id="release-notes-2.7.0-percona-backup-for-mongodb-270-2024-10-09">Percona Backup for MongoDB 2.7.0 (2024-10-09)<a class="headerlink" href="#release-notes-2.7.0-percona-backup-for-mongodb-270-2024-10-09" title="Permanent link">¶</a></h1>
 <p><a class="md-button" href="#installation">Installation</a></p>
 <p>Percona Backup for MongoDB is a distributed, low-impact solution for creating consistent backups of MongoDB sharded clusters and replica sets, and for restoring those backups to a specific point in time.</p>
 <h2 aria-level="4" id="release-notes-2.7.0-release-highlights">Release Highlights<a class="headerlink" href="#release-notes-2.7.0-release-highlights" title="Permanent link">¶</a></h2>
@@ -17932,7 +18185,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <li>
 <p><a href="https://perconadev.atlassian.net/browse/PBM-1391">PBM-1391</a> - Fixed the issue with the Percona Server for MongoDB crashing after enabling point-in-time recovery routine after physical restore</p>
 </li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.6.0" heading-number="13.1.13"><html><head></head><body><h1 aria-level="3" id="release-notes-2.6.0-percona-backup-for-mongodb-260-2024-09-02">Percona Backup for MongoDB 2.6.0 (2024-09-02)<a class="headerlink" href="#release-notes-2.6.0-percona-backup-for-mongodb-260-2024-09-02" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.6.0" heading-number="13.1.14"><html><head></head><body><h1 aria-level="3" id="release-notes-2.6.0-percona-backup-for-mongodb-260-2024-09-02">Percona Backup for MongoDB 2.6.0 (2024-09-02)<a class="headerlink" href="#release-notes-2.6.0-percona-backup-for-mongodb-260-2024-09-02" title="Permanent link">¶</a></h1>
 <p><a class="md-button" href="#installation">Installation</a></p>
 <p>Percona Backup for MongoDB is a distributed, low-impact solution for creating consistent backups of MongoDB sharded clusters and replica sets, and for restoring those backups to a specific point in time.</p>
 <h2 aria-level="4" id="release-notes-2.6.0-release-highlights">Release Highlights<a class="headerlink" href="#release-notes-2.6.0-release-highlights" title="Permanent link">¶</a></h2>
@@ -18053,7 +18306,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <li>
 <p><a href="https://perconadev.atlassian.net/browse/PBM-1057">PBM-1057</a> - Prevented PBM to start backup and oplog slicing on nodes that do initial sync</p>
 </li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.5.0" heading-number="13.1.14"><html><head></head><body><h1 aria-level="3" id="release-notes-2.5.0-percona-backup-for-mongodb-250-2024-05-16">Percona Backup for MongoDB 2.5.0 (2024-05-16)<a class="headerlink" href="#release-notes-2.5.0-percona-backup-for-mongodb-250-2024-05-16" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.5.0" heading-number="13.1.15"><html><head></head><body><h1 aria-level="3" id="release-notes-2.5.0-percona-backup-for-mongodb-250-2024-05-16">Percona Backup for MongoDB 2.5.0 (2024-05-16)<a class="headerlink" href="#release-notes-2.5.0-percona-backup-for-mongodb-250-2024-05-16" title="Permanent link">¶</a></h1>
 <p><a class="md-button" href="#installation">Installation</a></p>
 <p>Percona Backup for MongoDB is a distributed, low-impact solution for creating consistent backups of MongoDB sharded clusters and replica sets, and for restoring those backups to a specific point in time.</p>
 <h2 aria-level="4" id="release-notes-2.5.0-release-highlights">Release Highlights<a class="headerlink" href="#release-notes-2.5.0-release-highlights" title="Permanent link">¶</a></h2>
@@ -18075,7 +18328,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <li>
 <p><a href="https://perconadev.atlassian.net/browse/PBM-1258">PBM-1258</a> - Improved the resync from storage logic to be triggered only upon changes in the configuration file. </p>
 </li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.4.1" heading-number="13.1.15"><html><head></head><body><h1 aria-level="3" id="release-notes-2.4.1-percona-backup-for-mongodb-241-2024-03-25">Percona Backup for MongoDB 2.4.1 (2024-03-25)<a class="headerlink" href="#release-notes-2.4.1-percona-backup-for-mongodb-241-2024-03-25" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.4.1" heading-number="13.1.16"><html><head></head><body><h1 aria-level="3" id="release-notes-2.4.1-percona-backup-for-mongodb-241-2024-03-25">Percona Backup for MongoDB 2.4.1 (2024-03-25)<a class="headerlink" href="#release-notes-2.4.1-percona-backup-for-mongodb-241-2024-03-25" title="Permanent link">¶</a></h1>
 <p><a class="md-button" href="#installation">Installation</a></p>
 <p>Percona Backup for MongoDB is a distributed, low-impact solution for consistent backups of MongoDB sharded clusters and replica sets. This is a tool for creating consistent backups across a MongoDB sharded cluster (or a non-sharded replica set), and for restoring those backups to a specific point in time.</p>
 <h2 aria-level="4" id="release-notes-2.4.1-release-highlights">Release Highlights<a class="headerlink" href="#release-notes-2.4.1-release-highlights" title="Permanent link">¶</a></h2>
@@ -18083,7 +18336,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <h2 aria-level="4" id="release-notes-2.4.1-bugs-fixed">Bugs Fixed<a class="headerlink" href="#release-notes-2.4.1-bugs-fixed" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="https://perconadev.atlassian.net/browse/PBM-1252">PBM-1252</a> - Fixed the issue with failing incremental backups for large data sets caused by metadata document reaching the size limit </li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.4.0" heading-number="13.1.16"><html><head></head><body><h1 aria-level="3" id="release-notes-2.4.0-percona-backup-for-mongodb-240-2024-03-05">Percona Backup for MongoDB 2.4.0 (2024-03-05)<a class="headerlink" href="#release-notes-2.4.0-percona-backup-for-mongodb-240-2024-03-05" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.4.0" heading-number="13.1.17"><html><head></head><body><h1 aria-level="3" id="release-notes-2.4.0-percona-backup-for-mongodb-240-2024-03-05">Percona Backup for MongoDB 2.4.0 (2024-03-05)<a class="headerlink" href="#release-notes-2.4.0-percona-backup-for-mongodb-240-2024-03-05" title="Permanent link">¶</a></h1>
 <p><a class="md-button" href="#installation">Installation</a></p>
 <p>Percona Backup for MongoDB is a distributed, low-impact solution for consistent backups of MongoDB sharded clusters and replica sets. This is a tool for creating consistent backups across a MongoDB sharded cluster (or a non-sharded replica set), and for restoring those backups to a specific point in time.</p>
 <h2 aria-level="4" id="release-notes-2.4.0-release-highlights">Release Highlights<a class="headerlink" href="#release-notes-2.4.0-release-highlights" title="Permanent link">¶</a></h2>
@@ -18123,7 +18376,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <li>
 <p><a href="https://perconadev.atlassian.net/browse/PBM-1223">PBM-1223</a> - Fixed an <code>unknown transaction id</code> error during logical restore </p>
 </li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.3.1" heading-number="13.1.17"><html><head></head><body><h1 aria-level="3" id="release-notes-2.3.1-percona-backup-for-mongodb-231-2023-12-04">Percona Backup for MongoDB 2.3.1 (2023-12-04)<a class="headerlink" href="#release-notes-2.3.1-percona-backup-for-mongodb-231-2023-12-04" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.3.1" heading-number="13.1.18"><html><head></head><body><h1 aria-level="3" id="release-notes-2.3.1-percona-backup-for-mongodb-231-2023-12-04">Percona Backup for MongoDB 2.3.1 (2023-12-04)<a class="headerlink" href="#release-notes-2.3.1-percona-backup-for-mongodb-231-2023-12-04" title="Permanent link">¶</a></h1>
 <p><a class="md-button" href="#installation">Installation</a></p>
 <p>Percona Backup for MongoDB is a distributed, low-impact solution for consistent backups of MongoDB sharded clusters and replica sets. This is a tool for creating consistent backups across a MongoDB sharded cluster (or a non-sharded replica set), and for restoring those backups to a specific point in time.</p>
 <h2 aria-level="4" id="release-notes-2.3.1-release-highlights">Release Highlights<a class="headerlink" href="#release-notes-2.3.1-release-highlights" title="Permanent link">¶</a></h2>
@@ -18141,7 +18394,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <h2 aria-level="4" id="release-notes-2.3.1-bugs-fixed">Bugs Fixed<a class="headerlink" href="#release-notes-2.3.1-bugs-fixed" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="https://jira.percona.com/browse/PBM-1193">PBM-1193</a> - Fixed the <code>pbm-agent</code> failure when the connection to PSMDB is lost</li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.3.0" heading-number="13.1.18"><html><head></head><body><h1 aria-level="3" id="release-notes-2.3.0-percona-backup-for-mongodb-230-2023-09-25">Percona Backup for MongoDB 2.3.0 (2023-09-25)<a class="headerlink" href="#release-notes-2.3.0-percona-backup-for-mongodb-230-2023-09-25" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.3.0" heading-number="13.1.19"><html><head></head><body><h1 aria-level="3" id="release-notes-2.3.0-percona-backup-for-mongodb-230-2023-09-25">Percona Backup for MongoDB 2.3.0 (2023-09-25)<a class="headerlink" href="#release-notes-2.3.0-percona-backup-for-mongodb-230-2023-09-25" title="Permanent link">¶</a></h1>
 <p><a class="md-button" href="#installation">Installation</a></p>
 <p>Percona Backup for MongoDB is a distributed, low-impact solution for consistent backups of MongoDB sharded clusters and replica sets. This is a tool for creating consistent backups across a MongoDB sharded cluster (or a non-sharded replica set), and for restoring those backups to a specific point in time.</p>
 <h2 aria-level="4" id="release-notes-2.3.0-release-highlights">Release Highlights<a class="headerlink" href="#release-notes-2.3.0-release-highlights" title="Permanent link">¶</a></h2>
@@ -18172,7 +18425,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <li><a href="https://jira.percona.com/browse/PBM-1173">PBM-1173</a>, <a href="https://jira.percona.com/browse/PBM-1180">PBM-1180</a> - Fixed the issue with the primary node crash after the point-in-time recovery from physical backup</li>
 <li><a href="https://jira.percona.com/browse/PBM-1176">PBM-1176</a> - Fixed the decoding of the physical restore metadata to ensure correct output of the <code>pbm describe-restore</code> command</li>
 <li><a href="https://jira.percona.com/browse/PBM-1181">PBM-1181</a> - Fixed the issue with logical restore failure by excluding the <code>config.changelog</code> collection from the restore</li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.2.1" heading-number="13.1.19"><html><head></head><body><h1 aria-level="3" id="release-notes-2.2.1-percona-backup-for-mongodb-221-2023-07-27">Percona Backup for MongoDB 2.2.1 (2023-07-27)<a class="headerlink" href="#release-notes-2.2.1-percona-backup-for-mongodb-221-2023-07-27" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.2.1" heading-number="13.1.20"><html><head></head><body><h1 aria-level="3" id="release-notes-2.2.1-percona-backup-for-mongodb-221-2023-07-27">Percona Backup for MongoDB 2.2.1 (2023-07-27)<a class="headerlink" href="#release-notes-2.2.1-percona-backup-for-mongodb-221-2023-07-27" title="Permanent link">¶</a></h1>
 <table>
 <thead>
 <tr>
@@ -18202,7 +18455,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <li>
 <p><a href="https://jira.percona.com/browse/PBM-1155">PBM-1155</a> - Retry to open <code>$backupCursor</code> during incremental backups in case of failure</p>
 </li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.2.0" heading-number="13.1.20"><html><head></head><body><h1 aria-level="3" id="release-notes-2.2.0-percona-backup-for-mongodb-220-2023-07-13">Percona Backup for MongoDB 2.2.0 (2023-07-13)<a class="headerlink" href="#release-notes-2.2.0-percona-backup-for-mongodb-220-2023-07-13" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.2.0" heading-number="13.1.21"><html><head></head><body><h1 aria-level="3" id="release-notes-2.2.0-percona-backup-for-mongodb-220-2023-07-13">Percona Backup for MongoDB 2.2.0 (2023-07-13)<a class="headerlink" href="#release-notes-2.2.0-percona-backup-for-mongodb-220-2023-07-13" title="Permanent link">¶</a></h1>
 <table>
 <thead>
 <tr>
@@ -18244,7 +18497,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <li><a href="https://jira.percona.com/browse/PBM-1103">PBM-1103</a> - Changed the warning message for incompatible backups in the <code>pbm status</code> output. </li>
 <li><a href="https://jira.percona.com/browse/PBM-1123">PBM-1123</a> - Fixed the issue with the restore by skipping the <code>config.image_collection</code> collection</li>
 <li><a href="https://jira.percona.com/browse/PBM-1135">PBM-1135</a> - Fixed the issue with physical backup failure on a sharded cluster</li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.1.0" heading-number="13.1.21"><html><head></head><body><h1 aria-level="3" id="release-notes-2.1.0-percona-backup-for-mongodb-210-2023-04-18">Percona Backup for MongoDB 2.1.0 (2023-04-18)<a class="headerlink" href="#release-notes-2.1.0-percona-backup-for-mongodb-210-2023-04-18" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.1.0" heading-number="13.1.22"><html><head></head><body><h1 aria-level="3" id="release-notes-2.1.0-percona-backup-for-mongodb-210-2023-04-18">Percona Backup for MongoDB 2.1.0 (2023-04-18)<a class="headerlink" href="#release-notes-2.1.0-percona-backup-for-mongodb-210-2023-04-18" title="Permanent link">¶</a></h1>
 <table>
 <thead>
 <tr>
@@ -18302,7 +18555,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <li><a href="https://jira.percona.com/browse/PBM-1069">PBM-1069</a> - Check for incompatible incremental backups and notify accordingly in <code>pbm status</code> output</li>
 <li><a href="https://jira.percona.com/browse/PBM-1073">PBM-1073</a> - Improve performance of <code>pbm status</code> command on environments with large datasets and many backups</li>
 <li><a href="https://jira.percona.com/browse/PBM-1077">PBM-1077</a> - Save the <code>storage.bson</code> to ensure incremental backups and restores for database with data-at-rest encryption</li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.0.5" heading-number="13.1.22"><html><head></head><body><h1 aria-level="3" id="release-notes-2.0.5-percona-backup-for-mongodb-205-2023-03-23">Percona Backup for MongoDB 2.0.5 (2023-03-23)<a class="headerlink" href="#release-notes-2.0.5-percona-backup-for-mongodb-205-2023-03-23" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.0.5" heading-number="13.1.23"><html><head></head><body><h1 aria-level="3" id="release-notes-2.0.5-percona-backup-for-mongodb-205-2023-03-23">Percona Backup for MongoDB 2.0.5 (2023-03-23)<a class="headerlink" href="#release-notes-2.0.5-percona-backup-for-mongodb-205-2023-03-23" title="Permanent link">¶</a></h1>
 <table>
 <thead>
 <tr>
@@ -18332,7 +18585,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <li>
 <p><a href="https://jira.percona.com/browse/PBM-1076">PBM-1076</a> - Update golang.org/x/net module due to CVE-2022-41723</p>
 </li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.0.4" heading-number="13.1.23"><html><head></head><body><h1 aria-level="3" id="release-notes-2.0.4-percona-backup-for-mongodb-204-2023-02-21">Percona Backup for MongoDB 2.0.4 (2023-02-21)<a class="headerlink" href="#release-notes-2.0.4-percona-backup-for-mongodb-204-2023-02-21" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.0.4" heading-number="13.1.24"><html><head></head><body><h1 aria-level="3" id="release-notes-2.0.4-percona-backup-for-mongodb-204-2023-02-21">Percona Backup for MongoDB 2.0.4 (2023-02-21)<a class="headerlink" href="#release-notes-2.0.4-percona-backup-for-mongodb-204-2023-02-21" title="Permanent link">¶</a></h1>
 <table>
 <thead>
 <tr>
@@ -18354,7 +18607,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <ul>
 <li><a href="https://jira.percona.com/browse/PBM-1042">PBM-1042</a> - Fixed the physical restore flow with the ability to set the custom path to <code>mongod</code> binaries</li>
 <li><a href="https://jira.percona.com/browse/PBM-1047">PBM-1047</a> - Fixed the issue with physical restore failure in a new environment.</li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.0.3" heading-number="13.1.24"><html><head></head><body><h1 aria-level="3" id="release-notes-2.0.3-percona-backup-for-mongodb-203-2023-01-11">Percona Backup for MongoDB 2.0.3 (2023-01-11)<a class="headerlink" href="#release-notes-2.0.3-percona-backup-for-mongodb-203-2023-01-11" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.0.3" heading-number="13.1.25"><html><head></head><body><h1 aria-level="3" id="release-notes-2.0.3-percona-backup-for-mongodb-203-2023-01-11">Percona Backup for MongoDB 2.0.3 (2023-01-11)<a class="headerlink" href="#release-notes-2.0.3-percona-backup-for-mongodb-203-2023-01-11" title="Permanent link">¶</a></h1>
 <table>
 <thead>
 <tr>
@@ -18396,7 +18649,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <li><a href="https://jira.percona.com/browse/PBM-1006">PBM-1006</a> - Fix the <code>pbm-agent</code> crash during physical restore by initializing the logger for storage </li>
 <li><a href="https://jira.percona.com/browse/PBM-1008">PBM-1008</a> - Fix the selective PITR restore for a collection created after the full backup</li>
 <li><a href="https://jira.percona.com/browse/PBM-1016">PBM-1016</a> - Fix the error handling for <code>pbm describe-backup</code> command</li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.0.2" heading-number="13.1.25"><html><head></head><body><h1 aria-level="3" id="release-notes-2.0.2-percona-backup-for-mongodb-202-2022-10-27">Percona Backup for MongoDB 2.0.2 (2022-10-27)<a class="headerlink" href="#release-notes-2.0.2-percona-backup-for-mongodb-202-2022-10-27" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.0.2" heading-number="13.1.26"><html><head></head><body><h1 aria-level="3" id="release-notes-2.0.2-percona-backup-for-mongodb-202-2022-10-27">Percona Backup for MongoDB 2.0.2 (2022-10-27)<a class="headerlink" href="#release-notes-2.0.2-percona-backup-for-mongodb-202-2022-10-27" title="Permanent link">¶</a></h1>
 <table>
 <thead>
 <tr>
@@ -18414,7 +18667,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <p>Percona Backup for MongoDB is a distributed, low-impact solution for consistent backups of MongoDB sharded clusters and replica sets. This is a tool for creating consistent backups across a MongoDB sharded cluster (or a non-sharded replica set), and for restoring those backups to a specific point in time.</p>
 <p>This release fixes the usability issues for applications operating with Percona Backup for MongoDB by providing the error messages for the status output in the JSON format (<a href="https://jira.percona.com/browse/PBM-988">PBM-988</a>). It also includes the fix for the security vulnerability issue <a href="https://nvd.nist.gov/vuln/detail/CVE-2022-32149">CVE-2022-32149</a>.</p>
 <h2 aria-level="4" id="release-notes-2.0.2-bugs-fixed">Bugs Fixed<a class="headerlink" href="#release-notes-2.0.2-bugs-fixed" title="Permanent link">¶</a></h2>
-<p><a href="https://jira.percona.com/browse/PBM-988">PBM-988</a>: Show error message for JSON output of the <code>pbm status</code> command</p></body></html></section><section class="print-page" id="release-notes-2.0.1" heading-number="13.1.26"><html><head></head><body><h1 aria-level="3" id="release-notes-2.0.1-percona-backup-for-mongodb-201-2022-10-12">Percona Backup for MongoDB 2.0.1 (2022-10-12)<a class="headerlink" href="#release-notes-2.0.1-percona-backup-for-mongodb-201-2022-10-12" title="Permanent link">¶</a></h1>
+<p><a href="https://jira.percona.com/browse/PBM-988">PBM-988</a>: Show error message for JSON output of the <code>pbm status</code> command</p></body></html></section><section class="print-page" id="release-notes-2.0.1" heading-number="13.1.27"><html><head></head><body><h1 aria-level="3" id="release-notes-2.0.1-percona-backup-for-mongodb-201-2022-10-12">Percona Backup for MongoDB 2.0.1 (2022-10-12)<a class="headerlink" href="#release-notes-2.0.1-percona-backup-for-mongodb-201-2022-10-12" title="Permanent link">¶</a></h1>
 <table>
 <thead>
 <tr>
@@ -18462,7 +18715,7 @@ Starting restore 2026-03-31T13:37:06.852575976Z to point-in-time 2026-03-31T13:2
 <li><a href="https://jira.percona.com/browse/PBM-975">PBM-975</a>: Fixed the issue with the display of point-in-time recovery chunks without base snapshot after storage resync</li>
 <li><a href="https://jira.percona.com/browse/PBM-966">PBM-966</a>: Fixed the error handling of point-in-time recovery to non-existent timestamp by <code>pbm-agents</code></li>
 <li><a href="https://jira.percona.com/browse/PBM-858">PBM-858</a>: Improve reporting of the error when an oplog chunk can’t be created due to insufficient range</li>
-</ul></body></html></section><section class="print-page" id="release-notes-2.0.0" heading-number="13.1.27"><html><head></head><body><h1 aria-level="3" id="release-notes-2.0.0-percona-backup-for-mongodb-200-2022-09-21">Percona Backup for MongoDB 2.0.0 (2022-09-21)<a class="headerlink" href="#release-notes-2.0.0-percona-backup-for-mongodb-200-2022-09-21" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="release-notes-2.0.0" heading-number="13.1.28"><html><head></head><body><h1 aria-level="3" id="release-notes-2.0.0-percona-backup-for-mongodb-200-2022-09-21">Percona Backup for MongoDB 2.0.0 (2022-09-21)<a class="headerlink" href="#release-notes-2.0.0-percona-backup-for-mongodb-200-2022-09-21" title="Permanent link">¶</a></h1>
 <table>
 <thead>
 <tr>
@@ -19419,7 +19672,7 @@ nodes</code></p>
 <p><a href="https://jira.percona.com/browse/170">170</a>: Enable setting the ‘stopOnError’ attribute in <code>mongorestore</code>
 to ensure consistency of the data being restored.</p>
 </li>
-</ul></body></html></section></section></section><section class='print-page md-section' id='section-14' heading-number='14'><h1>Reference<a class='headerlink' href='#section-14' title='Permanent link'></a></h1><section class="print-page" id="about-docs" heading-number="14.1"><html><head></head><body><h1 aria-level="2" id="about-docs-about-percona-backup-for-mongodb-documentation">About Percona Backup for MongoDB documentation<a class="headerlink" href="#about-docs-about-percona-backup-for-mongodb-documentation" title="Permanent link">¶</a></h1>
+</ul></body></html></section></section><section class='print-page md-section' id='section-14' heading-number='14'><h1>Reference<a class='headerlink' href='#section-14' title='Permanent link'></a></h1><section class="print-page" id="about-docs" heading-number="14.1"><html><head></head><body><h1 aria-level="2" id="about-docs-about-percona-backup-for-mongodb-documentation">About Percona Backup for MongoDB documentation<a class="headerlink" href="#about-docs-about-percona-backup-for-mongodb-documentation" title="Permanent link">¶</a></h1>
 <p>This documentation provides comprehensive information about the features and operation guide for Percona Backup for MongoDB (PBM). Reference materials on PBM commands and configuration file options are also available here.</p>
 <h2 aria-level="3" id="about-docs-versions">Versions<a class="headerlink" href="#about-docs-versions" title="Permanent link">¶</a></h2>
 <p>We recommend you to run the latest version of PBM to receive all bug fixes and benefit from the new features. For this reason, the documentation always reflects the latest PBM version. </p>
@@ -19449,15 +19702,15 @@ to ensure consistency of the data being restored.</p>
 <tbody>
 <tr>
 <td>Binary tarball</td>
-<td><code>percona-backup-mongodb-2.17.0/percona-backup-mongodb-2.17.0.cdx.json</code></td>
+<td><code>percona-backup-mongodb-2.17.1/percona-backup-mongodb-2.17.1.cdx.json</code></td>
 </tr>
 <tr>
 <td>RPM package</td>
-<td><code>/usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.0.cdx.json</code></td>
+<td><code>/usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.1.cdx.json</code></td>
 </tr>
 <tr>
 <td>DEB package</td>
-<td><code>/usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.0.cdx.json</code></td>
+<td><code>/usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.1.cdx.json</code></td>
 </tr>
 <tr>
 <td>Docker image</td>
@@ -19469,13 +19722,13 @@ to ensure consistency of the data being restored.</p>
 <p>The examples below use <a href="https://trivy.dev/" target="_blank">Trivy <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>. You can also use other CycloneDX-compatible scanners, such as <a href="https://github.com/anchore/grype" target="_blank">Grype <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> or Snyk.</p>
 <h3 aria-level="4" id="reference-sboms-pbm-binary-tarball">Binary tarball<a class="headerlink" href="#reference-sboms-pbm-binary-tarball" title="Permanent link">¶</a></h3>
 <div class="language-bash highlight" id="reference-sboms-pbm-__highlight_1"><pre><span></span><code><span class="c1"># Confirm the SBOM is bundled</span>
-tar<span class="w"> </span>tzf<span class="w"> </span>percona-backup-mongodb-2.17.0-x86_64.tar.gz<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>cdx.json
+tar<span class="w"> </span>tzf<span class="w"> </span>percona-backup-mongodb-2.17.1-x86_64.tar.gz<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>cdx.json
 
 <span class="c1"># Extract and scan</span>
-tar<span class="w"> </span>xzf<span class="w"> </span>percona-backup-mongodb-2.17.0-x86_64.tar.gz<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-C<span class="w"> </span>/tmp<span class="w"> </span>percona-backup-mongodb-2.17.0/percona-backup-mongodb-2.17.0.cdx.json
+tar<span class="w"> </span>xzf<span class="w"> </span>percona-backup-mongodb-2.17.1-x86_64.tar.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-C<span class="w"> </span>/tmp<span class="w"> </span>percona-backup-mongodb-2.17.1/percona-backup-mongodb-2.17.1.cdx.json
 trivy<span class="w"> </span>sbom<span class="w"> </span>--severity<span class="w"> </span>HIGH,CRITICAL<span class="w"> </span>--ignore-unfixed<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>/tmp/percona-backup-mongodb-2.17.0/percona-backup-mongodb-2.17.0.cdx.json
+<span class="w">    </span>/tmp/percona-backup-mongodb-2.17.1/percona-backup-mongodb-2.17.1.cdx.json
 </code></pre></div>
 <h3 aria-level="4" id="reference-sboms-pbm-rpm-package">RPM package<a class="headerlink" href="#reference-sboms-pbm-rpm-package" title="Permanent link">¶</a></h3>
 <div class="language-bash highlight" id="reference-sboms-pbm-__highlight_2"><pre><span></span><code><span class="c1"># Confirm the package installs the SBOM</span>
@@ -19483,7 +19736,7 @@ rpm<span class="w"> </span>-ql<span class="w"> </span>percona-backup-mongodb<spa
 
 <span class="c1"># Scan it (replace 9.x with your RHEL/OL version)</span>
 trivy<span class="w"> </span>sbom<span class="w"> </span>--severity<span class="w"> </span>HIGH,CRITICAL<span class="w"> </span>--ignore-unfixed<span class="w"> </span>--distro<span class="w"> </span>redhat/9.x<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>/usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.0.cdx.json
+<span class="w">    </span>/usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.1.cdx.json
 </code></pre></div>
 <h3 aria-level="4" id="reference-sboms-pbm-deb-package">DEB package<a class="headerlink" href="#reference-sboms-pbm-deb-package" title="Permanent link">¶</a></h3>
 <div class="language-bash highlight" id="reference-sboms-pbm-__highlight_3"><pre><span></span><code><span class="c1"># Confirm the package installs the SBOM</span>
@@ -19491,7 +19744,7 @@ dpkg<span class="w"> </span>-L<span class="w"> </span>percona-backup-mongodb<spa
 
 <span class="c1"># Scan it</span>
 trivy<span class="w"> </span>sbom<span class="w"> </span>--severity<span class="w"> </span>HIGH,CRITICAL<span class="w"> </span>--ignore-unfixed<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>/usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.0.cdx.json
+<span class="w">    </span>/usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.1.cdx.json
 </code></pre></div>
 <h3 aria-level="4" id="reference-sboms-pbm-docker-images">Docker images<a class="headerlink" href="#reference-sboms-pbm-docker-images" title="Permanent link">¶</a></h3>
 <p>Each PBM Docker image (Docker Hub <code>percona/percona-backup-mongodb</code>, PerconaLab <code>perconalab/percona-backup-mongodb</code>) ships with <strong>two</strong> CycloneDX 1.6 SBOMs that describe overlapping scopes:</p>
@@ -19519,20 +19772,20 @@ trivy<span class="w"> </span>sbom<span class="w"> </span>--severity<span class="
 <h4 aria-level="5" id="reference-sboms-pbm-scan-via-oci-referrers-api-recommended">Scan via OCI Referrers API (recommended)<a class="headerlink" href="#reference-sboms-pbm-scan-via-oci-referrers-api-recommended" title="Permanent link">¶</a></h4>
 <p><code>trivy image --sbom-sources oci</code> fetches the attached SBOM via the OCI Referrers API and scans it, without pulling the image:</p>
 <div class="language-bash highlight" id="reference-sboms-pbm-__highlight_4"><pre><span></span><code>trivy<span class="w"> </span>image<span class="w"> </span>--severity<span class="w"> </span>HIGH,CRITICAL<span class="w"> </span>--ignore-unfixed<span class="w"> </span>--sbom-sources<span class="w"> </span>oci<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>docker.io/percona/percona-backup-mongodb:2.17.0
+<span class="w">    </span>docker.io/percona/percona-backup-mongodb:2.17.1
 </code></pre></div>
 <h4 aria-level="5" id="reference-sboms-pbm-scan-the-embedded-sbom">Scan the embedded SBOM<a class="headerlink" href="#reference-sboms-pbm-scan-the-embedded-sbom" title="Permanent link">¶</a></h4>
 <p>To scan the embedded SBOM from inside the container image:</p>
 <div class="language-bash highlight" id="reference-sboms-pbm-__highlight_5"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>--entrypoint<span class="w"> </span>cat<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>docker.io/percona/percona-backup-mongodb:2.17.0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>/usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.0.cdx.json<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>docker.io/percona/percona-backup-mongodb:2.17.1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>/usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.1.cdx.json<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span><span class="p">|</span><span class="w"> </span>trivy<span class="w"> </span>sbom<span class="w"> </span>--severity<span class="w"> </span>HIGH,CRITICAL<span class="w"> </span>--ignore-unfixed<span class="w"> </span>-
 </code></pre></div>
 <h4 aria-level="5" id="reference-sboms-pbm-advanced-inspect-oci-attached-sboms-with-oras">Advanced: Inspect OCI-attached SBOMs with ORAS<a class="headerlink" href="#reference-sboms-pbm-advanced-inspect-oci-attached-sboms-with-oras" title="Permanent link">¶</a></h4>
 <p>You can use the <a href="https://oras.land/" target="_blank">ORAS CLI <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> to discover and download OCI-attached SBOMs.</p>
 <div class="language-bash highlight" id="reference-sboms-pbm-__highlight_6"><pre><span></span><code><span class="c1"># Use the per-architecture tag to resolve directly to the image manifest</span>
 oras<span class="w"> </span>discover<span class="w"> </span>--format<span class="w"> </span>tree<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>docker.io/percona/percona-backup-mongodb:2.17.0-amd64
+<span class="w">    </span>docker.io/percona/percona-backup-mongodb:2.17.1-amd64
 
 <span class="c1"># Pull the SBOM artifact using the digest from the discover output</span>
 oras<span class="w"> </span>pull<span class="w"> </span>docker.io/percona/percona-backup-mongodb@sha256:&lt;referrer-digest&gt;
@@ -19665,6 +19918,11 @@ this Trademark Policy, please contact <a href="mailto:trademarks@percona.com">tr
 we will do our very best to be helpful.</p></body></html></section><section class="print-page" id="code_of_conduct" heading-number="14.6"><html><head></head><body><h1 aria-level="2" id="code_of_conduct-percona-backup-for-mongodb-documentation-code-of-conduct">Percona Backup for MongoDB documentation code of conduct<a class="headerlink" href="#code_of_conduct-percona-backup-for-mongodb-documentation-code-of-conduct" title="Permanent link">¶</a></h1>
 <p>All Percona Products follow the <a href="https://percona.community/contribute/coc/" target="_blank">Percona Community Code of Conduct <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>.</p>
 <p>If you witness or experience unacceptable behavior, let us know as soon as possible by emailing <a href="mailto:community-team@percona.com">community-team@percona.com</a>. We will respond within 48 hours.</p></body></html></section></section></div><style>
+
+
+
+
+
 
 
 

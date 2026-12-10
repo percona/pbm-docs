@@ -51,7 +51,7 @@ To use Workload Identity with GCS, you must have the following:
          workloadIdentity: true
    ```
 
-   PBM will then use the ADC credentials provided by the environment (rather than a static JSON private key). You can find [the configuration file template](https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields.
+   PBM will then use the ADC credentials provided by the environment (rather than a static JSON private key). You can find [the configuration file template](https://github.com/percona/percona-backup-mongodb/blob/v2.17.1/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields.
 
 ## Use case: GCE Virtual Machine (simplest path)
 

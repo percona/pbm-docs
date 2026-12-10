@@ -37,7 +37,7 @@ Important
 
 Percona Backup for MongoDB (PBM) needs its own dedicated S3 bucket exclusively for backup-related files. Ensure that this [bucket is created](#storage-bucket-creation) and managed solely by PBM.
 
-This is the example for the basic configuration of AWS S3 storage in Percona Backup for MongoDB. You can find [the configuration file template](https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields.
+This is the example for the basic configuration of AWS S3 storage in Percona Backup for MongoDB. You can find [the configuration file template](https://github.com/percona/percona-backup-mongodb/blob/v2.17.1/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields.
 
 ```yaml
 storage:

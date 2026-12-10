@@ -19,9 +19,9 @@ An SBOM helps you:
 
 | Distribution method | SBOM location                                                                                         |
 | ------------------- | ----------------------------------------------------------------------------------------------------- |
-| Binary tarball      | `percona-backup-mongodb-2.17.0/percona-backup-mongodb-2.17.0.cdx.json`                                |
-| RPM package         | `/usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.0.cdx.json`                        |
-| DEB package         | `/usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.0.cdx.json`                        |
+| Binary tarball      | `percona-backup-mongodb-2.17.1/percona-backup-mongodb-2.17.1.cdx.json`                                |
+| RPM package         | `/usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.1.cdx.json`                        |
+| DEB package         | `/usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.1.cdx.json`                        |
 | Docker image        | Embedded in the image and available as an attached OCI artifact. See [Docker images](#docker-images). |
 
 ## Verifying and scanning the SBOM
@@ -32,13 +32,13 @@ The examples below use [Trivy](https://trivy.dev/) . You can also use other Cycl
 
 ```bash
 # Confirm the SBOM is bundled
-tar tzf percona-backup-mongodb-2.17.0-x86_64.tar.gz | grep cdx.json
+tar tzf percona-backup-mongodb-2.17.1-x86_64.tar.gz | grep cdx.json
 
 # Extract and scan
-tar xzf percona-backup-mongodb-2.17.0-x86_64.tar.gz \
-    -C /tmp percona-backup-mongodb-2.17.0/percona-backup-mongodb-2.17.0.cdx.json
+tar xzf percona-backup-mongodb-2.17.1-x86_64.tar.gz \
+    -C /tmp percona-backup-mongodb-2.17.1/percona-backup-mongodb-2.17.1.cdx.json
 trivy sbom --severity HIGH,CRITICAL --ignore-unfixed \
-    /tmp/percona-backup-mongodb-2.17.0/percona-backup-mongodb-2.17.0.cdx.json
+    /tmp/percona-backup-mongodb-2.17.1/percona-backup-mongodb-2.17.1.cdx.json
 ```
 
 ### RPM package
@@ -49,7 +49,7 @@ rpm -ql percona-backup-mongodb | grep cdx.json
 
 # Scan it (replace 9.x with your RHEL/OL version)
 trivy sbom --severity HIGH,CRITICAL --ignore-unfixed --distro redhat/9.x \
-    /usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.0.cdx.json
+    /usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.1.cdx.json
 ```
 
 ### DEB package
@@ -60,7 +60,7 @@ dpkg -L percona-backup-mongodb | grep cdx.json
 
 # Scan it
 trivy sbom --severity HIGH,CRITICAL --ignore-unfixed \
-    /usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.0.cdx.json
+    /usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.1.cdx.json
 ```
 
 ### Docker images
@@ -78,7 +78,7 @@ Each PBM Docker image (Docker Hub `percona/percona-backup-mongodb`, PerconaLab `
 
 ```bash
 trivy image --severity HIGH,CRITICAL --ignore-unfixed --sbom-sources oci \
-    docker.io/percona/percona-backup-mongodb:2.17.0
+    docker.io/percona/percona-backup-mongodb:2.17.1
 ```
 
 #### Scan the embedded SBOM
@@ -87,8 +87,8 @@ To scan the embedded SBOM from inside the container image:
 
 ```bash
 docker run --rm -it --entrypoint cat \
-    docker.io/percona/percona-backup-mongodb:2.17.0 \
-    /usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.0.cdx.json \
+    docker.io/percona/percona-backup-mongodb:2.17.1 \
+    /usr/share/doc/percona-backup-mongodb/percona-backup-mongodb-2.17.1.cdx.json \
     | trivy sbom --severity HIGH,CRITICAL --ignore-unfixed -
 ```
 
@@ -99,7 +99,7 @@ You can use the [ORAS CLI](https://oras.land/) to discover and download OCI-atta
 ```bash
 # Use the per-architecture tag to resolve directly to the image manifest
 oras discover --format tree \
-    docker.io/percona/percona-backup-mongodb:2.17.0-amd64
+    docker.io/percona/percona-backup-mongodb:2.17.1-amd64
 
 # Pull the SBOM artifact using the digest from the discover output
 oras pull docker.io/percona/percona-backup-mongodb@sha256:<referrer-digest>

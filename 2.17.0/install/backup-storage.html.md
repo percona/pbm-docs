@@ -12,7 +12,7 @@ Percona Backup for MongoDB needs its own dedicated S3 bucket exclusively for bac
 
 ## Procedure
 
-1. Create a config file (e.g. `pbm_config.yaml`). You can use the [template configuration file](https://github.com/percona/percona-backup-mongodb/blob/v2.17.0/packaging/conf/pbm-conf-reference.yml) and modify it as needed.
+1. Create a config file (e.g. `pbm_config.yaml`). You can use the [template configuration file](https://github.com/percona/percona-backup-mongodb/blob/v2.17.1/packaging/conf/pbm-conf-reference.yml) and modify it as needed.
 
    **Amazon AWS**
 
