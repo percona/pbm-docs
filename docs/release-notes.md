@@ -1,4 +1,5 @@
 # {{pbm.full_name}} release notes
+* [{{pbm.full_name}} 2.17.1](release-notes/2.17.1.md)
 * [{{pbm.full_name}} 2.17.0](release-notes/2.17.0.md)
 * [{{pbm.full_name}} 2.16.0](release-notes/2.16.0.md)
 * [{{pbm.full_name}} 2.15.0](release-notes/2.15.0.md)
