@@ -295,6 +295,7 @@ nav:
       - details/architecture.md
       - details/pbm-agent.md
       - PBM CLI: details/cli.md
+      - PBM Go SDK: details/sdk.md
       - PBM control collections: details/control-collections.md
       - How PBM works: 'intro.md'
       - details/authentication.md
