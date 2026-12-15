@@ -68,7 +68,7 @@ After the bucket is created, apply the proper [permissions for PBM to use the bu
 
 This example uses a storage account key. To authenticate without a key, see [Authenticate with an Azure identity](#authenticate-with-an-azure-identity).
 
-You can find [the configuration file template :octicons-link-external-16:](https://github.com/percona/percona-backup-mongodb/blob/v{{release}}/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields.
+You can find [the configuration file template :octicons-link-external-16:](https://github.com/percona/percona-backup-mongodb/blob/main/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields.
 
 ```yaml
 storage:
