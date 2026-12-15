@@ -252,7 +252,10 @@ Follow these recommendations after a restore:
     catchup: no backup found after the restored <backup_name>, a new backup is required to resume PITR
     ```
 
-3. When you choose a time for a later point-in-time restore, remember that the time before the restore brings back the data from before the restore.
+3. Check which range a time belongs to before you use it for a point-in-time restore:
+
+    * Times after the new backup are restored from the new backup. You get the data as it was after the restore.
+    * Times before the restore started are restored from a backup made before the restore. You get the data as it was before the restore, including the changes that the restore undid.
 4. If you use [`pitr.oplogOnly`](../usage/oplog-replay.md), PBM doesn't require a new backup after a restore. After a physical, incremental or external restore, don't replay oplog for a period that includes the restore.
 
 [Known limitations](known-limitations.md#oplog-slices-after-a-restore){.md-button}

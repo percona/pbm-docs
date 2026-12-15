@@ -39,7 +39,7 @@ For timestamp `2025-03-06T08:10:10`, the backup snapshot `2025-03-06T08:02:44Z [
 
 If you [select a backup snapshot for the restore with the `–-base-snapshot` option](#select-a-backup-snapshot-for-the-restore), the timestamp for the restore must also be later than the selected backup.    
 
-If you restored this cluster before, a timestamp from before that restore brings back the data from before it. See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
+If you restored this cluster before, a timestamp from before that restore is restored from a backup made before it, and you get the data as it was before that restore. See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
 
 !!! admonition "See also"    
 
