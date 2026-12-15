@@ -103,8 +103,8 @@ After a cluster’s restore is complete, do the following:
 {.power-number}
 
 1. Start the balancer and all `mongos` nodes to reload the sharding metadata. 
-2. Make a fresh backup to serve as the new base for future restores. 
-3. The restore disables point-in-time recovery. After the backup is complete, [enable point-in-time recovery](../features/point-in-time-recovery.md#enable-point-in-time-recovery) to be able to restore to a specific time. See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
+2. Make a fresh backup to serve as the new base for future restores.
+3. If you use PITR, [enable it](../features/point-in-time-recovery.md#enable-point-in-time-recovery) after the backup completes. A backup does not re-enable PITR after a restore. See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
 
 ## Adjust memory consumption
 

@@ -35,11 +35,9 @@ PITR <off>:
   2025-03-06T08:18:42 - 2025-03-06T08:33:09
 ```    
 
-For timestamp `2025-03-06T08:10:10`, the backup snapshot `2025-03-06T08:02:44Z [restore_to_time: 2025-03-06T08:03:09]` is used as the base for the restore as it is the most recent one.    
+For timestamp `2025-03-06T08:10:10`, the most recent eligible snapshot in this example is `2025-03-06T08:03:43Z [restore_to_time: 2025-03-06T08:04:08]`.
 
-If you [select a backup snapshot for the restore with the `–-base-snapshot` option](#select-a-backup-snapshot-for-the-restore), the timestamp for the restore must also be later than the selected backup.    
-
-If you restored this cluster before, a timestamp from before that restore is restored from a backup made before it, and you get the data as it was before that restore. See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
+If you [select a backup snapshot with `--base-snapshot`](#select-a-backup-snapshot-for-the-restore), the target must be later than its `restore_to_time`. If this cluster has been restored before, check that the backup and slices cover the [history you want to recover](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
 
 !!! admonition "See also"    
 
@@ -47,14 +45,10 @@ If you restored this cluster before, a timestamp from before that restore is res
 
 ### Post-restore steps    
 
-A restore doesn't remove the oplog slices saved before it, and `pbm list` still shows them. A later restore to a time from these ranges brings back the data from before this restore. See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
-
-After the restore is complete, do the following:    
-
-1. Make a new backup to serve as the starting point for oplog updates. PBM doesn't save oplog slices after a restore until such a backup exists:    
+1. Make a fresh backup of the restored cluster and wait for it to complete:
 
     ```bash
-    pbm backup
+    pbm backup --wait
     ```    
 
 2. Re-enable point-in-time recovery to resume saving oplog slices:    
@@ -67,7 +61,7 @@ After the restore is complete, do the following:
 
 You can recover your database to the specific point in time using any backup snapshot, and not only the most recent one. Run the `pbm restore` command with the `--base-snapshot=<backup_name>` flag where you specify the desired backup snapshot.
 
-To restore from any backup snapshot, Percona Backup for MongoDB requires continuous oplog. After the backup snapshot is made and point-in-time recovery is re-enabled, it copies the oplog saved with the backup snapshot and creates oplog slices from the end time of the latest slice to the new starting point thus making the oplog continuous.
+PBM requires continuous oplog coverage from the selected snapshot's `restore_to_time` through the target. Taking a new backup after a restore does not fill a gap in coverage before that backup.
 
 ## Useful links
 

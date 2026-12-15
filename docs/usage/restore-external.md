@@ -75,7 +75,7 @@ After the restore is complete, do the following:
     
 5. Start the balancer and start `mongos` nodes.
 
-6. Make a fresh backup to serve as the new base for future restores. Enable point-in-time recovery after this backup is complete. See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
+6. To resume backup-based PITR, make a fresh logical, physical or incremental base backup in the main backup storage. An external snapshot does not serve as the base for automated PITR. After the backup completes, [enable PITR](../features/point-in-time-recovery.md#enable-point-in-time-recovery). See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
 
 ### Restore from a backup made outside PBM
 

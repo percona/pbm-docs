@@ -11,13 +11,9 @@ You can then replay the [oplog](../reference/glossary.md#oplog) for a specific p
 
 By replaying these oplog slices on top of a backup snapshot with the [`pbm oplog-replay`](../reference/pbm-commands.md#pbm-oplog-replay) command, you can manually restore sharded clusters and non-sharded replica sets to a specific point in time from a backup made by any tool and not only by Percona Backup for MongoDB. Plus, you reduce time, storage space, and administration efforts on making the redundant base backup snapshot.
 
-!!! warning
-
-    Use the oplog replay functionality with caution, only when you are sure about the starting time from which to replay oplog.
-
 !!! warning "Oplog slices after a restore"
 
-    With `pitr.oplogOnly` enabled, PBM doesn't require a new backup to save oplog slices after a restore. A physical, incremental or external restore replaces the oplog, so the slices saved before and after it belong to different database histories, even if `pbm list` shows a continuous range. Don't replay oplog for a period that includes such a restore. See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
+    Verify the replay start time and use slices from the same database history as the backup. With `pitr.oplogOnly` enabled, PBM can save slices without a new backup. After a physical, incremental or external restore, don't replay across the restore or apply old slices to the cluster after it has accepted new writes. `pbm list --unbacked` can show a continuous range even when the history has changed. See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
 
 ## Ways to specify time for oplog replay
 

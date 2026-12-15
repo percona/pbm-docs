@@ -97,7 +97,7 @@ After the restore is complete, do the following:
 {.power-number}
 
 1. Start the balancer and all mongos nodes to reload the sharding metadata.
-2. Make a fresh backup to serve as the new base for future restores. Enable point-in-time recovery after this backup is complete. See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
+2. If you use backup-based PITR, make a fresh backup of the whole cluster, including the restored namespaces. After the backup completes, [enable PITR](../features/point-in-time-recovery.md#enable-point-in-time-recovery). See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
 
 ## Next steps
 
