@@ -172,7 +172,7 @@ The PBM configuration is the same for Azure VMs and AKS.
 2. [Apply the configuration file](../reference/config.md):
 
     ```bash
-    pbm config --file pbm_config.yaml
+    pbm config --file pbm_config.yaml --wait
     ```
 
 3. Run a logical backup to confirm that PBM can write to the container:
