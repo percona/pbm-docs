@@ -618,6 +618,7 @@ storage:
     prefix: <string>
     credentials:
       key: <your-access-key>
+      workloadIdentity: <bool>
     maxObjSizeGB: 194560
     retryer:
       numMaxRetries: 3
@@ -628,7 +629,7 @@ storage:
 ### storage.azure.account
 
 *Type*: string <br>
-*Required*: YES for storage account key authentication. For identity-based authentication, specify `account` or `endpointUrl`.
+*Required*: YES. If `storage.azure.credentials.workloadIdentity` is `true`, you can set `storage.azure.endpointUrl` instead.
 
 The name of your storage account.
 
@@ -664,9 +665,9 @@ The path to the data directory in the bucket. If undefined, backups are stored i
 ### storage.azure.credentials.key
 
 *Type*: string <br>
-*Required*: YES for storage account key authentication.
+*Required*: YES, unless `storage.azure.credentials.workloadIdentity` is `true`
 
-Your storage account key. Omit it when `storage.azure.credentials.workloadIdentity` is `true`.
+Your access key to authorize access to data in your storage account. Omit it when `storage.azure.credentials.workloadIdentity` is `true`.
 
 ### storage.azure.credentials.workloadIdentity
 
@@ -674,7 +675,7 @@ Your storage account key. Omit it when `storage.azure.credentials.workloadIdenti
 *Required*: NO <br>
 *Default*: `false`
 
-Set to `true` to authenticate through Microsoft Entra ID. Available starting with PBM 2.18.0. Specify `container` and either `account` or `endpointUrl`. See [Authenticate with an Azure identity](../details/azure.md#authenticate-with-an-azure-identity) for Azure VM and AKS setup instructions.
+Set this option to `true` to authenticate through Microsoft Entra ID with an Azure managed identity or workload identity instead of a storage account key. Specify `storage.azure.container` and either `storage.azure.account` or `storage.azure.endpointUrl`. For the setup on Azure VMs and AKS, see [Authenticate with an Azure identity](../details/azure.md#authenticate-with-an-azure-identity). Available with version 2.18.0.
 
 ### storage.azure.maxObjSizeGB
 
