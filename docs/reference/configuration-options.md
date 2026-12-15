@@ -628,7 +628,7 @@ storage:
 ### storage.azure.account
 
 *Type*: string <br>
-*Required*: YES
+*Required*: YES for storage account key authentication. For identity-based authentication, specify `account` or `endpointUrl`.
 
 The name of your storage account.
 
@@ -664,9 +664,17 @@ The path to the data directory in the bucket. If undefined, backups are stored i
 ### storage.azure.credentials.key
 
 *Type*: string <br>
-*Required*: YES
+*Required*: YES for storage account key authentication.
 
-Your access key to authorize access to data in your storage account.
+Your storage account key. Omit it when `storage.azure.credentials.workloadIdentity` is `true`.
+
+### storage.azure.credentials.workloadIdentity
+
+*Type*: boolean <br>
+*Required*: NO <br>
+*Default*: `false`
+
+Set to `true` to authenticate through Microsoft Entra ID. Available starting with PBM 2.18.0. Specify `container` and either `account` or `endpointUrl`. See [Authenticate with an Azure identity](../details/azure.md#authenticate-with-an-azure-identity) for Azure VM and AKS setup instructions.
 
 ### storage.azure.maxObjSizeGB
 

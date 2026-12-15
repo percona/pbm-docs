@@ -57,6 +57,8 @@ Percona Backup for MongoDB needs its own dedicated S3 bucket exclusively for bac
 
     === ":material-microsoft-azure: Microsoft Azure Blob Storage"    
 
+        This example uses a storage account key. For Azure VMs or Azure Kubernetes Service (AKS), see [Authenticate with an Azure identity](../details/azure.md#authenticate-with-an-azure-identity).
+
         ```yaml
         storage:
           type: azure
