@@ -85,8 +85,6 @@ For the description of configuration options, see [Configuration file options](.
 
 ## Authenticate with an Azure identity
 
-!!! admonition "Version added: 2.18.0"
-
 You don't have to keep a storage account key in the PBM configuration. `pbm-agent` can sign in to Azure Blob Storage through Microsoft Entra ID, using an identity that Azure manages. Which identity you use depends on where the agent runs:
 
 * On an Azure VM, use the VM's system-assigned managed identity.
@@ -102,6 +100,7 @@ Before you start, [create a private blob container](#create-a-blob-storage).
 ### Set up an Azure VM
 
 Do these steps on each VM that runs `pbm-agent`.
+{.power-number}
 
 1. [Enable the system-assigned managed identity :octicons-link-external-16:](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-to-configure-managed-identities?pivots=qs-configure-portal-linux-vm#enable-system-assigned-managed-identity-on-an-existing-azure-vm) on the VM.
 2. On the backup container, [assign the **Storage Blob Data Contributor** role :octicons-link-external-16:](https://learn.microsoft.com/en-us/azure/storage/blobs/assign-azure-role-data-access) to that identity.
@@ -124,6 +123,7 @@ Do these steps on each VM that runs `pbm-agent`.
 ### Set up Azure Kubernetes Service (AKS)
 
 These steps apply when you manage the pod template and the PBM configuration yourself.
+{.power-number}
 
 1. Follow the Microsoft guide to [deploy and configure workload identity on an AKS cluster :octicons-link-external-16:](https://learn.microsoft.com/en-us/azure/aks/workload-identity-deploy-cluster). When you finish, you have a user-assigned managed identity and a Kubernetes service account that is federated with it.
 
@@ -153,6 +153,7 @@ These steps apply when you manage the pod template and the PBM configuration you
 ### Configure PBM and verify access
 
 The PBM configuration is the same for Azure VMs and AKS.
+{.power-number}
 
 1. In your PBM configuration file, set `workloadIdentity` to `true` and leave out `credentials.key`. Replace the placeholders with your storage account and container names:
 

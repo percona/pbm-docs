@@ -675,7 +675,7 @@ Your access key to authorize access to data in your storage account. Omit it whe
 *Required*: NO <br>
 *Default*: `false`
 
-Set this option to `true` to authenticate through Microsoft Entra ID with an Azure managed identity or workload identity instead of a storage account key. Specify `storage.azure.container` and either `storage.azure.account` or `storage.azure.endpointUrl`. For the setup on Azure VMs and AKS, see [Authenticate with an Azure identity](../details/azure.md#authenticate-with-an-azure-identity). Available with version 2.18.0.
+Set this option to `true` to authenticate through Microsoft Entra ID with an Azure managed identity or workload identity instead of a storage account key. Specify `storage.azure.container` and either `storage.azure.account` or `storage.azure.endpointUrl`. For the setup on Azure VMs and AKS, see [Authenticate with an Azure identity](../details/azure.md#authenticate-with-an-azure-identity). 
 
 ### storage.azure.maxObjSizeGB
 
