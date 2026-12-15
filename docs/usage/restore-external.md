@@ -75,7 +75,7 @@ After the restore is complete, do the following:
     
 5. Start the balancer and start `mongos` nodes.
 
-6. Make a fresh backup to serve as the new base for future restores. 
+6. Make a fresh backup to serve as the new base for future restores. Enable point-in-time recovery after this backup is complete. See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
 
 ### Restore from a backup made outside PBM
 

@@ -229,4 +229,30 @@ The [`pbm list`](../reference/pbm-commands.md#pbm-list) output includes the foll
      2021-08-06T08:18:42 - 2021-08-06T08:33:09
    ```
 
+After a restore, some of these ranges may cover the time before the restore. See [Oplog slices after a restore](#oplog-slices-after-a-restore).
 
+## Oplog slices after a restore
+
+A restore doesn't remove the oplog slices saved before it. These slices describe the database as it was before the restore. If you later restore to a time from these ranges, you get that earlier state, not the restored one.
+
+For example, at 11:00 you restore the database to 10:00 to undo a bad change. Later you run a point-in-time restore to 10:30. The result is the data you had at 10:30 before the first restore, including the bad change. This is what you need if you want to undo the restore itself, but it may come as a surprise otherwise.
+
+How the slices before and after the restore relate to each other depends on the restore type:
+
+* **Logical restore**. PBM writes the restored data through MongoDB, so these writes are recorded in the oplog. The oplog history stays linear: the changes before the restore, the restore itself and the changes after it.
+* **Physical, incremental and external restores**. These restores replace the data files, including the oplog. The database continues from the restore target time on a new history that doesn't contain the changes made between the restore target time and the restore. The slices saved before the restore can't be combined with the slices saved after it.
+
+Follow these recommendations after a restore:
+{.power-number}
+
+1. Note the restore target time and the time the restore started. You can check them later with [`pbm list --restore`](../reference/pbm-commands.md#pbm-list) and [`pbm describe-restore`](../reference/pbm-commands.md#pbm-describe-restore).
+2. Make a new backup, then enable point-in-time recovery. PBM requires this. Until there is a backup made after the restore, `pbm status` shows the following error and PBM doesn't save oplog slices:
+
+    ```{.text .no-copy}
+    catchup: no backup found after the restored <backup_name>, a new backup is required to resume PITR
+    ```
+
+3. When you choose a time for a later point-in-time restore, remember that the time before the restore brings back the data from before the restore.
+4. If you use [`pitr.oplogOnly`](../usage/oplog-replay.md), PBM doesn't require a new backup after a restore. After a physical, incremental or external restore, don't replay oplog for a period that includes the restore.
+
+[Known limitations](known-limitations.md#oplog-slices-after-a-restore){.md-button}

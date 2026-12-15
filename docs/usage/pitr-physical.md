@@ -53,7 +53,7 @@ After the point-in-time recovery is complete, perform these post-restore steps:
 4. Start the balancer and start `mongos` nodes.    
 5. Make a fresh backup to serve as the new base for future restores.    
 
-6. [Enable point-in-time routine](../features/point-in-time-recovery.md#enable-point-in-time-recovery) to resume saving oplog slices.    
+6. After the backup is complete, [enable point-in-time routine](../features/point-in-time-recovery.md#enable-point-in-time-recovery) to resume saving oplog slices. See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).    
 
 ??? admonition "Percona Backup for MongoDB version 2.1.0 and earlier"
 

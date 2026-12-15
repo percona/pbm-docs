@@ -39,15 +39,19 @@ For timestamp `2025-03-06T08:10:10`, the backup snapshot `2025-03-06T08:02:44Z [
 
 If you [select a backup snapshot for the restore with the `–-base-snapshot` option](#select-a-backup-snapshot-for-the-restore), the timestamp for the restore must also be later than the selected backup.    
 
+If you restored this cluster before, a timestamp from before that restore brings back the data from before it. See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
+
 !!! admonition "See also"    
 
     [Restore a backup](restore.md)    
 
 ### Post-restore steps    
 
-A restore operation changes the time line of oplog events. Therefore, all oplog slices made after the restore time stamp and before the last backup become invalid. After the restore is complete, do the following:    
+A restore doesn't remove the oplog slices saved before it, and `pbm list` still shows them. A later restore to a time from these ranges brings back the data from before this restore. See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
 
-1. Make a new backup to serve as the starting point for oplog updates:    
+After the restore is complete, do the following:    
+
+1. Make a new backup to serve as the starting point for oplog updates. PBM doesn't save oplog slices after a restore until such a backup exists:    
 
     ```bash
     pbm backup

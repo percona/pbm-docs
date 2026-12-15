@@ -15,6 +15,10 @@ By replaying these oplog slices on top of a backup snapshot with the [`pbm oplog
 
     Use the oplog replay functionality with caution, only when you are sure about the starting time from which to replay oplog.
 
+!!! warning "Oplog slices after a restore"
+
+    With `pitr.oplogOnly` enabled, PBM doesn't require a new backup to save oplog slices after a restore. A physical, incremental or external restore replaces the oplog, so the slices saved before and after it belong to different database histories, even if `pbm list` shows a continuous range. Don't replay oplog for a period that includes such a restore. See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
+
 ## Ways to specify time for oplog replay
 
 PBM uses MongoDB's timestamp format for oplog replay, which provides operation-level resolution. Each oplog operation is identified by `(epoch, ordinal)`, where `epoch` is the Unix time in seconds and `ordinal` distinguishes multiple operations within the same second. The specified operation is always included in the replay.

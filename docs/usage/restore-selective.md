@@ -97,7 +97,7 @@ After the restore is complete, do the following:
 {.power-number}
 
 1. Start the balancer and all mongos nodes to reload the sharding metadata.
-2. We recommend to make a fresh backup to serve as the new base for future restores.
+2. Make a fresh backup to serve as the new base for future restores. Enable point-in-time recovery after this backup is complete. See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
 
 ## Next steps
 

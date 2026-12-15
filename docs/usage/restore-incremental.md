@@ -57,7 +57,7 @@ After the restore is complete, do the following:
     
 2. Resync the backup list from the storage. 
 3. Start the balancer and the `mongos` node.
-4. As the general recommendation, make a new base backup to renew the starting point for subsequent incremental backups.
+4. Make a new base backup to renew the starting point for subsequent incremental backups. Enable point-in-time recovery after this backup is complete. See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
 
 
 ## Useful links 
