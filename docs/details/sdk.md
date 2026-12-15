@@ -195,9 +195,11 @@ Use `errors.Is()` to check for these errors:
 
 ## Examples
 
+The examples below are fragments. Each one goes into the `main()` function from [Connect to PBM](#connect-to-pbm), in place of the `GetConfig()` call, and uses its `ctx` and `client` variables. Add the imports that an example needs to the `import` block of that program.
+
 ### Check agent health
 
-This example prints the state of every agent in the cluster, the same way as the `Cluster` section of `pbm status`.
+This example prints the state of every agent in the cluster, the same way as the `Cluster` section of `pbm status`. Add the `github.com/percona/percona-backup-mongodb/sdk/cli` package to the imports.
 
 ```go
 uri := os.Getenv("PBM_MONGODB_URI")
@@ -218,8 +220,6 @@ for rs, nodes := range status {
 }
 ```
 
-Import the `github.com/percona/percona-backup-mongodb/sdk/cli` package for this example.
-
 ??? example "Sample output"
 
     ```{.text .no-copy}
@@ -227,6 +227,8 @@ Import the `github.com/percona/percona-backup-mongodb/sdk/cli` package for this 
     ```
 
 ### List backups and running operations
+
+Add the `errors` package to the imports.
 
 ```go
 backups, err := client.GetAllBackups(ctx)
@@ -256,12 +258,17 @@ for _, l := range locks {
 
 ### Resync the storage and delete a backup
 
+A resync can take a while on a storage with many backups, so this example gives it a separate timeout. The timeout also limits how long `sdk.WaitForResync()` waits if no agent runs the resync. Without it, the call can block forever.
+
 ```go
-cid, err := client.SyncFromStorage(ctx, false)
+resyncCtx, resyncCancel := context.WithTimeout(context.Background(), 5*time.Minute)
+defer resyncCancel()
+
+cid, err := client.SyncFromStorage(resyncCtx, false)
 if err != nil {
 	log.Fatalf("resync: %v", err)
 }
-if err := sdk.WaitForResync(ctx, client, cid); err != nil {
+if err := sdk.WaitForResync(resyncCtx, client, cid); err != nil {
 	log.Fatalf("wait for resync: %v", err)
 }
 
