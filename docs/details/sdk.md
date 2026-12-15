@@ -24,39 +24,31 @@ You can find the source code in the [`sdk` :octicons-link-external-16:](https://
 
 The PBM module path doesn't have a `/v2` suffix. This means you can't add it with a release tag like `@v2.17.1`. Go rejects it with the `module path must match major version` error.
 
-Instead, use the commit that the release tag points to. Go converts it into a pseudo-version for you.
+Instead, use a branch name or a commit hash. Go converts it into a pseudo-version for you.
 
-1. Find the commit hash of the PBM release you need. For example, for PBM 2.17.1:
-
-    ```bash
-    git ls-remote https://github.com/percona/percona-backup-mongodb refs/tags/v2.17.1
-    ```
-
-    ??? example "Sample output"
-
-        ```{.text .no-copy}
-        8d843e5010bd6663889fec7ce57d631333c08d07	refs/tags/v2.17.1
-        ```
-
-2. Add the module to your project using this commit hash:
+* To get the latest PBM release, use the `main` branch. It holds the latest release.
 
     ```bash
-    go get github.com/percona/percona-backup-mongodb@8d843e5010bd6663889fec7ce57d631333c08d07
+    go get github.com/percona/percona-backup-mongodb@main
     ```
 
-    ??? example "Sample output"
+* To get a specific PBM release, use the commit that its tag points to. You can see the commit on the release page on GitHub, or get it with `git ls-remote https://github.com/percona/percona-backup-mongodb refs/tags/v2.17.1`. A short hash is enough. For example, for PBM 2.17.1:
 
-        ```{.text .no-copy}
-        go: added github.com/percona/percona-backup-mongodb v1.8.1-0.20261210125828-8d843e5010bd
-        ```
+    ```bash
+    go get github.com/percona/percona-backup-mongodb@8d843e5
+    ```
 
-    The `v1.8.1-0...` pseudo-version is expected. It points to the PBM 2.17.1 code.
+??? example "Sample output"
 
-3. Import the `sdk` package in your code and run `go mod tidy`.
+    ```{.text .no-copy}
+    go: added github.com/percona/percona-backup-mongodb v1.8.1-0.20261210125828-8d843e5010bd
+    ```
+
+The `v1.8.1-0...` pseudo-version is expected. It points to the PBM 2.17.1 code. Both commands give the same result while 2.17.1 is the latest release. Then import the `sdk` package in your code and run `go mod tidy`.
 
 !!! note
 
-    Always pin the version as shown above. If you run `go mod tidy` or `go get` without a version and before the module is in your `go.mod` file, Go picks the latest tagged version, which is the old PBM 1.8.1. It doesn't have the `sdk` package.
+    Always pass the branch or commit as shown above. If you run `go mod tidy` or `go get` without a version and before the module is in your `go.mod` file, Go picks the latest tagged version, which is the old PBM 1.8.1. It doesn't have the `sdk` package.
 
 The SDK imports the clients for all storage types that PBM supports. Expect your binary to grow by several dozen megabytes.
 
