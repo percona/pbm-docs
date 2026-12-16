@@ -1,38 +1,95 @@
 # Point-in-time recovery from selected databases and collections
 
-Use selective point-in-time recovery (PITR) to restore specific databases or collections from a logical backup. Starting in PBM 2.18.0, you can also use this procedure on sharded clusters. PBM replays chunk splits, merges, and moves for the selected collections up to the recovery time.
+When a bad update hits one collection or someone drops the wrong database, you rarely want to roll back the whole cluster. Selective point-in-time recovery (PITR) lets you bring back only the databases and collections you need. Percona Backup for MongoDB (PBM) restores them from a logical backup and replays their oplog events up to the time you choose. Everything else stays as it is.
+
+!!! admonition "Version added: [2.18.0](../release-notes/2.18.0.md)"
+
+    Selective PITR works on sharded clusters. If the balancer split, merged, or moved chunks of the selected collections during the recovery period, PBM replays those changes as well.
+
+!!! warning "Primary shard changes"
+
+    PBM can't replay a change of a database's primary shard. Whenever you change the primary shard of a database, for example with [`movePrimary` :octicons-link-external-16:](https://www.mongodb.com/docs/manual/reference/command/movePrimary/){:target="_blank"}, take a new logical backup right away. Use that backup as the base for any recovery to a point after the change.
 
 ## Before you start
 
-!!! important "Sharded cluster versions"
+Check the following before you run the restore:
+{.power-number}
 
-    Use this procedure with sharded clusters running Percona Server for MongoDB 7.0 or 8.0. Selective PITR on sharded Percona Server for MongoDB 9.0 clusters requires further validation.
+1. Read the [known limitations for selective backups and restores](../features/known-limitations.md#selective-backups-and-restores). Pay attention to multi-collection transactions, since a selective restore can leave related collections out of sync.
+2. Run [`pbm list`](../reference/pbm-commands.md#pbm-list). Make sure you have a logical backup to start from and that your recovery time falls within one of the ranges in the `PITR` section. The oplog must be continuous from the backup up to that time.
+3. On a sharded cluster, confirm that the primary shard of each database you're restoring didn't change between the backup and the recovery time. If it did, pick a backup taken after the change.
+4. On a sharded cluster, stop the balancer and shut down all `mongos` nodes, as you would for any logical restore. See [Before you start](restore.md#before-you-start) in the logical restore guide.
 
-1. Check the [known limitations for selective backups and restores](../features/known-limitations.md#selective-backups-and-restores).
-2. Run `pbm list` to identify a logical backup and a recovery time. You need continuous oplog coverage from the backup to that time.
-3. On a sharded cluster, check whether the primary shard of any database you want to restore changed between the base backup and the recovery time. If it did, use a new logical backup taken after the change and choose a recovery time after that backup.
+## Choose a base backup
 
-## Restore the specified database or collection to a designated point in time
+Selective PITR always starts from a logical backup. With a full logical backup, you can restore any database or collection it contains. With a selective logical backup, you can restore only the namespaces it includes, and you need to name it with `--base-snapshot`.
 
-Run `pbm restore` with the base snapshot, recovery time, and namespace:
+If you leave out `--base-snapshot`, PBM picks the most recent full backup made before the recovery time. That backup can be physical, and PBM can't restore selected namespaces from a physical backup, so the restore fails. To avoid this, name a logical backup explicitly.
 
-```bash
-pbm restore --base-snapshot '<backup-name>' --time '<timestamp>' \
-    --ns 'sales.orders'
-```
+Whichever backup you choose, the recovery time must be later than that backup.
 
-Replace `<backup-name>` and `<timestamp>` with values from `pbm list`. With a full logical backup, you can specify several namespaces as a comma-separated list. To include all collections in a database, use a quoted pattern such as `'sales.*'`.
+## Restore selected namespaces
 
-To use a selective logical backup, specify it with `--base-snapshot`. PBM can restore only the namespaces included in that backup. If you omit `--base-snapshot`, PBM selects the most recent full backup that precedes the recovery time. Specify a logical backup explicitly if that backup is physical.
-
-To restore a database along with its users and roles, use a database wildcard and add `--with-users-and-roles`:
+Pass the base backup, the recovery time, and the namespaces to [`pbm restore`](../reference/pbm-commands.md#pbm-restore):
 
 ```bash
-pbm restore --time '<timestamp>' --ns 'sales.*' --with-users-and-roles
+pbm restore --base-snapshot=<backup_name> --time="<timestamp>" --ns=<database.collection>
 ```
+
+Take the backup name from the `NAME` column of `pbm list` and the timestamp from a `PITR` range, in the `YYYY-MM-DDTHH:MM:SS` format.
 
 !!! admonition "Version added: [2.14.0](../release-notes/2.14.0.md)"
 
-    Confirm the restore when prompted. To skip confirmation, add `-y` or `--yes`.
+    PBM asks you to confirm the restore before it starts. To skip the prompt, add `-y` or `--yes`.
 
-For information about monitoring the restore, see [View restore progress](restore-progress.md).
+### Restore a single collection
+
+Say a faulty update reached `sales.orders` at 14:32 on December 11, and you want the collection back as it was a minute earlier:
+
+```bash
+pbm restore --base-snapshot=2026-12-10T22:00:05Z --time="2026-12-11T14:31:00" \
+    --ns=sales.orders
+```
+
+### Restore several databases and collections
+
+List the namespaces separated by commas. To include every collection in a database, use `<database>.*`. Quote the value so your shell doesn't expand the asterisk.
+
+```bash
+pbm restore --base-snapshot=2026-12-10T22:00:05Z --time="2026-12-11T14:31:00" \
+    --ns="sales.orders,sales.customers,inventory.*"
+```
+
+You can restore several namespaces from a full backup, or from a selective backup that includes all of them.
+
+### Restore a database with its users and roles
+
+Specify the whole database and add `--with-users-and-roles`:
+
+```bash
+pbm restore --base-snapshot=2026-12-10T22:00:05Z --time="2026-12-11T14:31:00" \
+    --ns="sales.*" --with-users-and-roles
+```
+
+!!! note
+
+    The flag restores only users and roles defined in that database, not the ones defined at the cluster level. It also overwrites existing definitions in the target database. Read the [warnings in the selective restore guide](restore-selective.md#restore-a-database-with-users-and-roles) before you use it.
+
+To follow the restore while it runs, see [View restore progress](restore-progress.md).
+
+## Post-restore steps
+
+When the restore finishes, complete the following steps:
+{.power-number}
+
+1. On a sharded cluster, start the balancer and all `mongos` nodes so they reload the sharding metadata.
+2. Make a fresh backup. The restore changes the oplog timeline, so oplog slices made after the recovery time are no longer valid.
+3. Re-enable point-in-time recovery to resume saving oplog slices.
+
+For the commands, see [Post-restore steps](pitr-tutorial.md#post-restore-steps) in the point-in-time recovery guide.
+
+## Useful links
+
+* [Point-in-time recovery overview](../features/point-in-time-recovery.md)
+* [Make a selective logical backup](backup-selective.md)
+* [Make a selective restore from a logical backup](restore-selective.md)
