@@ -2,8 +2,8 @@
 
 To view a detailed information about a backup, run the following command:
 
-```{.bash data-prompt="$"}
-$ pbm describe-backup <backup-name>
+```bash
+pbm describe-backup <backup-name>
 ```
 
 The output provides the backup name, type, status, size and the information about the cluster topology it was taken in. For [selective backups](../features/selective-backup.md), it also shows the namespaces that were backed up. 
@@ -31,14 +31,36 @@ The output provides the backup name, type, status, size and the information abou
       error: ""
     ```
 
+Starting with version 2.10.0, the command output displays the uncompressed backup size for the whole cluster and the compressed/uncompressed size for each replica set. This helps PBM evaluate the required disk space when doing [physical restores with a fallback directory](../features/physical.md#physical-restores-with-a-fallback-directory).
+
+??? example "Sample output"
+
+    ```{.text .no-copy}
+    pbm describe-backup 2025-06-05T16:57:35Z
+    name: "2025-06-05T16:57:35Z"
+    opid: 6841cc7f1f576b79efb26752
+    type: physical
+    ...
+    status: done
+    size_h: 3.3 GiB
+    size_uncompressed_h: 4.0 GiB
+    ....
+    replsets:
+
+    - name: rs2
+      status: done
+      node: rs202:30202
+      size_h: 3.3 GiB
+      size_uncompressed_h: 3.6 GiB
+
 !!! admonition "Version added: [2.3.0](../release-notes/2.3.0.md)"
 
 You can view the list of collections included in the *logical* or *selective* backup. This simplifies troubleshooting as it helps identify the backup contents for environments where databases are frequently created or dropped.
 
 To view the backup contents, use the `--with-collections` flag:
 
-```{.bash data-prompt="$"}
-$ pbm describe-backup <backup-name> --with-collections
+```bash
+pbm describe-backup <backup-name> --with-collections
 ```
 
 ??? example "Sample output"

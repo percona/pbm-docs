@@ -10,8 +10,8 @@ Creates a backup snapshot and saves it in the remote backup storage.
 
 The command has the following syntax:
 
-```{.bash data-prompt="$"}
-$ pbm backup [<flags>]
+```bash
+pbm backup [<flags>]
 ```
 
 For more information about using `pbm backup`, see [Starting a backup](../usage/start-backup.md)
@@ -27,7 +27,7 @@ The command accepts the following flags:
 | `--num-parallel-collections`| Sets the number of collections to process in parallel during a specific logical backup. When undefined, `pbm-agent` processes the number of parallel collections defined for the `backup.numParallelCollections` configuration parameter. If that is undefined, the default number of collections to process in parallel is the half of the number of logical CPUs. Available starting with version 2.7.0.|
 | `-o`, `--out=text`    | Shows the output format as either plain text or a JSON object. Supported values: `text`, `json` |
 | `--wait`       | Wait for the backup to finish. The flag blocks the shell session.|
-| `--wait-time`  | The time to wait for PBM to report the status of the command execution. Use this flag together with the `--wait` flag. You can specify the duration in minutes or hours (e.g. 5m, 1h). <br><br>When not set, PBM waits till the command executes. <br><br>If it takes longer than the defined waiting time to execute the command, PBM prints the `Operation is in progress. Check pbm status and logs` error message and unblocks the shell session. The `pbm-agent` continues to execute the command enabling you to track its progress via the `pbm status` command. Available starting with version 2.6.0.| 
+| `--wait-time`  | The time to wait for PBM to report the status of the command execution. Use this flag together with the `--wait` flag. You can specify the duration in minutes or hours (for example 5m, 1h). <br><br>When not set, PBM waits till the command executes. <br><br>If it takes longer than the defined waiting time to execute the command, PBM prints the `Operation is in progress. Check pbm status and logs` error message and unblocks the shell session. The `pbm-agent` continues to execute the command enabling you to track its progress via the `pbm status` command. Available starting with version 2.6.0.| 
 | `-l`, `--list-files` | For external backups only. Shows the list of files per node to copy.|
 | `--ns="database.collection"`| Makes a logical backup of the specified namespace - the database and collection(s). To back up all collections in the database, specify the value in the `--ns="database.*"` format. Starting with version 2.8.0, you can pass multiple namespaces as a comma-separated list for the backup. The format is `ns=db1.*,db2.coll2,db3.coll1,db3.collX` .|
 
@@ -46,8 +46,8 @@ Closes the `backupCursor` and finishes the external backup. Must be run after ru
 
 The command has the following syntax:
 
-```{.bash data-prompt="$"}
-$ pbm backup-finish [backup-name] 
+```bash
+pbm backup-finish [backup-name] 
 ```
 
 ## pbm cancel-backup
@@ -74,7 +74,7 @@ Deletes outdated backup snapshots and point-in-time recovery oplog slices.
 
 The command has the following syntax:
 
-```{.bash data-prompt="$"}
+```bash
 pbm cleanup [<flags>]
 ```
 
@@ -82,9 +82,10 @@ The command accepts the following flags:
 
 | Flag                     | Description               |
 | ------------------------ | ------------------------- |
-| `--older-than=TIMESTAMP` | Deletes backups older than date / time specified in the format:<br> - `%Y-%M-%DT%H:%M:%S` (e.g. 2020-04-20T13:13:20), <br> - `%Y-%M-%D` (e.g. 2020-04-20), <br> - `XXd` (e.g. 30d). Only days are supported|
+| `--older-than=TIMESTAMP` | Deletes backups older than date / time specified in the format:<br> - `%Y-%M-%DT%H:%M:%S` (for example 2020-04-20T13:13:20), <br> - `%Y-%M-%D` (for example 2020-04-20), <br> - `XXd` (for example 30d). Only days are supported|
+| `--profile=PROFILE_NAME` | Specifies the configuration profile for the storage to clean up. If not specified, cleanup runs on the main storage. Available starting with version 2.13.0|
 | `-w`, `--wait`           | Wait for the cleanup to finish. The flag blocks the shell session|
-| `--wait-time`  | The time to wait for PBM to report the status of the command execution. Use this flag together with the `--wait` flag. You can specify the duration in minutes or hours (e.g. 5m, 1h). <br><br>When not set, PBM waits till the command executes. <br><br>If it takes longer than the defined waiting time to execute the command, PBM prints the `Operation is in progress. Check pbm status and logs` error message and unblocks the shell session. The `pbm-agent` continues to execute the command enabling you to track its progress via the `pbm status` command. Available starting with version 2.6.0.| 
+| `--wait-time`  | The time to wait for PBM to report the status of the command execution. Use this flag together with the `--wait` flag. You can specify the duration in minutes or hours (for example 5m, 1h). <br><br>When not set, PBM waits till the command executes. <br><br>If it takes longer than the defined waiting time to execute the command, PBM prints the `Operation is in progress. Check pbm status and logs` error message and unblocks the shell session. The `pbm-agent` continues to execute the command enabling you to track its progress via the `pbm status` command. Available starting with version 2.6.0.| 
 | `-y`, `--yes`            | Cleans up the data storage without asking for a user's confirmation|
 | `--dry-run`              | Checks for the old data to be deleted without deleting it. Allows to verify what data to delete| 
 
@@ -95,21 +96,22 @@ Sets, changes or lists Percona Backup for MongoDB configuration.
 
 The command has the following syntax:
 
-```{.bash data-prompt="$"}
-$ pbm config [<flags>] [<key>]
+```bash
+pbm config [<flags>] [<key>]
 ```
 
 The command accepts the following flags:
 
 | Flag               | Description                           |
 | ------------------ | ------------------------------------- | 
-| `--force-resync`   | Resync PBM's metadata (backup, point-in-time recovery chunks, restore) stored within PBM control collections with the data from the current storage|            
+| `--force-resync`   | Resync PBM's metadata (backup, point-in-time recovery chunks, restore) stored within PBM control collections with the data from the current storage. <br> Starting with version 2.10.0, PBM retrieves restore metadata from the storage only for the latest restore to improve resync performance. To retrieve the full restore history, also add the `--include-restores` flag. Resync for backup and point-in-time recovery chunks remains unchanged.|            
 | `--list`           | List current settings                  |
 | `--file=FILE`      | Upload the config information from a YAML file   |
 | `--set=SET`        | Set a new config option value. Specify the option in the `<key.name=value>` format.                                    |
 | `-o`, `--out=text` | Shows the output format as either plain text or a JSON object. Supported values: text, json                      |
 | `-w`, `--wait`     | Wait for resync of the backup list with the storage to finish. You can only use this flag together with the `--force-resync` flag.|
-| `--wait-time`  | The time to wait for PBM to report the status of the resync execution. Use this flag together with the `--wait` flag. You can specify the duration in minutes or hours (e.g. 5m, 1h). <br><br>When not set, PBM waits till the command executes. <br><br>If it takes longer than the defined waiting time to execute the command, PBM prints the `Operation is in progress. Check pbm status and logs` error message and unblocks the shell session. The `pbm-agent` continues to execute the command enabling you to track its progress via the `pbm status` command. Available starting with version 2.6.0.| 
+| `--wait-time`  | The time to wait for PBM to report the status of the resync execution. Use this flag together with the `--wait` flag. You can specify the duration in minutes or hours (for example 5m, 1h). <br><br>When not set, PBM waits till the command executes. <br><br>If it takes longer than the defined waiting time to execute the command, PBM prints the `Operation is in progress. Check pbm status and logs` error message and unblocks the shell session. The `pbm-agent` continues to execute the command enabling you to track its progress via the `pbm status` command. Available starting with version 2.6.0.| 
+| `--include-restores`| Resync the full restore metadata history from the storage. Use this flag together with the `--force-resync` flag. Note that retrieving the full restore history may affect resync performance. Available starting with version 2.10.0. |
 
 
 ??? "PBM configuration output"
@@ -157,15 +159,16 @@ Deletes the specified backup snapshot or all backup snapshots that are older tha
 
 The following is the command syntax:
 
-```{.bash data-prompt="$"}
-$ pbm delete-backup [<flags>] [<name>]
+```bash
+pbm delete-backup [<flags>] [<name>]
 ```
 
 The command accepts the following flags:
 
 | Flag                     | Description             |
 | ------------------------ | ----------------------- |
-| `--older-than=TIMESTAMP` | Deletes backups older than date / time specified in the format:<br> - `%Y-%M-%DT%H:%M:%S` (e.g. 2023-04-20T13:13:20) or <br> - `%Y-%M-%D` (e.g. 2023-04-20)|
+| `--older-than=TIMESTAMP` | Deletes backups older than date / time specified in the format:<br> - `%Y-%M-%DT%H:%M:%S` (for example 2023-04-20T13:13:20) or <br> - `%Y-%M-%D` (for example 2023-04-20)|
+| `--profile=PROFILE_NAME` | Specifies the configuration profile for the storage from which to delete backups. If not specified, deletion runs on the main storage. Available starting with version 2.13.0|
 | `--type=TYPE`           | Deletes backups of the specified type. Must be used together with the `-older-than` flag. Available starting with version 2.4.0|
 | `--force`                | Forcibly deletes backups without asking for user's confirmation. Deprecated. Use the `--yes` flag instead. |
 | `-y`, `--yes`            | Deletes backups without asking for user's confirmation |
@@ -177,7 +180,7 @@ Deletes oplog slices produced for Point-in-Time Recovery.
 
 The command has the following syntax:
 
-```{.bash data-prompt="$"}
+```bash
 pbm delete-pitr [<flags>]
 ```
 
@@ -186,44 +189,29 @@ The command accepts the following flags:
 | Flag                     | Description               |
 | ------------------------ | ------------------------- |
 | `-a`, `--all`            | Deletes all oplog slices. Deprecated. Use the `--older-than flag instead`  |
-| `--older-than=TIMESTAMP` | Deletes oplog slices older than date / time specified in the format: <br> - `%Y-%M-%DT%H:%M:%S` (e.g. 2020-04-20T13:13:20) or <br> - `%Y-%M-%D` (e.g. 2020-04-20) <br><br> When you specify a timestamp, Percona Backup for MongoDB rounds it down to align with the completion time of the closest backup snapshot and deletes oplog slices that precede this time. Thus, extra slices remain. This is done to ensure oplog continuity. To illustrate, the PITR time range is `2021-08-11T11:16:21 - 2021-08-12T08:55:25` and backup snapshots are: <br><br> `2021-08-12T08:49:46Z 13.49MB [restore_to_time: 2021-08-12T08:50:06]` <br> `2021-08-11T11:36:17Z 7.37MB [restore_to_time: 2021-08-11T11:36:38]`<br> <br> Say you specify the timestamp `2021-08-11T19:16:21`. The closest backup is `2021-08-11T11:36:17Z 7.37KB [restore_to_time: 2021-08-11T11:36:38]`. PBM rounds down the timestamp to `2021-08-11T11:36:38` and deletes all slices that precede this time. As a result, your PITR time range is `2021-08-11T11:36:38 - 2021-08-12T09:00:25`. <br><br> **NOTE**: Percona Backup for MongoDB doesn’t delete the oplog slices that follow the most recent backup. This is done to ensure point in time recovery from that backup snapshot. For example, if the snapshot is `2021-07-20T07:05:23Z [restore_to_time: 2021-07-21T07:05:44]` and you specify the timestamp `2021-07-20T07:05:45`, Percona Backup for MongoDB deletes only slices that were made before `2021-07-20T07:05:23Z`.|
+| `--older-than=TIMESTAMP` | Deletes oplog slices older than date / time specified in the format: <br> - `%Y-%M-%DT%H:%M:%S` (for example 2020-04-20T13:13:20) or <br> - `%Y-%M-%D` (for example 2020-04-20) <br><br> When you specify a timestamp, Percona Backup for MongoDB rounds it down to align with the completion time of the closest backup snapshot and deletes oplog slices that precede this time. Thus, extra slices remain. This is done to ensure oplog continuity. To illustrate, the PITR time range is `2021-08-11T11:16:21 - 2021-08-12T08:55:25` and backup snapshots are: <br><br> `2021-08-12T08:49:46Z 13.49MB [restore_to_time: 2021-08-12T08:50:06]` <br> `2021-08-11T11:36:17Z 7.37MB [restore_to_time: 2021-08-11T11:36:38]`<br> <br> Say you specify the timestamp `2021-08-11T19:16:21`. The closest backup is `2021-08-11T11:36:17Z 7.37KB [restore_to_time: 2021-08-11T11:36:38]`. PBM rounds down the timestamp to `2021-08-11T11:36:38` and deletes all slices that precede this time. As a result, your PITR time range is `2021-08-11T11:36:38 - 2021-08-12T09:00:25`. <br><br> **NOTE**: Percona Backup for MongoDB doesn’t delete the oplog slices that follow the most recent backup. This is done to ensure point in time recovery from that backup snapshot. For example, if the snapshot is `2021-07-20T07:05:23Z [restore_to_time: 2021-07-21T07:05:44]` and you specify the timestamp `2021-07-20T07:05:45`, Percona Backup for MongoDB deletes only slices that were made before `2021-07-20T07:05:23Z`.|
 | `--force`                | Forcibly deletes oplog slices without asking a user’s confirmation. Deprecated. Use the `-y`/`--yes` flag instead.  |
 | `-o`, `--out=json`       | Shows the output as either the plain text (default) or a JSON object. Supported values: `text`, `json`.   |
 | `--yes`                  | Deletes backups without asking for user's confirmation |
 | `--dry-run`              | Prints the list of oplog slices to be deleted without deleting them. You can use the flag to check what exactly will be deleted. Available starting with version 2.4.0. | 
 | `-w`, `--wait`          | Wait for the deletion operation to complete. |
-| `--wait-time`  | The time to wait for PBM to report the status of the command execution. Use this flag together with the `--wait` flag. You can specify the duration in minutes or hours (e.g. 5m, 1h). <br><br>When not set, PBM waits till the command executes. <br><br>If it takes longer than the defined waiting time to execute the command, PBM prints the `Operation is in progress. Check pbm status and logs` error message and unblocks the shell session. The `pbm-agent` continues to execute the command enabling you to track its progress via the `pbm status` command. Available starting with version 2.6.0.| 
-
+| `--wait-time`  | The time to wait for PBM to report the status of the command execution. Use this flag together with the `--wait` flag. You can specify the duration in minutes or hours (for example 5m, 1h). <br><br>When not set, PBM waits till the command executes. <br><br>If it takes longer than the defined waiting time to execute the command, PBM prints the `Operation is in progress. Check pbm status and logs` error message and unblocks the shell session. The `pbm-agent` continues to execute the command enabling you to track its progress via the `pbm status` command. Available starting with version 2.6.0.| 
 
 ## pbm describe-backup
 
 Provides the detailed information about a backup:
 
-- backup name
-- type
-- status
-- namespaces - what was backed up during a selective backup
-- size
-- error message for failed backup
-- last write timestamp 
-- last write time - human-readable indication of the last write 
-- last transition time - the timestamp when a backup changed its status
-- cluster information: the replica set name, the backup status on this replica set, whether it is used as a config server replica set, last write timestamp
-- replica set info: name, backup status, last write timestamp and last transition time, `mongod` security options, if encryption is configured.
-- for snapshot-based backups, provides the list of files being copied
-- for logical and selective backups, provides the list of collections included in the backup. Available with version 2.3.0.
-
 The command has the following syntax:
 
-```{.bash data-prompt="$"}
-$ pbm describe-backup [<backup-name>] [<flags>] 
+```bash
+pbm describe-backup [<backup-name>] [<flags>] 
 ```
 
-| Flag                  | Description                           |
-| --------------------- | ------------------------------------- |
-| `-o`, `--out=text`    | Shows the status as either plain text or a JSON object. Supported values: `text`, `json`|
-| `-l`, `--list-files`  | Shows the list of files being copied for snapshot-based backups |
-| `--with-collections`  | Shows the collections included in the backup. For logical and selective backups only. Available with version 2.3.0.
+| Flag                  | Description                                                                                                         |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `-o`, `--out=text`    | Shows the status as either plain text or a JSON object. Supported values: `text`, `json`                          |
+| `-l`, `--list-files`  | Shows the list of files being copied for snapshot-based backups                                                     |
+| `--with-collections`  | Shows the collections included in the backup. For logical and selective backups only. Available with version 2.3.0. |
 
 ### Output
 
@@ -259,7 +247,24 @@ The output document contains the following fields:
           "last_write_time": "2022-09-30T14:02:49Z",
           "last_transition_time": "2022-09-30T14:02:53Z",
           "configsvr": true,
-          "security": {}
+          "security": {
+            "enableEncryption": true,
+            "kmip": {
+              "serverName": "cosmian",
+              "port": 5696,
+              "clientCertificateFile": "/etc/pykmip/mongod.pem",
+              "serverCAFile": "/etc/pykmip/ca.crt",
+              "keyIdentifier": "cbe0a6b4-7d7a-47c3-aa40-39abfc9a6f96"
+            },
+            "vault": {
+              "serverName": "cosmian",
+              "port": 5696,
+              "tokenFile": "/etc/vault/token",
+              "secret": "secret/data/mongo",
+              "secretVersion": 5,
+              "disableTLSForTesting": false
+            }
+          }
         },
         {...},
         {...}
@@ -267,25 +272,132 @@ The output document contains the following fields:
     }
     ```
 
-| Field       | Description |
-| ----------- | ----------- |
-| `name`      | The backup name |
-| `opid`      | A unique identifier of an operation |
-| `type`      | The backup type. Supported values: logical, physical, incremental, external |
-| `last_write_ts` | The timestamp of the last write |
-| `last_transition_ts` | The timestamp when a backup changed its status |
-| `last_write_time` | The human-readable indication of the last write |
-| `last_transition_time` | The human-readable indication of the time when a backup changed its status|
-| `namespaces` | The list of namespaces included in the backup. Available for selective backup |
-| `mongodb_version` | The MongoDB version |
-| `fcv` | The feature compatibility version |
-| `pbm_version` | The Percona Backup for MongoDB version |
-| `status` | The backup status. Supported values: running, dumpDone, done, copyReady, error, canceled |
-| `size` | The backup size in bytes |
-| `size_h` | The backup size in human-readable format |
-| `error`  | The error message for a failed backup |
-| `replsets` | The list of replica sets included in the backup. Each replica set has the following fields: <br> - `name` - the replica set name <br> - `status` - the backup status on this replica set <br> - `node` - the node name and port <br> - `last_write_ts` - the timestamp of the last write <br> - `last_transition_ts` - the timestamp when a backup changed its status <br> - `last_write_time` - the human-readable indication of the last write <br> - `last_transition_time` - the human-readable indication of the time when a backup changed its status <br> - `security` - the security options of the `mongod` process <br> - `configsvr` - indicates that this is a config server replica set |
+<!-- This table uses HTML because it contains an unordered list in a cell. It's easier to maintain than standard Markdown table notation. -->
 
+<table>
+  <thead>
+
+    <tr>
+      <th>Field</th>
+      <th>Description</th>
+    </tr>
+
+  </thead>
+  <tbody>
+
+    <tr>
+      <td> <code>name</code> </td>
+      <td>The backup name</td>
+    </tr>
+    <tr>
+      <td> <code>opid</code> </td>
+      <td>A unique identifier of an operation</td>
+    </tr>
+    <tr>
+      <td> <code>type</code> </td>
+      <td>The backup type. Supported values: logical, physical, incremental, external</td>
+    </tr>
+    <tr>
+      <td> <code>last_write_ts</code> </td>
+      <td>The timestamp of the last write</td>
+    </tr>
+    <tr>
+      <td> <code>last_transition_ts</code> </td>
+      <td>The timestamp when a backup changed its status</td>
+    </tr>
+    <tr>
+      <td> <code>last_write_time</code> </td>
+      <td>The human-readable indication of the last write</td>
+    </tr>
+    <tr>
+      <td> <code>last_transition_time</code> </td>
+      <td>The human-readable indication of the time when a backup changed its status</td>
+    </tr>
+    <tr>
+      <td> <code>namespaces</code> </td>
+      <td>The list of namespaces included in the backup. Available for selective backup</td>
+    </tr>
+    <tr>
+      <td> <code>mongodb_version</code> </td>
+      <td>The MongoDB version</td>
+    </tr>
+    <tr>
+      <td> <code>fcv</code> </td>
+      <td>The feature compatibility version</td>
+    </tr>
+    <tr>
+      <td> <code>pbm_version</code> </td>
+      <td>The Percona Backup for MongoDB version</td>
+    </tr>
+    <tr>
+      <td> <code>status</code> </td>
+      <td>The backup status. Supported values: running, dumpDone, done, copyReady, error, canceled</td>
+    </tr>
+    <tr>
+      <td> <code>size</code> </td>
+      <td>The backup size in bytes</td>
+    </tr>
+    <tr>
+      <td> <code>size_h</code> </td>
+      <td>The backup size in human-readable format</td>
+    </tr>
+    <tr>
+      <td> <code>error</code> </td>
+      <td>The error message for a failed backup</td>
+    </tr>
+    <tr>
+      <td> <code>replsets</code> </td>
+      <td>The list of replica sets included in the backup. Each replica set has the following fields: 
+        <ul>
+          <li> <code>name</code> - the replica set name</li>
+          <li> <code>status</code> - the backup status on this replica set</li>
+          <li> <code>node</code> - the node name and port</li>
+          <li> <code>files</code> - list of backup files (only populated for snapshot-based backups)</li>
+          <li> <code>size</code> - size of the backup in bytes</li>
+          <li> <code>size_h</code> - human-readable size string (for example, "1.5 GiB")</li>
+          <li> <code>size_uncompressed</code> - uncompressed size of the backup in bytes</li>
+          <li> <code>size_uncompressed_h</code> - human-readable uncompressed size string (for example, "1.6 GiB")</li>
+          <li> <code>error</code> - the error message for failed backup</li>
+          <li> <code>last_write_ts</code> - MongoDB Timestamp-style value of the last write operation (for example, <code>1662039300,2</code>)</li>
+          <li> <code>last_transition_ts</code> - MongoDB Timestamp-style value of the last status transition (for example, <code>1662039300,2</code>)</li>
+          <li> <code>last_write_time</code> - the human-readable indication of the last write</li>
+          <li> <code>last_transition_time</code> - the human-readable indication of the time when a backup changed its status</li>
+          <li> <code>security</code> - the security options of the <code>mongod</code> process. Contains the following configuration options:
+            <ul>
+              <li> <code>enableEncryption</code> - boolean flag indicating if encryption at rest is enabled.</li>
+              <li> <code>encryptionCipherMode</code> - cipher mode used for encryption (for example, "AES256-CBC", "AES256-GCM").</li>
+              <li> <code>encryptionKeyFile</code> - path to the local key file for encryption.</li>
+              <li> <code>relaxPermChecks</code> - boolean to relax permission checks on encryption key files.</li>
+              <li> <code>vault</code> - when using HashiCorp Vault as the key management service:
+                <ul>
+                  <li> <code>serverName</code> - Vault server hostname.</li>
+                  <li> <code>port</code> - Vault server port.</li>
+                  <li> <code>tokenFile</code> - path to the file containing the Vault token.</li>
+                  <li> <code>secret</code> - Vault secret name/path.</li>
+                  <li> <code>secretVersion</code> - version number of the Vault secret. Requires Percona Server for MongoDB 7.0.22-12 and 8.0.12-4 or higher.</li>
+                  <li> <code>disableTLSForTesting</code> - flag to disable TLS (testing only).</li>
+                </ul>
+              </li>
+              <li> <code>kmip</code> - when using Key Management Interoperability Protocol (KMIP) as the key management service:
+                <ul>
+                  <li> <code>serverName</code> - KMIP server hostname.</li>
+                  <li> <code>port</code> - KMIP server port.</li>
+                  <li> <code>clientCertificateFile</code> - client certificate for KMIP authentication.</li>
+                  <li> <code>serverCAFile</code> - CA certificate for server verification.</li>
+                  <li> <code>keyIdentifier</code> - unique identifier for the encryption key. Requires Percona Server for MongoDB 7.0.22-12 and 8.0.12-4 or higher.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li> <code>configsvr</code> - indicates that this is a config server replica set</li>
+          <li> <code>configshard</code> - indicates that this is a config shard replica set</li>
+          <li> <code>collections</code> - the list of collections included in the backup for logical and selective backups. This field is populated only when <code>--with-collections</code> is used. Available since 2.3.0.</li>
+        </ul>
+      </td>
+    </tr>
+
+  </tbody>
+</table>
 
 ## pbm describe-restore
 
@@ -308,8 +420,8 @@ For **physical backups only**, the following additional information is provided:
 
 The command has the following syntax:
 
-```{.bash data-prompt="$"}
-$ pbm describe-restore [<restore-timestamp>] [<flags>] 
+```bash
+pbm describe-restore [<restore-timestamp>] [<flags>] 
 ```
 
 The command accepts the following flags:
@@ -408,8 +520,8 @@ Generates the report with the detailed information about a specific backup or a 
 
 The command has the following syntax:
 
-```{.bash data-prompt="$"}
-$ pbm diagnose --path path --name <backup-name> --opid <OPID>
+```bash
+pbm diagnose --path path --name <backup-name> --opid <OPID>
 ```
 
 The command accepts the following flags:
@@ -428,27 +540,53 @@ Returns the help information about `pbm` commands.
 
 ## pbm list
 
-Provides the list of backups. In versions 1.3.4 and earlier, the command lists all backups and their states. Backup states are the following:
+Provides the list of backups and their states in a tabular format, making backup information easier to read and scan.
 
 * In progress - A backup is running
 * Canceled - A backup was canceled
 * Error - A backup was finished with an error
 * No status means a backup is complete
 
-As of version 1.4.0, only successfully completed backups are listed. To view currently information about a running or a failed backup, run [`pbm status`](#pbm-status).
+Only successfully completed backups are listed. To view information about a running or a failed backup, run [`pbm status`](#pbm-status).
 
 When Point-in-Time Recovery is enabled, the `pbm list` also provides the list of valid time ranges for recovery and point-in-time recovery status.
 
 The command has the following syntax:
 
-```{.bash data-prompt="$"}
-$ pbm list [<flags>]
+```bash
+pbm list [<flags>]
 ```
+
+**Select a storage when listing backups**
+
+If you use multiple storages, you can list backups from a specific storage using the `--profile` flag:
+
+- `--profile=main` to list backups from the main storage
+
+- `--profile=<profile_name>` to list backups from an external storage configured as a profile
+
+**Example:**
+
+```bash
+pbm list --profile=main
+pbm list --profile=minio
+```
+**Sample output**
+```bash
+Backup snapshots:
+NAME                  TYPE     PROFILE   SELECTIVE  BASE   RESTORE TIME
+2024-10-10T10:00:00Z  logical  main      no         no     2024-10-10T10:05:00Z
+2024-10-11T12:00:00Z  physical s3-west   no         no     2024-10-11T12:01:00Z
+```
+
+For details and naming rules (reserved values and invalid empty profile), see the section [Select a storage with --profile](../features/multi-storage.md#select-a-storage-with---profile).
+
 
 The command accepts the following flags:
 
 | Flag                | Description                      |
 | ------------------- | -------------------------------- |
+| `--profile`         | Selects the storage to `--profile=main` for the main storage, or `<profile_name>` for an external storage profile. If omitted, the default storage is used.                              |
 | `--restore`         | Shows last N restores. Starting with version 2.0, the output shows restore names instead of backup names, as multiple restores can be done from a single backup.           |
 | `--size=0`          | Shows last N backups.  It also provides the information whether the restore is a selective one.         |
 | `-o`, `--out=text`  | Shows the output format as either plain text or a JSON object. Supported values: `text`, `json`                 |
@@ -568,8 +706,8 @@ Shows log information from all `pbm-agent` processes.
 
 The command has the following syntax:
 
-```{.bash data-prompt="$"}
-$ pbm logs [<flags>]
+```bash
+pbm logs [<flags>]
 ```
 
 The command accepts the following flags:
@@ -582,7 +720,7 @@ The command accepts the following flags:
 | `-n`, `--node=NODE`     | Shows logs for a specified node or a replica set.<br> Specify the node in the format `replset[/host:port]` |
 | `-f`, `--follow`        | Follow log output. Allow to view the logs dynamically |
 | `-s`, `--severity=I`    | Shows logs filtered by severity level.<br> Supported levels are (from low to high): D - Debug, I - Info (default), W - Warning, E - Error, F - Fatal.<br><br> The output includes both the specified severity level and all higher ones |
-| `--timezone`=TIMEZONE   | Timezone of the log output. <br>Supported values: `UTC` (default), `local` or the timezone in the [IANA timezone format](https://en.wikipedia.org/wiki/Tz_database) (e.g. `America/New_York`)
+| `--timezone=TIMEZONE`   | Timezone of the log output. <br>Supported values: `UTC` (default), `local` or the timezone in the [IANA timezone format](https://en.wikipedia.org/wiki/Tz_database) (for example `America/New_York`)
 | `-i`, `--opid=OPID`     | Show logs for an operation in progress. The operation is identified by the OpID |
 | `-x`, `--extra`         | Show extra data in the text format |
 
@@ -617,8 +755,8 @@ To learn more about the usage, refer to Point-in-Time Recovery oplog replay.
 
 The command has the following syntax:
 
-```{.bash data-prompt="$"}
-$ pbm oplog-replay [<flags>]
+```bash
+pbm oplog-replay [<flags>]
 ```
 
 The command accepts the following flags:
@@ -629,7 +767,7 @@ The command accepts the following flags:
 | `end=timestamp`         | The end time for the oplog replay.   |
 | `--replset-remapping`   | Maps the replica set names for the oplog replay. The value format is `to_name_1=from_name_1,to_name_2=from_name_2`. |
 | `-w`, `--wait`          | Wait for the oplog replay operation to complete. |
-| `--wait-time`  | The time to wait for PBM to report the status of the oplog replay execution. Use this flag together with the `--wait` flag. You can specify the duration in minutes or hours (e.g. 5m, 1h). <br><br>When not set, PBM waits till the command executes. <br><br>If it takes longer than the defined waiting time to execute the command, PBM prints the `Operation is in progress. Check pbm status and logs` error message and unblocks the shell session. The `pbm-agent` continues to execute the command enabling you to track its progress via the `pbm status` command. Available starting with version 2.6.0.| 
+| `--wait-time`  | The time to wait for PBM to report the status of the oplog replay execution. Use this flag together with the `--wait` flag. You can specify the duration in minutes or hours (for example 5m, 1h). <br><br>When not set, PBM waits till the command executes. <br><br>If it takes longer than the defined waiting time to execute the command, PBM prints the `Operation is in progress. Check pbm status and logs` error message and unblocks the shell session. The `pbm-agent` continues to execute the command enabling you to track its progress via the `pbm status` command. Available starting with version 2.6.0.| 
 
 
 ## pbm profile add
@@ -640,8 +778,8 @@ To learn more about configuration profiles, see [Multiple storages for backups](
 
 The command has the following syntax:
 
-```{.bash data-prompt="$"}
-$ pbm profile add [<flags>] <profile-name> <path/to/profile.yaml>
+```bash
+pbm profile add [<flags>] <profile-name> <path/to/profile.yaml>
 ``` 
 
 The command accepts the following flags:
@@ -650,7 +788,7 @@ The command accepts the following flags:
 | ----------------------- | ------------------------------------ |
 | --sync                  | Add a profile defining an external storage and sync the backup list from this storage|
 |--wait                   | Wait for the profile to be added. The flag blocks the shell session.|
-| `--wait-time`  | The time to wait for PBM to report the status of adding the profile and backup sync. Use this flag together with the `--wait` flag. You can specify the duration in minutes or hours (e.g. 5m, 1h). <br><br>When not set, PBM waits till the command executes. <br><br>If it takes longer than the defined waiting time to execute the command, PBM prints the `Operation is in progress. Check pbm status and logs` error message and unblocks the shell session. The `pbm-agent` continues to execute the command enabling you to track its progress via the `pbm status` command. Available starting with version 2.6.0.|
+| `--wait-time`  | The time to wait for PBM to report the status of adding the profile and backup sync. Use this flag together with the `--wait` flag. You can specify the duration in minutes or hours (for example 5m, 1h). <br><br>When not set, PBM waits till the command executes. <br><br>If it takes longer than the defined waiting time to execute the command, PBM prints the `Operation is in progress. Check pbm status and logs` error message and unblocks the shell session. The `pbm-agent` continues to execute the command enabling you to track its progress via the `pbm status` command. Available starting with version 2.6.0.|
 |-o, --out=text           | Shows the output format as either plain text or a JSON object. Supported values: `text`, `json`|
 
 ??? admonition "Add profile"
@@ -667,8 +805,8 @@ Provides information about [configuration profiles](../features/multi-storage.md
 
 The command has the following syntax:
 
-```{.bash data-prompt="$"}
-$ pbm profile list [<flags>]
+```bash
+pbm profile list [<flags>]
 ```
 
 The command accepts the following flags:
@@ -702,8 +840,8 @@ Removes the specified configuration profile from PBM.
 
 The command has the following syntax:
 
-```{.bash data-prompt="$"}
-$ pbm profile remove <profile-name> [<flags>]
+```bash
+pbm profile remove <profile-name> [<flags>]
 ```
 
 The command accepts the following flags:
@@ -711,7 +849,7 @@ The command accepts the following flags:
 | Flag                    | Description                          |
 | ----------------------- | ------------------------------------ |
 | `--wait`                | Wait for the profile to be removed. The flag blocks the shell session.|
-| `--wait-time`  | The time to wait for PBM to report the status of the profile removal. Use this flag together with the `--wait` flag. You can specify the duration in minutes or hours (e.g. 5m, 1h). <br><br>When not set, PBM waits till the command executes. <br><br>If it takes longer than the defined waiting time to execute the command, PBM prints the `Operation is in progress. Check pbm status and logs` error message and unblocks the shell session. The `pbm-agent` continues to execute the command enabling you to track its progress via the `pbm status` command. Available starting with version 2.6.0.|
+| `--wait-time`  | The time to wait for PBM to report the status of the profile removal. Use this flag together with the `--wait` flag. You can specify the duration in minutes or hours (for example 5m, 1h). <br><br>When not set, PBM waits till the command executes. <br><br>If it takes longer than the defined waiting time to execute the command, PBM prints the `Operation is in progress. Check pbm status and logs` error message and unblocks the shell session. The `pbm-agent` continues to execute the command enabling you to track its progress via the `pbm status` command. Available starting with version 2.6.0.|
 | `-o`, `--out=text`      | Shows the output format as either plain text or a JSON object. Supported values: `text`, `json` |
 
 ??? admonition "Delete profile"
@@ -728,8 +866,8 @@ Shows the external storage configuration according to the specified configuratio
 
 The command has the following syntax:
 
-```{.bash data-prompt="$"}
-$ pbm profile show <profile-name> [<flags>]
+```bash
+pbm profile show <profile-name> [<flags>]
 ```
 
 The command accepts the following flags:
@@ -759,8 +897,8 @@ Syncs the backup list from the external storage according to the specified confi
 
 The command has the following syntax:
 
-```{.bash data-prompt="$"}
-$ pbm profile sync <profile-name> [<flags>]
+```bash
+pbm profile sync <profile-name> [<flags>]
 ```
 
 The command accepts the following flags:
@@ -770,7 +908,7 @@ The command accepts the following flags:
 | `--all`                 | Syncs backup lists from all the storages.|
 | `--clear`               | Clears the backup list from the storage. To clear the backup list from a specific storage, pass the profile name. When used with `--all`, clears backup lists from all storages. |
 | `--wait`                | Wait for the profile to be synced. The flag blocks the shell session.|
-| `--wait-time`  | The time to wait for PBM to report the status of the profile sync. Use this flag together with the `--wait` flag. You can specify the duration in minutes or hours (e.g. 5m, 1h). <br><br>When not set, PBM waits till the command executes. <br><br>If it takes longer than the defined waiting time to execute the command, PBM prints the `Operation is in progress. Check pbm status and logs` error message and unblocks the shell session. The `pbm-agent` continues to execute the command enabling you to track its progress via the `pbm status` command. Available starting with version 2.6.0.|
+| `--wait-time`  | The time to wait for PBM to report the status of the profile sync. Use this flag together with the `--wait` flag. You can specify the duration in minutes or hours (for example 5m, 1h). <br><br>When not set, PBM waits till the command executes. <br><br>If it takes longer than the defined waiting time to execute the command, PBM prints the `Operation is in progress. Check pbm status and logs` error message and unblocks the shell session. The `pbm-agent` continues to execute the command enabling you to track its progress via the `pbm status` command. Available starting with version 2.6.0.|
 | `-o`, `--out=text`      | Shows the output format as either plain text or a JSON object. Supported values: `text`, `json` |
 
 
@@ -780,8 +918,8 @@ Restores database from a specified backup / to a specified point in time. Depend
 
 The command has the following syntax:
 
-```{.bash data-prompt="$"}
-$ pbm restore [<flags>] [<backup_name>]
+```bash
+pbm restore [<flags>] [<backup_name>]
 ```
 
 For more information about using `pbm restore`, see [Restoring a backup](../usage/restore.md).
@@ -790,12 +928,13 @@ The command accepts the following flags:
 
 | Flag                | Description                           |
 | ------------------- | ------------------------------------- |
+| `--exit`        | Stops the agent automatically after it reaches the `copyReady` state. |
 | `--external`        | Indicates the backup as the one made outside PBM (for example, snapshot-based)       |
 | `--time=TIME`       | Restores the database to the specified point in time. Available for logical restores and if [Point-in-time recovery](../features/point-in-time-recovery.md) is enabled. |
 | `-w`                | Wait for the restore to finish. The flag blocks the shell session. |
-| `--wait-time`  | The time to wait for PBM to report the status of the restore execution. Use this flag together with the `--wait` flag. You can specify the duration in minutes or hours (e.g. 5m, 1h). <br><br>When not set, PBM waits till the command executes. <br><br>If it takes longer than the defined waiting time to execute the command, PBM prints the `Operation is in progress. Check pbm status and logs` error message and unblocks the shell session. The `pbm-agent` continues to execute the command enabling you to track its progress via the `pbm status` command. Available starting with version 2.6.0.|
+| `--wait-time`  | The time to wait for PBM to report the status of the restore execution. Use this flag together with the `--wait` flag. You can specify the duration in minutes or hours (for example 5m, 1h). <br><br>When not set, PBM waits till the command executes. <br><br>If it takes longer than the defined waiting time to execute the command, PBM prints the `Operation is in progress. Check pbm status and logs` error message and unblocks the shell session. The `pbm-agent` continues to execute the command enabling you to track its progress via the `pbm status` command. Available starting with version 2.6.0.|
 | `-o`, `--out=text`  | Shows the output format as either plain text or a JSON object. Supported values: `text`, `json` |
-| `--base-snapshot`   | Restores the database from a specified backup to the specified point in time. Without this flag, the most recent backup preceding the timestamp is used for point in recovery. Available in Percona Backup for MongoDB starting from version 1.6.0.<br><br> In version 2.3.0, this flag is optional for [point-in-time recovery from physical backups](../usage/pitr-physical.md). <br><br> In version 2.2.0, this flag is mandatory for making a [point-in-time recovery from physical backups](../usage/pitr-physical.md). Without it, PBM looks for a logical backup to restore from.|
+| `--base-snapshot`   | Restores the database from a specified backup to the specified point in time. Without this flag, the most recent backup preceding the timestamp is used for point in recovery. <br><br> In version 2.3.0, this flag is optional for [point-in-time recovery from physical backups](../usage/pitr-physical.md). <br><br> In version 2.2.0, this flag is mandatory for making a [point-in-time recovery from physical backups](../usage/pitr-physical.md). Without it, PBM looks for a logical backup to restore from.|
 | `--replset-remapping`| Maps the replica set names for the data restore / oplog replay. The value format is `to_name_1=from_name_1,to_name_2=from_name_2`|
 | `--ns=<database.collection>`| Restores the specified namespace(s) - databases and collections. To restore all collections in the database, specify the values as `--ns=<database.*>`. The `--ns` flag accepts several namespaces as the comma-separated list. For example, `--ns=db1.*,db2.coll2,db3.coll1,db3.collX`|
 | `--with-users-and-roles` | Restores users and roles created in custom databases during selective restore. Use this flag with the `--ns` flag. Available starting with version 2.5.0.| 
@@ -804,6 +943,10 @@ The command accepts the following flags:
 | `--num-insertion-workers-per-collection`| Specifies the number of insertion workers to run concurrently per collection. Increasing the number for large import may increase the speed of the import. Available starting with version 2.8.0.|
 | `--ns-from`="database.collection" |Specifies the name of the collection you want to restore under a new name. It indicates the collection present in the backup that you are targeting for restoration. Available starting with version 2.8.0.|
 | `--ns-to`="database.collection" | Specifies the new name for the collection you are restoring from the original one. Available starting with version 2.8.0.|
+| `--fallback-enabled` | Enables the use of fallback directory for a physical restore. At the restore start, PBM copies the contents of the `dbPath` to a special `.fallback` directory. If a restore is successful, PBM deletes the `.fallback` directory. If the restore ends with an error, PBM triggers the fallback procedure, deleting the downloaded backup files from `dbPath` and copying files from the  `.fallback` directory back, thus reverting the cluster to its initial state before the restore. Disabled by default. Available starting with version 2.10.0|
+| `--allow-partly-done` | Instructs how PBM handles restores with the "partlyDone" status. When enabled, PBM considers restore successful and the failed nodes receive the data via the initial sync. At least one node on each shard must restore successfully to serve as the data source for the remaining nodes. When all nodes within a replica set fail to restore, the restore is considered as failed. <br>When disabled, PBM starts the fallback operation if you use  `--allow-partly-done` together with `--fallback-enabled`. Otherwise, the restore won't start. <br><br>Enabled by default. Available starting with version 2.10.0. <br><br> Note that when you restore from backups made with PBM versions before 2.10.0, you must not set the `--allow-partly-done` flag to `false`: PBM automatically disables the `--fallback-enabled` setting, if it is enabled, and cannot start the restore at all because these two flags cannot be disabled simultaneously |
+| `-y`, `--yes`            | Restores from a backup without asking for the user's confirmation. Available starting with version 2.14.0. |
+
 
 ??? "Restore output"
 
@@ -828,8 +971,8 @@ Instructs PBM to complete the snapshot-based physical restore. Must be run after
 
 The command has the following syntax:
 
-```{.bash data-prompt="$"}
-$ pbm restore-finish <restore_name> [flags]
+```bash
+pbm restore-finish <restore_name> [flags]
 ```
 
 The command accepts the following flags:
@@ -841,18 +984,66 @@ The command accepts the following flags:
 
 ## pbm status
 
-Shows the status of Percona Backup for MongoDB. The output provides the following information:
+Shows the status of backups and their states in a tabular format, making backup information easier to read and scan.
 
-* `pbm-agent` processes version and state
+The output provides the following information:
+
+* `pbm-agent` processes version, state and node type it is running on (primary or secondary)
 * Currently running backups or restores
-* Backups stored in the remote storage
+* Backups stored in the remote storage and their status
 * Point-in-Time Recovery status
 * Valid time ranges for point-in-time recovery and the data size
+
+**Select a storage when checking status**
+
+If multiple storages are configured, you can query status information for a specific storage using the --profile flag:
+
+- `--profile=main` to use the main storage
+
+- `--profile=<profile_name>` to use an external storage profile
+
+Example:
+
+```bash
+pbm status --profile=minio
+```
+
+**Sample output**
+```bash
+Cluster:
+=======
+  MongoDB version: 6.0.5
+  PBM version:     2.4.0
+  Storage:         s3://backups/bucket/main
+
+PBM Agents:
+==========
+  Node1:27017: OK
+  Node2:27017: OK
+  Node3:27017: OK
+
+Backups:
+=======
+SNAPSHOTS:
+NAME                  TYPE      PROFILE  SELECTIVE  BASE  RESTORE TIME            STATUS
+2026-02-20T10:00:01Z  logical   main     no         no    2026-02-20T10:00:01Z     done
+2026-02-21T14:30:00Z  physical  s3-west  no         no    2026-02-21T14:38:10Z     done
+2026-02-22T09:00:00Z  logical   main     yes        no    2026-02-22T09:02:45Z     done
+
+PITR CHUNKS:
+START TIME            END TIME              SIZE      PROFILE  STATUS
+2026-02-20T10:05:23Z  2026-02-21T14:29:59Z  145.20MB  main     done
+2026-02-21T14:38:11Z  2026-02-22T08:59:59Z   88.40MB  s3-west  done
+```
+
+For details and naming rules (reserved values and invalid empty profile), see the section [Select a storage with --profile](../features/multi-storage.md#select-a-storage-with---profile).
+
 
 The command accepts the following flags:
 
 | Flag                   | Description                             |
 | ---------------------- | --------------------------------------- |
+| `--profile`| Selects the storage to `--profile=main` for the main storage, or `<profile_name>` for an external storage profile. If omitted, the default storage is used. |
 | `-o`, `--out=text`     | Shows the status as either plain text or a JSON object. Supported values: `text`, `json` |
 | `-p`, `--priority`     | Shows the node priorities for the backup and point-in-time recovery oplog slicing. Available starting with version 2.6.0. |
 | `--replset-remapping`  | Maps the replica set names for the data restore / oplog replay. The value format is `to_name_1=from_name_1,to_name_2=from_name_2`|
@@ -871,11 +1062,11 @@ The command accepts the following flags:
             "name": "<backup_name>",
             "size": 3143396168,
             "status": "done",
+            "printStatus": "success",
             "restoreTo": Timestamp,
-            "pbmVersion": "2.5.0",
+            "pbmVersion": "2.10.0",
             "type": "logical",
-            "src": "",
-            "storage": "<storage-name>"
+            "src": ""
       },
           },
         ],
@@ -946,12 +1137,11 @@ The command accepts the following flags:
 
     ```json
     {
-      "Version": "1.6.0",
+      "Version": "2.6.0",
       "Platform": "linux/amd64",
       "GitCommit": "f9b9948bb8201ba1a6400f6558496934a0685efd",
       "GitBranch": "main",
-      "BuildTime": "2021-07-28_15:24_UTC",
+      "BuildTime": "{{year}}-07-28_15:24_UTC",
       "GoVersion": "go1.16.6"
     }
     ```
-

@@ -10,15 +10,32 @@
    
 ## Before you start
 
-Before you start, shut down all `mongos` nodes, `pmm-agent` processes and clients that can do writes to the database as it won’t be available while the restore is in progress.
+1. Shut down all `mongos` nodes, `pmm-agent` processes and clients that can do writes to the database as it won’t be available while the restore is in progress.
+2. Check that the `systemctl` restart policy for the `pbm-agent.service` is not set to `always` or `on-success`:
+
+    ```bash
+    sudo systemctl show pbm-agent.service | grep Restart
+    ```
+
+    ??? example "Sample output"
+
+        ```{.text .no-copy}
+        Restart=no
+        RestartUSec=100ms
+        ```
+    
+    During physical restores, the database must not be automatically restarted as this is controlled by the `pbm-agent`.
    
 ## Restore a database
 
 Restore flow from an incremental backup is the same as the restore from a full physical backup: specify the backup name for the `pbm restore` command:
 
-```{.bash data-prompt="$"}
-$ pbm restore 2022-11-25T14:13:43Z
+```bash
+pbm restore 2022-11-25T14:13:43Z
 ```
+
+!!! admonition "Version added: [2.14.0](../release-notes/2.14.0.md)"
+    Before a restore operation is executed you have to confirm the action (to bypass it, add the `-y` or `--yes` flag).
 
 Percona Backup for MongoDB recognizes the backup type, finds the base incremental backup, restores the data from it and then restores the modified data from applicable incremental backups.
 

@@ -4,19 +4,19 @@ The configuration information is stored in a single document of the `admin.pbmCo
 
 You can see the whole config by running:
 
-```{.javascript  data-prompt=">"}
-> db.getSiblingDB(“admin”).pbmConfig.findOne()
+```javascript
+db.getSiblingDB(“admin”).pbmConfig.findOne()
 ```
 
 But you don’t have to use the `mongo` shell; the `pbm` CLI has a “config” subcommand to read and update it.
 
 Percona Backup for MongoDB config contains the following settings:
 
-* [Remote backup storage configuration](configuration-options.md) is available starting with version 1.0 or 1.1.
+* [Remote backup storage configuration](configuration-options.md) 
 
-* [Point-in-time recovery configuration](pitr-options.md) is available starting with version 1.3.0.
+* [Point-in-time recovery configuration](pitr-options.md) 
 
-* [Restore options](restore-options.md) are available as starting with version 1.3.2.
+* [Restore options](restore-options.md) 
 
 * [Logging options](logging-options.md) are available starting with version 2.9.0.
 
@@ -28,17 +28,23 @@ Run [`pbm config --list`](../reference/pbm-commands.md#pbm-config) to see the wh
 If you are initializing a cluster or a non-sharded replica set for the first time, it is simplest to write the whole config as a YAML file and use the
 `pbm config --file` command to upload all the values in one command.
 
+You can use [the configuration file template :octicons-link-external-16:](https://github.com/percona/percona-backup-mongodb/blob/v{{release}}/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields. Or use it as a sample when writing your own one.
+
 A config file must have a remote backup storage configuration. Find the config file examples for every supported remote backup storage in the Storage section. For more information about available config file options, see [Configuration file options](configuration-options.md).
 
 Use the following command to upload the config file. For example, the config file name is `pbm_config.yaml`:
 
-```{.bash data-prompt="$"}
-$ pbm config --file pbm_config.yaml
+```bash
+pbm config --file pbm_config.yaml
 ```
 
 Execute the command while connecting to the config server replica set if it is a
 cluster. Otherwise, connect to the non-sharded replica set as normal. (See
 [MongoDB connection strings - A Reminder (or Primer)](../details/authentication.md) if you are not familiar with MongoDB connection strings yet.)
+
+!!! Note
+
+    You don’t need to keep the pbm_config.yaml file after running the pbm config command. Delete it to prevent potential exposure of sensitive information.
 
 ## Accessing or updating single config values
 
@@ -77,6 +83,6 @@ Though PBM synchronizes metadata automatically, there are cases when you need to
 
 To sync the metadata, run the following command in the cluster/replica set:
 
-```{.bash data-prompt="$"}
-$ pbm config --force-resync
+```bash
+pbm config --force-resync
 ```

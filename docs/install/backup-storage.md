@@ -10,7 +10,7 @@ Percona Backup for MongoDB needs its own dedicated S3 bucket exclusively for bac
 
 ## Procedure {.power-number}
 
-1. Create a config file (e.g. `pbm_config.yaml`).
+1. Create a config file (e.g. `pbm_config.yaml`). You can use the [template configuration file :octicons-link-external-16:](https://github.com/percona/percona-backup-mongodb/blob/v{{release}}/packaging/conf/pbm-conf-reference.yml) and modify it as needed.
 
     === ":material-aws: Amazon AWS"    
 
@@ -26,20 +26,47 @@ Percona Backup for MongoDB needs its own dedicated S3 bucket exclusively for bac
               secret-access-key: <your-secret-key-here>
         ```    
 
-    === ":material-google-cloud: Google Cloud Storage"    
+    === ":simple-minio: S3-compatible (MinIO)"    
 
         ```yaml
         storage:
-         type: s3
-             s3:
-             region: northamerica-northeast1
+          type: minio
+          minio:
+            endpoint: minio.example.com:9000
+            secure: true
+            bucket: pbm-test-bucket
+            prefix: data/pbm/backup
+            credentials:
+              access-key-id: <your-access-key-id-here>
+              secret-access-key: <your-secret-key-here>
+        ```    
+
+    === ":material-google-cloud: GCS (SA)"    
+
+        ```yaml
+        storage:
+          type: gcs
+          gcs:
+             bucket: pbm-testing
+             chunkSize: 16777216
+             prefix: pbm/test
+             credentials:
+               clientEmail: <your-service-account-email>
+               privateKey: <your-service-account-private-key-here>
+        ```
+
+    === ":material-google-cloud: GCS (HMAC) (deprecated)"    
+   
+        ```yaml
+        storage:
+          type: gcs
+          gcs:
              bucket: pbm-testing
              prefix: pbm/test
-             endpointUrl: https://storage.googleapis.com
              credentials:
-               access-key-id: <your-access-key-id-here>
-               secret-access-key: <your-secret-key-here>
-        ```    
+               hmacAccessKey: <your-access-key-id-here>
+               hmacSecret: <your-secret-key-here>
+        ```
 
     === ":material-microsoft-azure: Microsoft Azure Blob Storage"    
 
@@ -54,6 +81,20 @@ Percona Backup for MongoDB needs its own dedicated S3 bucket exclusively for bac
               key: <your-access-key>
         ```    
 
+    === "Alibaba Cloud Storage"
+
+        ```yaml
+        storage:
+        type: oss
+        oss:
+          region: eu-central-1
+          bucket: your-bucket-name
+          endpointUrl: https://oss-eu-central-1.aliyuncs.com
+          credentials:
+            accessKeyID: "STS.****************"
+            accessKeySecret:  "3dZn*******************************************"
+        ```
+
     === ":material-file-tree: Shared local filesystem"    
 
         ```yaml
@@ -63,12 +104,12 @@ Percona Backup for MongoDB needs its own dedicated S3 bucket exclusively for bac
             path: /data/local_backups
         ```    
 
-Navigate to every storage page for a detailed example configuration file.
+    Navigate to every storage page for a detailed example configuration file.
 
-2. Apply the config file to PBM
+3. Apply the config file to PBM
 
-    ```{.bash data-prompt="$"}
-    $ pbm config --file pbm_config.yaml
+    ```bash
+    pbm config --file pbm_config.yaml
     ```
 
 To learn more about Percona Backup for MongoDB configuration, see [Percona Backup for MongoDB configuration in a cluster (or non-sharded replica set)](../reference/config.md).

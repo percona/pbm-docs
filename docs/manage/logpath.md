@@ -20,7 +20,7 @@ You can define a logging configuration when you start a `pbm-agent` as follows:
 
 * using the command line flags. This setting has the highest priority and overrides other setup options.
 * using environment variables 
-* via the configuration file. This setting is available starting with version 2.9.0.
+* [via the configuration file](start-agent-with-config.md). This setting is available starting with version 2.9.0.
 
 ## Logging configuration options
 
@@ -39,17 +39,17 @@ Start the `pbm-agent` on every node with the following command:
 
 === ":material-console: Command line"
 
-	```{.bash data-prompt="$"}
-	$ pbm-agent --log-path=/var/log/pbm-agent.log --log-level=W --log-json
+	```bash
+	pbm-agent --log-path=/var/log/pbm-agent.log --log-level=W --log-json
 	```
 
 === ":material-variable: Environment variables"
 
-	```{.bash data-prompt="$"}
-	$ export LOG_PATH=/var/log/pbm-agent.log
-	$ export LOG_LEVEL=W
-	$ export LOG_JSON=1
-	$ pbm-agent
+	```bash
+	export LOG_PATH=/var/log/pbm-agent.log
+	export LOG_LEVEL=W
+	export LOG_JSON=1
+	pbm-agent
 	```
 
 === ":octicons-file-code-24: Configuration file"
@@ -65,8 +65,8 @@ Start the `pbm-agent` on every node with the following command:
     
     2. Start the `pbm-agent`:
 
-        ```{.bash data-prompt="$"}
-		$ pbm-agent -f /etc/pbm-agent.yaml
+        ```bash
+		pbm-agent -f /etc/pbm-agent.yaml
 		```
 
 

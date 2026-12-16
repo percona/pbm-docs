@@ -1,74 +1,71 @@
-# AWS or S3-compatible storage
+# AWS S3 storage
 
 Percona Backup for MongoDB (PBM) works with AWS S3 and other S3-compatible storage services. We test PBM with the following services:
 
 * [Amazon Simple Storage Service :octicons-link-external-16:](https://docs.aws.amazon.com/s3/index.html)
-* [Google Cloud Storage :octicons-link-external-16:](https://cloud.google.com/storage)
 * [MinIO :octicons-link-external-16:](https://min.io/)
 
-[Configuration examples :material-arrow-down:](#configuration-examples){.md-button}
+This document provides overview for the native AWS S3 services. To use MinIO and other S3-compatible storage services, see [S3-compatible storage](minio.md).
+
+[Configuration example :material-arrow-down:](#configuration-example){.md-button}
 
 ## Storage bucket creation
 
-Here are some examples of the steps required to create a bucket.
+To create a bucket, do the following.
 
-=== ":material-aws: Amazon S3"
+1. Install and configure [AWS CLI :octicons-link-external-16:](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
 
-    1. Install and configure [AWS CLI :octicons-link-external-16:](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
+2. Create an S3 bucket
 
-    2. Create an S3 bucket
+    ```bash
+    aws s3api create-bucket --bucket my-s3-bucket --region us-east-1
+    ```
+  
+3. Verify the bucket creation
 
-       ```{.bash data-prompt="$"}
-       $ aws s3api create-bucket --bucket my-s3-bucket --region us-east-1
-       ```
-      
-    3. Verify the bucket creation
-
-        ```{.bash data-prompt="$"}
-        $ aws s3 ls
-        ```
-   
-=== ":material-google-cloud: Google Cloud Storage"
-
-    1. Install and configure the [gcloud CLI :octicons-link-external-16:](https://cloud.google.com/sdk/docs/install)
-
-    2. Create a bucket
-
-        ```{.bash data-prompt="$"}
-        $ gcloud storage buckets create my-gcs-bucket --location=US
-        ```
-      
-    3. Verify the bucket creation
-
-        ```{.bash data-prompt="$"}
-        $ gcloud storage buckets list
-        ```
-        
-=== ":simple-minio: MinIo"
-
-    1. Install a [MinIO client :octicons-link-external-16:](https://min.io/docs/minio/linux/reference/minio-mc.html#install-mc). After the installation, the `mc` is available for you.
-
-    2. Configure the `mc` command line tool with a MinIO Server
-
-        ```{.bash data-prompt="$"}
-        $ mc alias set myminio http://127.0.0.1:9000 MINIO_ACCESS_KEY MINIO_SECRET_KEY
-        ```
-    
-    3. Create a bucket
-
-        ```{.bash data-prompt="$"}
-        $ mc mb myminio/my-minio-bucket
-        ```
-      
-    4. Verify the bucket creation
-
-        ```{.bash data-prompt="$"}
-        $ mc ls myminio
-        ```
+    ```bash
+    aws s3 ls
+    ```
 
 After the bucket is created, apply the proper [permissions for PBM to use the bucket](storage-configuration.md#permissions-setup).
 
-## Server-side encryption
+## Configuration example
+
+!!! important
+    
+    Percona Backup for MongoDB (PBM) needs its own dedicated S3 bucket exclusively for backup-related files. Ensure that this [bucket is created](#storage-bucket-creation) and managed solely by PBM.
+
+This is the example for the basic configuration of AWS S3 storage in Percona Backup for MongoDB. You can find [the configuration file template :octicons-link-external-16:](https://github.com/percona/percona-backup-mongodb/blob/v{{release}}/packaging/conf/pbm-conf-reference.yml) and uncomment the required fields.
+
+
+```yaml
+storage:
+  type: s3
+  s3:
+    region: us-west-2
+    bucket: pbm-test-bucket
+    prefix: data/pbm/backup
+    credentials:
+      access-key-id: <your-access-key-id-here>
+      secret-access-key: <your-secret-key-here>
+    serverSideEncryption:
+      sseAlgorithm: aws:kms
+      kmsKeyID: <your-kms-key-here>
+```
+
+For the description of configuration options, see [Configuration file options](../reference/configuration-options.md).
+
+## Fine-tune storage configuration 
+
+The following sections describe how you can fine-tune your storage configuration: 
+
+* [server-side encryption](#server-side-encryption) 
+* [debug logging](#debug-logging) 
+* [storage classes](#storage-classes)
+* [upload retries](#upload-retries) 
+* [multiple endpoints to the same S3 storage](endpoint-map.md) 
+
+### Server-side encryption
 
 Percona Backup for MongoDB supports [server-side encryption](../reference/glossary.md#server-side-encryption) for [S3 buckets](../reference/glossary.md#bucket) with the following encryption types:
 
@@ -76,9 +73,7 @@ Percona Backup for MongoDB supports [server-side encryption](../reference/glossa
 * [customer-provided keys stored on the client side (SSE-C)](#using-customer-provided-keys-sse-c)
 * [Amazon S3 managed encryption keys (SSE-S3)](#using-amazon-s3-managed-keys-sse-s3)
 
-###  Using AWS KMS keys (SSE-KMS)
-
-!!! admonition "Version added: [1.3.2](../release-notes/1.3.2.md)" 
+####  Using AWS KMS keys (SSE-KMS)
 
 To use the SSE-KMS encryption, specify the following parameters in the Percona Backup for MongoDB configuration file: 
 
@@ -88,7 +83,7 @@ serverSideEncryption:
    sseAlgorithm: aws:kms
 ```  
 
-### Using customer-provided keys (SSE-C)
+#### Using customer-provided keys (SSE-C)
 
 !!! admonition "Version added: [2.0.1](../release-notes/2.0.1.md)" 
 
@@ -107,7 +102,7 @@ serverSideEncryption:
   sseCustomerKey: <your_encryption_key>
 ``` 
 
-### Using Amazon S3 managed keys (SSE-S3)
+#### Using Amazon S3 managed keys (SSE-S3)
 
 !!! admonition "Version added: [2.6.0](../release-notes/2.6.0.md)" 
 
@@ -120,48 +115,16 @@ serverSideEncryption:
    sseAlgorithm: AES256
 ```  
 
-##  Multiple endpoints to the same S3 storage
-
-!!! admonition "Version added: [2.8.0](../release-notes/2.8.0.md)" 
-
-In environments where `pbm-agents` run on servers that are distributed across several data centers, accessing the same remote backup storage can become challenging. This can be due to complex network configurations or strict policies that prevent direct connections to the outside world. As a result, `pbm-agents` can't use the same URL to reach the storage, which is necessary for Percona Backup for MongoDB to work properly.
-
-To address these challenges, you can configure custom endpoint URLs for specific nodes in the PBM configuration. This allows all `pbm-agents` to access the same storage while respecting the network settings of their data centers.
-
-The supported storage types are Amazon S3 and Microsoft Azure Blob storage. 
-
-Here's the example of the configuration file with the endpoint map:
-
-```yaml
-storage:
-    type: s3
-    s3:
-      endpointUrl: http://S3:9000
-      endpointUrlMap:
-        "node01:27017": "did.socf.s3.com"
-        "node03:27017": "https://example.aws.s3.com"
-      ...
-```
-
-You can define the specific nodes for the `endpointUrlMap` parameter. Not listed nodes use the URL defined for the `endpointUrl` parameter. 
-
-For the solution to work, you should also have the mapping mechanism in place. This mechanism should be able to map the custom endpoint URLs to the main endpoint URL of the storage, routing the requests from `pbm-agents` to the storage and back seamlessly.
-
-With this ability to control the endpoints for `pbm-agents` to reach the same storage, you reduce the administrative overhead on PBM configuration and ensure its proper functioning. 
-
-## Debug logging
-
-!!! admonition "Version added: [1.7.0](../release-notes/1.7.0.md)" 
+### Debug logging
 
 You can enable debug logging for different types of S3 requests in Percona Backup for MongoDB. Percona Backup for MongoDB prints S3 log messages in the `pbm logs` output so that you can debug and diagnose S3 request issues or failures.
 
-To enable S3 debug logging, set the `storage.s3.DebugLogLevel` option in Percona Backup for MongoDB configuration. The supported values are: `LogDebug`, `Signing`, `HTTPBody`, `RequestRetries`, `RequestErrors`, `EventStreamBody`.
+To enable S3 debug logging, set the `storage.s3.DebugLogLevel` option in Percona Backup for MongoDB configuration. The supported values are: `Signing`, `Retries`, `Request`, `RequestWithBody`, `Response`, `ResponseWithBody`, `DeprecatedUsage`, `RequestEventMessage`. Additionally, for backward compatibility with PBM versions older than 2.10.0, deprecated values are: `LogDebug`, `HTTPBody`, `RequestRetries`, `RequestErrors`, `EventStreamBody`.
+
+See [AWS S3 storage options](../reference/configuration-options.md#storage-s3-debugloglevel) for details and an example.
 
 
-
-## Storage classes 
-
-!!! admonition "Version added: [1.7.0](../release-notes/1.7.0.md)" 
+### Storage classes 
 
 Percona Backup for MongoDB supports [Amazon S3 storage classes :octicons-link-external-16:](https://aws.amazon.com/s3/storage-classes/). Knowing your data access patterns, you can set the S3 storage class in Percona Backup for MongoDB configuration. When Percona Backup for MongoDB uploads data to S3, the data is distributed to the corresponding storage class. The support of S3 bucket storage types allows you to effectively manage S3 storage space and costs.
 
@@ -176,9 +139,7 @@ storage:
 
 When the option is undefined, the S3 Standard (`STANDARD`) storage type is used.
 
-## Upload retries 
-
-!!! admonition "Version added: [1.7.0](../release-notes/1.7.0.md)" 
+### Upload retries 
 
 You can set up the number of attempts for Percona Backup for MongoDB to upload data to S3 storage as well as the min and max time to wait for the next retry. Set the options `storage.s3.retryer.numMaxRetries`, `storage.s3.retryer.minRetryDelay` and `storage.s3.retryer.maxRetryDelay` in Percona Backup for MongoDB configuration.
 
@@ -192,8 +153,6 @@ retryer:
 This upload retry increases the chances of data upload completion in cases of unstable connection.
 
 ## Data upload to storage with self-signed TLS certificates
-
-!!! admonition "Version added: [1.7.0](../release-notes/1.7.0.md)"
 
 Percona Backup for MongoDB supports data upload to S3-compatible storage service over HTTPS with a self-signed or a private CA certificate. This feature is especially important when you use services like MinIO, Ceph, or internal S3 gateways that don't use certificates signed by public Certificate Authorities (CAs).
 
@@ -220,16 +179,16 @@ Let's assume that your custom CA certificate is at `/etc/ssl/minio-ca.crt` path 
 
 2. Set the `SSL_CERT_FILE` environment variable to that file's path on each host where `pbm-agent` and PBM CLI are running:
 
-    ```{.bash data-prompt="$"}
-    $ export SSL_CERT_FILE=/etc/ssl/minio-ca.crt
+    ```bash
+    export SSL_CERT_FILE=/etc/ssl/minio-ca.crt
     ```
 
     If this variable isn't set, PBM uses the system root certificates.
 
 3. Restart `pbm-agent`:
 
-    ```{.bash data-prompt="$"}
-    $ sudo systemctl start pbm-agent
+    ```bash
+    sudo systemctl start pbm-agent
     ```
 
 4. Verify that your custom certificate is recognized. Check PBM logs for successful S3 access. 
@@ -237,65 +196,11 @@ Let's assume that your custom CA certificate is at `/etc/ssl/minio-ca.crt` path 
 
 Alternatively, you can disable the TLS verification of the S3 storage in Percona Backup for MongoDB configuration:
 
-```{.bash data-prompt="$"}
-$ pbm config --set storage.s3.insecureSkipTLSVerify=True
+```bash
+pbm config --set storage.s3.insecureSkipTLSVerify=True
 ```
 
 !!! warning 
 
     Use this option with caution as it might leave a hole for man-in-the-middle attacks.
 
-## Configuration examples 
-
-!!! important
-    
-    Percona Backup for MongoDB (PBM) needs its own dedicated S3 bucket exclusively for backup-related files. Ensure that this [bucket is created](#storage-bucket-creation) and managed solely by PBM.
-
-### Amazon Simple Storage Service
-
-```yaml
-storage:
-  type: s3
-  s3:
-    region: us-west-2
-    bucket: pbm-test-bucket
-    prefix: data/pbm/backup
-    credentials:
-      access-key-id: <your-access-key-id-here>
-      secret-access-key: <your-secret-key-here>
-    serverSideEncryption:
-      sseAlgorithm: aws:kms
-      kmsKeyID: <your-kms-key-here>
-```
-
-### GCS
-
-```yaml
-storage:
- type: s3
- s3:
-     region: northamerica-northeast1
-     bucket: pbm-testing
-     prefix: pbm/test
-     endpointUrl: https://storage.googleapis.com
-     credentials:
-       access-key-id: <your-access-key-id-here>
-       secret-access-key: <your-secret-key-here>
-```
-
-### MinIO
-
-```yaml
-storage:
-  type: s3
-  s3:
-    endpointUrl: "http://localhost:9000"
-    region: my-region
-    bucket: pbm-example
-    prefix: data/pbm/test
-    credentials:
-      access-key-id: <your-access-key-id-here>
-      secret-access-key: <your-secret-key-here>
-```
-
-For the description of configuration options, see [Configuration file options](../reference/configuration-options.md).
