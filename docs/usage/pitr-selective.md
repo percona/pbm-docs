@@ -17,26 +17,25 @@ Check the following before you run the restore:
 
 1. Read the [known limitations for selective backups and restores](../features/known-limitations.md#selective-backups-and-restores). Pay attention to multi-collection transactions, since a selective restore can leave related collections out of sync.
 2. Run [`pbm list`](../reference/pbm-commands.md#pbm-list). Make sure you have a logical backup to start from and that your recovery time falls within one of the ranges in the `PITR` section. The oplog must be continuous from the backup up to that time.
-3. On a sharded cluster, confirm that the primary shard of each database you're restoring didn't change between the backup and the recovery time. If it did, pick a backup taken after the change.
-4. On a sharded cluster, stop the balancer and shut down all `mongos` nodes, as you would for any logical restore. See [Before you start](restore.md#before-you-start) in the logical restore guide.
+3. On a sharded cluster, stop the balancer and shut down all `mongos` nodes, as you would for any logical restore. See [Before you start](restore.md#before-you-start) in the logical restore guide.
 
 ## Choose a base backup
 
-Selective PITR always starts from a logical backup. With a full logical backup, you can restore any database or collection it contains. With a selective logical backup, you can restore only the namespaces it includes, and you need to name it with `--base-snapshot`.
+Selective PITR always starts from a logical backup. By default, PBM picks the most recent full backup that finished before the recovery time. If PBM selects a physical backup, the selective restore fails. Use `--base-snapshot` to select a logical backup explicitly in that case or to use a different backup.
 
-If you leave out `--base-snapshot`, PBM picks the most recent full backup made before the recovery time. That backup can be physical, and PBM can't restore selected namespaces from a physical backup, so the restore fails. To avoid this, name a logical backup explicitly.
+With a full logical backup, you can restore any database or collection it contains. To use a selective logical backup, specify it with `--base-snapshot` and restore only namespaces included in that backup.
 
 Whichever backup you choose, the recovery time must be later than that backup.
 
 ## Restore selected namespaces
 
-Pass the base backup, the recovery time, and the namespaces to [`pbm restore`](../reference/pbm-commands.md#pbm-restore):
+Pass the recovery time and the namespaces to [`pbm restore`](../reference/pbm-commands.md#pbm-restore):
 
 ```bash
-pbm restore --base-snapshot=<backup_name> --time="<timestamp>" --ns=<database.collection>
+pbm restore --time='<timestamp>' --ns='<database.collection>'
 ```
 
-Take the backup name from the `NAME` column of `pbm list` and the timestamp from a `PITR` range, in the `YYYY-MM-DDTHH:MM:SS` format.
+Take the timestamp from a `PITR` range in `pbm list`, in `YYYY-MM-DDTHH:MM:SS` format. To [choose a different base backup](#choose-a-base-backup), add `--base-snapshot='<backup_name>'` with the value from the `NAME` column.
 
 !!! admonition "Version added: [2.14.0](../release-notes/2.14.0.md)"
 
@@ -47,8 +46,7 @@ Take the backup name from the `NAME` column of `pbm list` and the timestamp from
 Say a faulty update reached `sales.orders` at 14:32 on December 11, and you want the collection back as it was a minute earlier:
 
 ```bash
-pbm restore --base-snapshot=2026-12-10T22:00:05Z --time="2026-12-11T14:31:00" \
-    --ns=sales.orders
+pbm restore --time="2026-12-11T14:31:00" --ns=sales.orders
 ```
 
 ### Restore several databases and collections
