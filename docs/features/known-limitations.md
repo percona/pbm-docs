@@ -54,7 +54,7 @@ For details about time series expiration, see [Automatic removal for time series
     For example, you have a transaction that involves collections A and B. When you restore collection A, PBM replays oplog events only for collection A and ignores those related to collection B. As a result, the state of collection B remains unchanged and is no longer consistent with collection A. 
     
 5. System collections in ``admin``, ``config``, and ``local`` databases cannot be backed up and restored selectively. You must make a full backup and restore to include them.
-6. Selective point-in-time recovery is not supported for sharded clusters.
+6. Starting in PBM 2.18.0, selective point-in-time recovery (PITR) can replay chunk splits, merges, and moves for selected collections on sharded clusters. If the primary shard for a database changes, take a new logical backup after the change. Use it as the base for recovery to a point after the change. See [Selective point-in-time recovery](../usage/pitr-selective.md).
 
 ## Physical backups and restores
 

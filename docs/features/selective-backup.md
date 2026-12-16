@@ -30,7 +30,7 @@ With the selective backup and restore functionality, you have the following opti
 2.  Back up certain databases and/or collections and restore either full data or specific databases/collections from it.
 3.	Restore a specific collection from a single database backup
 4.	Restore certain databases and/or collections from a full backup
-5.	Make a point-in time recovery for the specified databases/collections. Available for replica sets only.
+5.  Recover selected databases or collections to a point in time. Sharded cluster support starts in PBM 2.18.0. See [Selective point-in-time recovery](../usage/pitr-selective.md) for requirements.
 6. Perform selective restore of databases and collections, with the option to include users and roles defined in the database. 
 
 
