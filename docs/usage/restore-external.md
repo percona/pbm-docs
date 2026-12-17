@@ -79,8 +79,6 @@ After the restore is complete, do the following:
 
 ### Recover to a point in time with native oplog replay
 
-!!! admonition "Version added: [2.18.0](../release-notes/2.18.0.md)"
-
 !!! warning "Experimental"
 
     Native point-in-time recovery is experimental. Use it only in test environments and not in production.
