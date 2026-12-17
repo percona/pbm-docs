@@ -7,7 +7,7 @@ If your backup includes time series collections, refer to [Restore time series c
 
 !!! warning
 
-    Starting in PBM 2.18.0, full point-in-time recovery from a logical backup drops user databases on the destination. PBM then restores the backup and replays the oplog. See [Data removed before a full logical restore](restore.md#data-removed-before-a-full-logical-restore) for the scope and exceptions.
+    A full point-in-time restore from a logical backup drops all databases on the destination except `admin`, `config` and `local`. PBM then restores the backup and replays the oplog. See [Data removed before a full logical restore](restore.md#data-removed-before-a-full-logical-restore) for details.
 
 ## Procedure
 

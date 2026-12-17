@@ -16,11 +16,13 @@ Before starting a restore, review the following:
 
 !!! warning
 
-    Starting in PBM 2.18.0, a full logical restore drops user databases on the destination before restoring the backup. This includes databases and collections that the backup doesn't contain. Back up any destination data you need to keep before starting the restore.
+    A full logical restore drops all databases on the destination except `admin`, `config` and `local` before it restores the backup. This includes databases and collections that the backup doesn't contain. Back up any destination data you need to keep before you start the restore.
 
-This behavior applies to replica sets and sharded clusters, including user databases on config shards. PBM skips dedicated config servers during this cleanup. On a sharded cluster, PBM skips cleanup for databases whose primary shard didn't participate in the backup. Check those databases separately if you need the destination to match the backup.
+After the restore, the destination has only the data from the backup, the same as after a physical restore. Replica sets and sharded clusters behave the same way.
 
-The same cleanup applies to a [full point-in-time restore from a logical backup](pitr-tutorial.md). To replace only specific databases or collections, use a [selective restore](restore-selective.md).
+On a sharded cluster, PBM doesn't drop a database whose primary shard isn't in the backup. This can happen when the cluster has more shards than the backup. Drop such databases manually before the restore if you want the destination to match the backup.
+
+A [full point-in-time restore from a logical backup](pitr-tutorial.md) drops the same data. To replace only specific databases or collections, use a [selective restore](restore-selective.md).
 
 ## Before you start
 

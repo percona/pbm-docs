@@ -6,18 +6,20 @@
 
 You can restore a specific database or a collection either from a full or a selective backup. Read about [known limitations of selective restores](../features/known-limitations.md#selective-backups-and-restores).
 
-### Data removed before a selective restore
+## Data removed before a selective restore
 
-Starting in PBM 2.18.0, PBM drops the databases or collections you select with `--ns` before restoring them. This also applies to [selective point-in-time recovery](pitr-selective.md).
+PBM drops the namespaces you pass in `--ns` before it restores them:
 
-- `--ns="sales.*"` drops the entire `sales` database, including collections missing from the backup.
-- `--ns="sales.orders"` drops only the collection named `sales.orders`.
+- `--ns="sales.*"` drops the whole `sales` database, including collections that aren't in the backup.
+- `--ns="sales.orders"` drops only the `sales.orders` collection.
 
-If you rename a collection after the backup, PBM looks for the original name during cleanup. The restore can fail because the renamed collection still has the same identifier as the collection in the backup.
+This works the same way on replica sets and sharded clusters. It also applies to [selective point-in-time recovery](pitr-selective.md).
 
-For example, you renamed `sales.orders` to `sales.orders_archive`. Before restoring `sales.orders`, back up any data you need from `sales.orders_archive`, then drop it. If you restore the entire `sales` database, PBM drops the renamed collection during cleanup.
+PBM drops collections by name. If you renamed a collection after the backup, PBM doesn't find it under the original name and leaves it in place. The renamed collection has the same UUID as the collection in the backup, so the restore can fail.
 
-[Restoring a collection under a different name](#restore-a-collection-under-a-different-name) skips this cleanup.
+For example, say you renamed `sales.orders` to `sales.orders_archive`. Before you restore `sales.orders`, save any data you need from `sales.orders_archive`, then drop it. You don't need this step if you restore the whole database with `--ns="sales.*"`, because PBM drops the renamed collection with the database.
+
+PBM doesn't drop anything when you [restore a collection under a different name](#restore-a-collection-under-a-different-name).
 
 ## Restore a database with users and roles
 
