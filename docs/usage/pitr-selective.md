@@ -8,7 +8,7 @@ When a bad update hits one collection or someone drops the wrong database, you r
 
 !!! warning "Primary shard changes"
 
-    PBM can't replay a change of a database's primary shard. Whenever you change the primary shard of a database, for example with [`movePrimary` :octicons-link-external-16:](https://www.mongodb.com/docs/manual/reference/command/movePrimary/){:target="_blank"}, take a new logical backup right away. Use that backup as the base for any recovery to a point after the change.
+    PBM can't replay a change of a database's primary shard. Whenever you change the primary shard of a database, for example with [`movePrimary` :octicons-link-external-16:](https://www.mongodb.com/docs/manual/reference/command/movePrimary/){:target="_blank"}, take a new logical backup after the change. This also applies if you drop a database and recreate it on a different primary shard. Use the new backup as the base for recovery to a point after the change.
 
 ## Before you start
 
@@ -18,6 +18,7 @@ Check the following before you run the restore:
 1. Read the [known limitations for selective backups and restores](../features/known-limitations.md#selective-backups-and-restores). Pay attention to multi-collection transactions, since a selective restore can leave related collections out of sync.
 2. Run [`pbm list`](../reference/pbm-commands.md#pbm-list). Make sure you have a logical backup to start from and that your recovery time falls within one of the ranges in the `PITR` section. The oplog must be continuous from the backup up to that time.
 3. On a sharded cluster, stop the balancer and shut down all `mongos` nodes, as you would for any logical restore. See [Before you start](restore.md#before-you-start) in the logical restore guide.
+4. Check [what PBM removes before restoring selected namespaces](restore-selective.md#data-removed-before-a-selective-restore). If you renamed a collection after the backup, follow the steps in that section.
 
 ## Choose a base backup
 

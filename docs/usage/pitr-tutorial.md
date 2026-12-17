@@ -5,6 +5,10 @@
 
 If your backup includes time series collections, refer to [Restore time series collections](restore.md#restore-time-series-collections) before you start. Collections with expiration need extra steps.
 
+!!! warning
+
+    Starting in PBM 2.18.0, full point-in-time recovery from a logical backup drops user databases on the destination. PBM then restores the backup and replays the oplog. See [Data removed before a full logical restore](restore.md#data-removed-before-a-full-logical-restore) for the scope and exceptions.
+
 ## Procedure
 
 Run [`pbm restore`](../reference/pbm-commands.md#pbm-restore) and specify the timestamp from the valid range:    

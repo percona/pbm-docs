@@ -6,6 +6,19 @@
 
 You can restore a specific database or a collection either from a full or a selective backup. Read about [known limitations of selective restores](../features/known-limitations.md#selective-backups-and-restores).
 
+### Data removed before a selective restore
+
+Starting in PBM 2.18.0, PBM drops the databases or collections you select with `--ns` before restoring them. This also applies to [selective point-in-time recovery](pitr-selective.md).
+
+- `--ns="sales.*"` drops the entire `sales` database, including collections missing from the backup.
+- `--ns="sales.orders"` drops only the collection named `sales.orders`.
+
+If you rename a collection after the backup, PBM looks for the original name during cleanup. The restore can fail because the renamed collection still has the same identifier as the collection in the backup.
+
+For example, you renamed `sales.orders` to `sales.orders_archive`. Before restoring `sales.orders`, back up any data you need from `sales.orders_archive`, then drop it. If you restore the entire `sales` database, PBM drops the renamed collection during cleanup.
+
+[Restoring a collection under a different name](#restore-a-collection-under-a-different-name) skips this cleanup.
+
 ## Restore a database with users and roles
 
 !!! warning

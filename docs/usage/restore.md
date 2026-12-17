@@ -12,6 +12,16 @@ Before starting a restore, review the following:
 2. For versions 2.3.1 and earlier, disable [Point-in-time recovery](../features/point-in-time-recovery.md) before running `pbm restore`. This is because Point-in-Time recovery oplog slicing and restore are incompatible operations and cannot be run together.
 
 
+## Data removed before a full logical restore
+
+!!! warning
+
+    Starting in PBM 2.18.0, a full logical restore drops user databases on the destination before restoring the backup. This includes databases and collections that the backup doesn't contain. Back up any destination data you need to keep before starting the restore.
+
+This behavior applies to replica sets and sharded clusters, including user databases on config shards. PBM skips dedicated config servers during this cleanup. On a sharded cluster, PBM skips cleanup for databases whose primary shard didn't participate in the backup. Check those databases separately if you need the destination to match the backup.
+
+The same cleanup applies to a [full point-in-time restore from a logical backup](pitr-tutorial.md). To replace only specific databases or collections, use a [selective restore](restore-selective.md).
+
 ## Before you start
 
 Before starting a restore, complete the following steps:
