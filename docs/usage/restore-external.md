@@ -83,7 +83,7 @@ After the restore is complete, do the following:
 
 !!! warning "Experimental"
 
-    Native point-in-time recovery is experimental. Try it in a test environment before you rely on it in production.
+    Native point-in-time recovery is experimental. Use it only in test environments and not in production.
 
 On a large replica set, replaying a long oplog window with [`pbm oplog-replay`](oplog-replay.md#oplog-replay-for-storage-level-snapshots) can take a long time, because PBM applies the oplog entries one at a time. Native point-in-time recovery hands that work to MongoDB. During `pbm restore-finish`, PBM loads the oplog slices up to your target time into the oplog of the restored nodes, and `mongod` replays them with its own oplog applier when it starts. You get the snapshot restore and the point-in-time recovery in a single run, with no separate `pbm oplog-replay` step.
 
