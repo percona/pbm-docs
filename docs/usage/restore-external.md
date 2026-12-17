@@ -77,6 +77,25 @@ After the restore is complete, do the following:
 
 6. Make a fresh backup to serve as the new base for future restores. 
 
+### Recover to a point in time with native replay
+
+!!! warning "Experimental in PBM 2.18.0"
+
+    Use native point-in-time recovery (PITR) for testing on non-sharded replica sets with external snapshots.
+
+Use a snapshot taken before the recovery point. Make sure the [PITR oplog slices](../features/point-in-time-recovery.md) are available in backup storage and cover the interval from the snapshot's restore time to the recovery point without gaps.
+
+1. Start the external restore with the recovery point in `--native-pitr`:
+
+    ```bash
+    pbm restore --external --native-pitr='<seconds>,<increment>'
+    ```
+
+    Use a MongoDB cluster timestamp. For example, `1682093090,9` specifies seconds since the Unix epoch and the operation's increment within that second. Supply the recovery point only in `--native-pitr`. This mode rejects `--ts` and `--exit`.
+
+2. Follow the [snapshot copy and restore steps](#restore-from-a-backup-made-through-pbm). Copy the snapshot data to every data-bearing node, then run `pbm restore-finish` with the restore name and configuration as described in that procedure.
+3. Check progress with [`pbm describe-restore`](../reference/pbm-commands.md#pbm-describe-restore). MongoDB replays the oplog to the requested timestamp during the restore. After it succeeds, complete the [post-restore steps](#post-restore-steps), skipping the separate `pbm oplog-replay` command.
+
 ### Restore from a backup made outside PBM
 
 !!! Warning
