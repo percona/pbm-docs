@@ -89,10 +89,11 @@ On a large replica set, replaying a long oplog window with [`pbm oplog-replay`](
 
 Check that your setup meets these requirements:
 
+* Use PBM 2.18.0 or later. The experimental `--native-pitr` option was introduced in PBM 2.18.0.
 * You're restoring a non-sharded replica set from an external backup [made through PBM](backup-external.md). PBM rejects native point-in-time recovery on sharded clusters.
 * The backup was taken before your target time.
 * [Point-in-time recovery oplog slices](../features/point-in-time-recovery.md#oplog-slicing) cover the whole interval from the backup's `last_write_time` to the target time, with no gaps. Run [`pbm list`](../reference/pbm-commands.md#pbm-list) to check the ranges in the `PITR` section, and [`pbm describe-backup`](describe-backup.md) to find the backup's `last_write_time`.
-* You know the target time as a MongoDB cluster timestamp in the `<seconds>,<increment>` format. For example, `1682093090,9` means the ninth operation in the second `1682093090`, counted in seconds since the Unix epoch.
+* Choose a target time in UTC using the `YYYY-MM-DDTHH:MM:SS` format.
 
 #### Restore and replay the oplog
 
@@ -102,10 +103,10 @@ Follow these steps:
 1. Start the external restore and pass the target time to `--native-pitr`:
 
     ```bash
-    pbm restore --external --native-pitr=1682093090,9
+    pbm restore --external --native-pitr=2026-12-16T10:55:10
     ```
 
-    Don't add `--ts` or `--exit`. PBM rejects both in this mode. Before the restore starts, PBM checks that the oplog slices reach the target time and stops with an error if they don't.
+    To specify an operation within a second, use a MongoDB cluster timestamp in `<seconds>,<increment>` format. The `--native-pitr` option is incompatible with `--ts` and `--exit`. Before the restore starts, PBM checks that the oplog slices reach the target time and stops with an error if they don't.
 
     !!! note
 
@@ -115,7 +116,7 @@ Follow these steps:
 3. Finish the restore:
 
     ```bash
-    pbm restore-finish <restore_name> -c </path/to/pbm-config.yaml>
+    pbm restore-finish '<restore_name>' -c '/path/to/pbm-config.yaml'
     ```
 
     This is where the replay happens. PBM prepares the data, loads the oplog slices, and `mongod` replays them up to the target time. If the target time isn't later than the backup's `last_write_time`, the restore fails at this step.
