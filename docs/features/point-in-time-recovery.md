@@ -65,14 +65,14 @@ Starting with version [2.4.0](../release-notes/2.4.0.md), oplog slicing runs as 
 
 * **Logical backups** 
 
-    If PITR is enabled, PBM pauses routine slicing during a logical backup. The backup saves its own oplog. When the backup finishes, routine slicing resumes and PBM can copy the oplog saved with the backup. Completing a backup does not turn on PITR if it was disabled by a restore.
+    If point-in-time recovery is enabled, PBM pauses oplog slicing while a logical backup runs, because the backup saves its own oplog. When the backup finishes, slicing resumes and PBM copies the oplog saved with the backup into the slices. A backup doesn't turn point-in-time recovery back on after a restore has turned it off.
 
 * **Physical backups** 
 
     During a physical backup, the point-in-time recovery routine is not disabled and continues to save oplog slices in parallel with a backup snapshot operation. 
 
 
-To recover to a timestamp during a backup, you need an earlier base backup and continuous oplog coverage up to that timestamp.
+To recover to a point in time while a backup was running, you need an earlier backup and continuous oplog slices from that backup up to the target time.
 
 [Known limitations](known-limitations.md#oplog-slicing-for-point-in-time-recovery){.md-button}
 
@@ -231,29 +231,58 @@ The [`pbm list`](../reference/pbm-commands.md#pbm-list) output includes the foll
 
 ## Oplog slices after a restore
 
-A restore leaves previously saved oplog slices in backup storage. A slice can contain writes **after the restore target** that the restore undid. You can still recover those writes with a compatible backup and continuous slices from the original history.
+A restore doesn't delete the oplog slices you saved before it. They stay in backup storage, and [`pbm list`](../reference/pbm-commands.md#pbm-list) can still show their ranges. That's useful, because those slices still let you recover writes that the restore rolled back. It also means you need to know which backup each slice belongs with before you pick a recovery point.
 
-For example, suppose you have a physical backup from 09:00 and saved slices through 10:50:
+Each restore splits your data into two histories. Slices saved before the restore describe the original data. Once the restored cluster takes new writes, it starts a new history on top of the restored data. PBM doesn't record which history a slice belongs to, so keeping them apart is up to you.
+
+### Example
+
+Say you have a physical backup from 09:00, and PBM saved oplog slices up to 10:50:
 
 | Time | What happens |
 | --- | --- |
 | 10:20 | The application inserts document A. |
-| 11:00 | You restore to 10:00. Document A is gone from the database, but its insert is still in backup storage. |
-| 11:05 | After the cluster is back online, the application inserts document B. This does not overwrite the saved slices. |
-| 11:15 | You take a fresh backup. It includes B, but not A. Once the backup completes, you enable PITR again. |
+| 11:00 | You restore the cluster to 10:00. Document A disappears from the database, but its insert stays in the saved slices. |
+| 11:05 | The application inserts document B into the restored cluster. |
+| 11:15 | You make a fresh backup. It contains B but not A. After the backup completes, you enable point-in-time recovery again. |
 
-A later restore to 10:30 from the 09:00 backup brings back A, not B. To recover B, use the fresh backup or a covered point after its `restore_to_time`. The fresh backup does not let you restore to 11:05. Replaying the old slices to fill that gap would reintroduce writes you chose to undo.
+Here's what you can recover afterwards:
 
-The restore type matters. A **physical, incremental or external restore** replaces the data files, including the oplog. Keep slices from the original history with a backup from that history; do not combine them with writes from the restored cluster. A **logical restore** writes through MongoDB, so the restore's own writes appear in the existing oplog. That does not guarantee that PBM saved slices covering the restore.
+* To get A back, restore to 10:30 from the 09:00 backup. The result contains A but not B.
+* To get B, restore the 11:15 backup, or restore to a point after that backup's `restore_to_time`.
+* You can't restore to 11:05. No slices cover that time on the restored cluster. The old slices describe the original data, so using them to fill the gap would bring back writes you chose to undo.
 
-When choosing a recovery point, check the backup, the restore target and the time the restore ran. [`pbm list`](../reference/pbm-commands.md#pbm-list) can still show pre-restore ranges. By default it hides ranges without a compatible base snapshot; `pbm list --unbacked` includes them. PBM groups slices by timestamp and doesn't record which history they belong to. Even a continuous range does not prove that slices on either side of a physical restore can be replayed together.
+### How the restore type affects slices
 
-To resume backup-based PITR, take a fresh logical, physical or incremental base backup of the whole cluster in the main backup storage. Wait for it to complete, then [enable PITR](#enable-point-in-time-recovery). If PBM finds a successful restore newer than the last eligible backup when slicing starts, it reports:
+* A physical, incremental, or external restore replaces the data files, including the oplog. Use slices saved before the restore only with a backup made before the restore. Never combine them with writes made on the restored cluster.
+* A logical restore writes through MongoDB, so its changes land in the existing oplog and the history stays continuous. PBM still doesn't save slices while the restore runs, so make a fresh backup afterwards as with any other restore.
+
+### Choose a recovery point after a restore
+
+By default, `pbm list` hides oplog ranges that have no backup to start from. `pbm list --unbacked` shows them as well. In either case, a continuous range doesn't prove that every slice in it comes from the same history.
+
+Before you restore, compare three times: when the base backup was made, the time you restored to, and when that restore ran. Run [`pbm describe-restore`](../reference/pbm-commands.md#pbm-describe-restore) to see which backup a past restore used and when it started and finished.
+
+### Resume point-in-time recovery after a restore
+
+Every restore turns off point-in-time recovery, and making a backup doesn't turn it back on. To resume it:
+{.power-number}
+
+1. Make a fresh logical, physical, or incremental backup of the whole cluster and wait for it to complete. Save it to the main storage, not to an [external storage profile](multi-storage.md#configuration-profiles). PBM can't use selective or external backups as the base for point-in-time recovery.
+2. [Enable point-in-time recovery](#enable-point-in-time-recovery).
+
+If you enable point-in-time recovery before the fresh backup exists, PBM doesn't start slicing and logs the following error:
 
 ```{.text .no-copy}
 catchup: no backup found after the restored <backup_name>, a new backup is required to resume PITR
 ```
 
-A metadata resync can remove the record of a logical restore, so the absence of this error does not mean you have a fresh base backup. With [`pitr.oplogOnly`](../usage/oplog-replay.md), slicing does not require a base backup. For manual replay, verify that the backup and the entire replay interval belong to the same history.
+!!! warning "Cases this check doesn't cover"
+
+    Don't treat the absence of this error as proof that you have a fresh backup. PBM can't check in these cases:
+
+    * After [`pbm config --force-resync`](../reference/pbm-commands.md#pbm-config), PBM no longer has a record of past logical restores.
+    * With [`pitr.oplogOnly`](../usage/oplog-replay.md) enabled, PBM saves slices without a base backup. Before you replay slices manually, make sure the backup and the whole replay interval come from the same history.
+    * If two clusters save slices to the same backup storage, for example when you restore into a test cluster and enable point-in-time recovery there, PBM can't tell their slices apart.
 
 [Known limitations](known-limitations.md#oplog-slices-after-a-restore){.md-button}

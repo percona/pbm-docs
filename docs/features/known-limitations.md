@@ -74,7 +74,7 @@ If you [reshard :octicons-link-external-16:](https://www.mongodb.com/docs/manual
 
 ## Oplog slices after a restore
 
-PBM keeps pre-restore oplog slices in backup storage, and `pbm list` can still show their ranges. After a physical, incremental or external restore, replaying those slices against the restored cluster can bring back writes that the restore undid. PBM doesn't label slices by database history. See [Oplog slices after a restore](point-in-time-recovery.md#oplog-slices-after-a-restore) for an example and how to resume PITR.
+A restore doesn't remove the oplog slices saved before it, and `pbm list` can still show their ranges. PBM doesn't record which version of your data a slice belongs to. After a physical, incremental, or external restore, replaying old slices on the restored cluster can bring back writes that the restore rolled back. See [Oplog slices after a restore](point-in-time-recovery.md#oplog-slices-after-a-restore) for an example and how to resume point-in-time recovery.
 
 ## Oplog replay from arbitrary start time
 

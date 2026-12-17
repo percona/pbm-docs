@@ -37,13 +37,15 @@ PITR <off>:
 
 For timestamp `2025-03-06T08:10:10`, the most recent eligible snapshot in this example is `2025-03-06T08:03:43Z [restore_to_time: 2025-03-06T08:04:08]`.
 
-If you [select a backup snapshot with `--base-snapshot`](#select-a-backup-snapshot-for-the-restore), the target must be later than its `restore_to_time`. If this cluster has been restored before, check that the backup and slices cover the [history you want to recover](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
+If you [select a backup snapshot with `--base-snapshot`](#select-a-backup-snapshot-for-the-restore), the target time must be later than that backup's `restore_to_time`. If the cluster has been restored before, check that the backup and the slices come from the [history you want to recover](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
 
 !!! admonition "See also"    
 
     [Restore a backup](restore.md)    
 
 ### Post-restore steps    
+
+After the restore is complete, do the following:
 
 1. Make a fresh backup of the restored cluster and wait for it to complete:
 
@@ -61,7 +63,7 @@ If you [select a backup snapshot with `--base-snapshot`](#select-a-backup-snapsh
 
 You can recover your database to the specific point in time using any backup snapshot, and not only the most recent one. Run the `pbm restore` command with the `--base-snapshot=<backup_name>` flag where you specify the desired backup snapshot.
 
-PBM requires continuous oplog coverage from the selected snapshot's `restore_to_time` through the target. Taking a new backup after a restore does not fill a gap in coverage before that backup.
+PBM needs continuous oplog slices from the selected backup's `restore_to_time` up to the target time. A backup you make after a restore doesn't fill a gap in the slices before that backup.
 
 ## Useful links
 

@@ -13,7 +13,9 @@ By replaying these oplog slices on top of a backup snapshot with the [`pbm oplog
 
 !!! warning "Oplog slices after a restore"
 
-    Verify the replay start time and use slices from the same database history as the backup. With `pitr.oplogOnly` enabled, PBM can save slices without a new backup. After a physical, incremental or external restore, don't replay across the restore or apply old slices to the cluster after it has accepted new writes. `pbm list --unbacked` can show a continuous range even when the history has changed. See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
+    Before you replay, check the start time and make sure the slices come from the same history as the backup. This matters most with `pitr.oplogOnly`, because PBM keeps saving slices after a restore without waiting for a new backup.
+
+    After a physical, incremental, or external restore, don't replay across the restore, and don't apply old slices to a cluster that has already taken new writes. `pbm list --unbacked` can show a continuous range even when the history has changed. See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
 
 ## Ways to specify time for oplog replay
 
