@@ -10,6 +10,10 @@ When a bad update hits one collection or someone drops the wrong database, you r
 
     PBM can't replay a change of a database's primary shard. Whenever you change the primary shard of a database, for example with [`movePrimary` :octicons-link-external-16:](https://www.mongodb.com/docs/manual/reference/command/movePrimary/){:target="_blank"}, take a new logical backup after the change. This also applies if you drop a database and recreate it on a different primary shard. Use the new backup as the base for recovery to a point after the change.
 
+!!! note "Dropped databases"
+
+    If a database is dropped during the recovery period and you restore only some of its collections, PBM drops only the collections you selected. Other collections in that database stay as they are. To replay the drop of the whole database, restore it with a database pattern such as `--ns='sales.*'`.
+
 ## Before you start
 
 Check the following before you run the restore:
