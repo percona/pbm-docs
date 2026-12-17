@@ -84,6 +84,7 @@ After the restore is complete, do the following:
     Use native point-in-time recovery (PITR) for testing on non-sharded replica sets with external snapshots.
 
 Use a snapshot taken before the recovery point. Make sure the [PITR oplog slices](../features/point-in-time-recovery.md) are available in backup storage and cover the interval from the snapshot's restore time to the recovery point without gaps.
+{.power-number}
 
 1. Start the external restore with the recovery point in `--native-pitr`:
 
