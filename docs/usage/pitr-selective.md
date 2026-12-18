@@ -18,6 +18,7 @@ Check the following before you run the restore:
 1. Read the [known limitations for selective backups and restores](../features/known-limitations.md#selective-backups-and-restores). Pay attention to multi-collection transactions, since a selective restore can leave related collections out of sync.
 2. Run [`pbm list`](../reference/pbm-commands.md#pbm-list). Make sure you have a logical backup to start from and that your recovery time falls within one of the ranges in the `PITR` section. The oplog must be continuous from the backup up to that time.
 3. On a sharded cluster, stop the balancer and shut down all `mongos` nodes, as you would for any logical restore. See [Before you start](restore.md#before-you-start) in the logical restore guide.
+4. Check [what PBM drops before it restores the selected namespaces](restore-selective.md#data-removed-before-a-selective-restore). If you renamed a collection after the backup, drop the renamed collection first, as described there.
 
 ## Choose a base backup
 
