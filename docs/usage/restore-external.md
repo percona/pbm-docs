@@ -77,6 +77,53 @@ After the restore is complete, do the following:
 
 6. Make a fresh backup to serve as the new base for future restores. 
 
+### Recover to a point in time with native oplog replay
+
+!!! warning "Experimental"
+
+    Native point-in-time recovery is experimental. Use it only in test environments and not in production.
+
+On a large replica set, replaying a long oplog window with [`pbm oplog-replay`](oplog-replay.md#oplog-replay-for-storage-level-snapshots) can take a long time, because PBM applies the oplog entries one at a time. Native point-in-time recovery hands that work to MongoDB. During `pbm restore-finish`, PBM loads the oplog slices up to your target time into the oplog of the restored nodes, and `mongod` replays them with its own oplog applier when it starts. You get the snapshot restore and the point-in-time recovery in a single run, with no separate `pbm oplog-replay` step.
+
+#### Before you start
+
+Check that your setup meets these requirements:
+
+* Use PBM 2.18.0 or later. The experimental `--native-pitr` option was introduced in PBM 2.18.0.
+* You're restoring a non-sharded replica set from an external backup [made through PBM](backup-external.md). PBM rejects native point-in-time recovery on sharded clusters.
+* The backup was taken before your target time.
+* [Point-in-time recovery oplog slices](../features/point-in-time-recovery.md#oplog-slicing) cover the whole interval from the backup's `last_write_time` to the target time, with no gaps. Run [`pbm list`](../reference/pbm-commands.md#pbm-list) to check the ranges in the `PITR` section, and [`pbm describe-backup`](describe-backup.md) to find the backup's `last_write_time`.
+* Choose a target time in UTC using the `YYYY-MM-DDTHH:MM:SS` format.
+
+#### Restore and replay the oplog
+
+Follow these steps:
+{.power-number}
+
+1. Start the external restore and pass the target time to `--native-pitr`:
+
+    ```bash
+    pbm restore --external --native-pitr=2026-12-16T10:55:10
+    ```
+
+    To specify an operation within a second, use a MongoDB cluster timestamp in `<seconds>,<increment>` format. The `--native-pitr` option is incompatible with `--ts` and `--exit`. Before the restore starts, PBM checks that the oplog slices reach the target time and stops with an error if they don't.
+
+    !!! note
+
+        The `--native-pitr` flag doesn't appear in the `pbm restore --help` output.
+
+2. Copy the snapshot data to every node of the replica set, as described in [Restore from a backup made through PBM](#restore-from-a-backup-made-through-pbm).
+3. Finish the restore:
+
+    ```bash
+    pbm restore-finish '<restore_name>' -c '/path/to/pbm-config.yaml'
+    ```
+
+    This is where the replay happens. PBM prepares the data, loads the oplog slices, and `mongod` replays them up to the target time. If the target time isn't later than the backup's `last_write_time`, the restore fails at this step.
+
+4. Optional. Track the restore with [`pbm describe-restore`](../reference/pbm-commands.md#pbm-describe-restore).
+5. Complete the [post-restore steps](#post-restore-steps). Skip step 4, since the oplog is already replayed, and step 5, which applies only to sharded clusters.
+
 ### Restore from a backup made outside PBM
 
 !!! Warning
