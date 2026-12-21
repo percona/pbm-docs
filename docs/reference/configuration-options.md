@@ -597,6 +597,7 @@ storage:
     prefix: <string>
     credentials:
       key: <your-access-key>
+      workloadIdentity: <bool>
     retryer:
       numMaxRetries: 3
       minRetryDelay: 800ms
@@ -606,7 +607,7 @@ storage:
 ### storage.azure.account
 
 *Type*: string <br>
-*Required*: YES
+*Required*: YES. If `storage.azure.credentials.workloadIdentity` is `true`, you can set `storage.azure.endpointUrl` instead.
 
 The name of your storage account.
 
@@ -642,9 +643,17 @@ The path to the data directory in the bucket. If undefined, backups are stored i
 ### storage.azure.credentials.key
 
 *Type*: string <br>
-*Required*: YES
+*Required*: YES, unless `storage.azure.credentials.workloadIdentity` is `true`
 
-Your access key to authorize access to data in your storage account.
+Your access key to authorize access to data in your storage account. Omit it when `storage.azure.credentials.workloadIdentity` is `true`.
+
+### storage.azure.credentials.workloadIdentity
+
+*Type*: boolean <br>
+*Required*: NO <br>
+*Default*: `false`
+
+Set this option to `true` to authenticate through Microsoft Entra ID with an Azure managed identity or workload identity instead of a storage account key. Specify `storage.azure.container` and either `storage.azure.account` or `storage.azure.endpointUrl`. For the setup on Azure VMs and AKS, see [Authenticate with an Azure identity](../details/azure.md#authenticate-with-an-azure-identity). 
 
 
 ### storage.azure.retryer.numMaxRetries
