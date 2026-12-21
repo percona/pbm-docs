@@ -6,6 +6,10 @@ This document provides an overview of MinIO as the closest S3-compatible storage
 
 [Configuration example :material-arrow-down:](#configuration-example){.md-button}
 
+!!! admonition "Version added: [2.12.0](../release-notes/2.12.0.md)"
+
+    The `minio` storage type requires PBM 2.12.0 or later. For earlier versions, use `type: s3` with a `storage.s3` configuration block. Set [`storage.s3.endpointUrl`](../reference/configuration-options.md#storages3endpointurl) to your MinIO endpoint URL.
+
 ## When to use the minio storage type
 
 Use the `minio` storage type in the following scenarios:
@@ -67,14 +71,68 @@ storage:
 
 For the description of configuration options, see [Configuration file options](../reference/configuration-options.md).
 
+### PBM versions before 2.12.0
+
+For PBM versions before 2.12.0, configure MinIO through the `s3` storage type:
+
+```yaml
+storage:
+  type: s3
+  s3:
+    region: us-east-1
+    endpointUrl: "https://minio.example.com:9000"
+    bucket: my-minio-bucket
+    prefix: pbm
+    forcePathStyle: true
+    credentials:
+      access-key-id: <access-key-id>
+      secret-access-key: <secret-access-key>
+```
+
+Replace the endpoint, bucket, region, prefix, and credentials with your deployment's values.
+The `forcePathStyle: true` setting uses path-style bucket URLs.
+PBM 2.11.0 uses this value by default.
+
 ## Fine-tune storage configuration
 
 The following sections describe how you can fine-tune your storage configuration: 
 
+* [upload concurrency](#tune-upload-concurrency)
 * [debug logging](#debug-logging) 
 * [upload retries](#upload-retries) 
 * [data upload to storage with self-signed TLS certificates](#data-upload-to-storage-with-self-signed-tls-certificates)  
 * [multiple endpoints to the same S3 storage](endpoint-map.md) 
+
+### Tune upload concurrency
+
+You can control the number of concurrent parts uploaded to MinIO and other S3-compatible storage configured with the `minio` storage type. Use `storage.minio.uploadConcurrency` to balance upload throughput against memory consumption.
+
+??? example "MinIO configuration with two concurrent uploads"
+
+    ```yaml
+    storage:
+      type: minio
+      minio:
+        endpoint: <your-minio-endpoint>
+        region: us-east-1
+        bucket: <your-backup-bucket>
+        secure: true
+        credentials:
+          access-key-id: <your-access-key-id>
+          secret-access-key: <your-secret-key>
+        partSize: 10485760
+        uploadConcurrency: 2
+    ```
+
+    Replace the endpoint, bucket, and credentials with values for your storage. The example uses a 10 MiB part size and sets `uploadConcurrency` to `2`. These values are illustrative, not recommended defaults. Adjust them based on your backup workload, available memory, and upload performance.
+
+If you omit the option or specify a non-positive value, PBM uses a default of `1` on systems with 1 to 3 CPUs and `2` on systems with 4 or more CPUs. You can specify a positive integer explicitly, regardless of the CPU count.
+
+Higher concurrency can increase upload throughput, but it also uses more memory for upload buffers. Start with the default and adjust the value for your workload and available memory. See [`storage.minio.uploadConcurrency`](../reference/configuration-options.md#storageminiouploadconcurrency) for details.
+
+
+!!! tip "Important"
+    If uploads are slower than you need, increase `uploadConcurrency`. If PBM uses too much memory, lower `uploadConcurrency` or `partSize`.
 
 ### Debug logging
 

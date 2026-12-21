@@ -38,7 +38,6 @@ storage:
       numMaxRetries: 3
       minRetryDelay: 30ms
       maxRetryDelay: 5m
-    maxObjSizeGB: 5018
 ```
 
 ### storage.s3.provider
@@ -282,15 +281,12 @@ The minimum time to wait before the next retry, specified as a *time.Duration*. 
 
 The maximum time to wait before the next retry, specified as a *time.Duration*. Units like ms, s, etc., are supported. Defaults to nanoseconds if no unit is provided. 
 
-### storage.s3.maxObjSizeGB
-
-*Type*: float64 <br>
-*Required*: NO <br>
-*Default*: 5018
-
-The maximum file size to be stored on the backup storage. If the file to upload exceeds this limit, PBM splits it in pieces, each of which falls within the limit. Read more about [Managing large backup files](../features/split-merge-backup.md).
 
 ## MinIO type storage options
+
+!!! admonition "Version added: [2.12.0](../release-notes/2.12.0.md)"
+
+    The `minio` storage type requires PBM 2.12.0 or later. For earlier versions, use the [S3 configuration for MinIO](../details/minio.md#pbm-versions-before-2120).
 
 You can use this storage type for other S3-compatible storage services
 
@@ -314,9 +310,9 @@ storage:
       session-token: <string>
       signature-ver: V4
     partSize: 10485760 (10 MB)
+    uploadConcurrency: <int>
     retryer:
       numMaxRetries: 10
-    maxObjSizeGB: 5018
     debugTrace: false 
 ```
 
@@ -419,6 +415,16 @@ Allows using the deprecated AWS Signature version 2 for backward compatibility w
 
 The size of data chunks in bytes to be uploaded to the storage bucket. Default: 10MB.
 
+### storage.minio.uploadConcurrency
+
+*Type*: int<br>
+*Required*: NO<br>
+*Default*: `1` for 1 to 3 CPUs; `2` for 4 or more CPUs
+
+The number of parts PBM uploads concurrently to MinIO or other S3-compatible storage using the `minio` storage type. Set a positive integer to control upload concurrency. If the option is omitted or set to `0` or a negative value, PBM uses the CPU-based default.
+
+Increasing this value can improve upload throughput but also increases memory usage for parallel uploads. Choose a value based on the available memory and backup workload. See [Tune MinIO upload concurrency](../details/minio.md#tune-upload-concurrency).
+
 ### storage.minio.retryer.numMaxRetries
 
 *Type*: int<br>
@@ -427,13 +433,6 @@ The size of data chunks in bytes to be uploaded to the storage bucket. Default: 
 
 The maximum number of retries to upload data to MinIO / S3-compatible storage. A zero value means no retries will be performed.
 
-### storage.minio.maxObjSizeGB
-
-*Type*: float64<br>
-*Required*: NO<br>
-*Default*: 5018
-
-The maximum file size to be stored on the backup storage. If the file to upload exceeds this limit, PBM splits it in pieces, each of which falls within the limit. Read more about [Managing large backup files](../features/split-merge-backup.md).
 
 ### storage.minio.debugTrace
 
@@ -457,7 +456,6 @@ storage:
       workloadIdentity: <bool>
       clientEmail: <your-client-email-here>
       privateKey: <your-private-key-here>
-    maxObjSizeGB: 5018
 ```
 
 ### storage.gcs.bucket
@@ -573,13 +571,6 @@ Defaults to nanoseconds if no unit is provided.
 
 Available starting with version 2.12.0.
 
-### storage.gcs.maxObjSizeGB
-
-*Type*: float64 <br>
-*Required*: NO <br>
-*Default*: 5018
-
-The maximum file size to be stored on the backup storage. If the file to upload exceeds this limit, PBM splits it in pieces, each of which falls within the defined limit. Read more about [Managing large backup files](../features/split-merge-backup.md).
 
 ## Filesystem storage options
 
@@ -588,7 +579,6 @@ storage:
   type: filesystem
   filesystem:
     path: <string>
-  maxObjSizeGB: 5018
 ```
 
 ### storage.filesystem.path
@@ -598,13 +588,6 @@ storage:
 
 The path to the backup directory
 
-### storage.filesystem.maxObjSizeGB
-
-*Type*: float64 <br>
-*Required*: NO <br>
-*Default*: 5018
-
-The maximum file size to be stored on the backup storage. If the file to upload exceeds this limit, PBM splits it in pieces, each of which falls within the defined limit. Read more about [Managing large backup files](../features/split-merge-backup.md).
 
 ## Microsoft Azure Blob storage options
 
@@ -618,7 +601,7 @@ storage:
     prefix: <string>
     credentials:
       key: <your-access-key>
-    maxObjSizeGB: 194560
+      workloadIdentity: <bool>
     retryer:
       numMaxRetries: 3
       minRetryDelay: 800ms
@@ -628,7 +611,7 @@ storage:
 ### storage.azure.account
 
 *Type*: string <br>
-*Required*: YES
+*Required*: YES. If `storage.azure.credentials.workloadIdentity` is `true`, you can set `storage.azure.endpointUrl` instead.
 
 The name of your storage account.
 
@@ -664,17 +647,18 @@ The path to the data directory in the bucket. If undefined, backups are stored i
 ### storage.azure.credentials.key
 
 *Type*: string <br>
-*Required*: YES
+*Required*: YES, unless `storage.azure.credentials.workloadIdentity` is `true`
 
-Your access key to authorize access to data in your storage account.
+Your access key to authorize access to data in your storage account. Omit it when `storage.azure.credentials.workloadIdentity` is `true`.
 
-### storage.azure.maxObjSizeGB
+### storage.azure.credentials.workloadIdentity
 
-*Type*: float64 <br>
+*Type*: boolean <br>
 *Required*: NO <br>
-*Default*: 194560
+*Default*: `false`
 
-The maximum file size to be stored on the backup storage. If the file to upload exceeds this limit, PBM splits it in pieces, each of which falls within the defined limit. Read more about [Managing large backup files](../features/split-merge-backup.md).
+Set this option to `true` to authenticate through Microsoft Entra ID with an Azure managed identity or workload identity instead of a storage account key. Specify `storage.azure.container` and either `storage.azure.account` or `storage.azure.endpointUrl`. For the setup on Azure VMs and AKS, see [Authenticate with an Azure identity](../details/azure.md#authenticate-with-an-azure-identity). 
+
 
 ### storage.azure.retryer.numMaxRetries
 
@@ -708,6 +692,8 @@ storage:
   type: oci
   oci:
     region: <string>
+    endpointUrl: <string>
+    enableIMDS: false
     namespace: <string>
     bucket: <string>
     prefix: <string>
@@ -729,6 +715,33 @@ storage:
 *Required*: YES
 
 The OCI region where your Object Storage bucket is located.
+
+### storage.oci.endpointUrl
+
+*Type*: string <br>
+*Required*: NO <br>
+
+The full OCI Object Storage endpoint URL with the scheme. Use this
+option for a custom Object Storage endpoint. If you omit `storage.oci.endpointUrl`, the OCI SDK derives the endpoint from the region and its realm metadata. Keep `storage.oci.region` set to the actual bucket region.
+
+See [Custom regions and realms](../details/oci-storage.md#custom-regions-and-realms) for configuration examples and region metadata setup.
+
+### storage.oci.enableIMDS
+
+*Type*: boolean <br>
+*Required*: NO <br>
+*Default*: `false` <br>
+
+`storage.oci.enableIMDS` enables OCI Instance Metadata Service (IMDS) lookup of the instance region's metadata. Use this option on OCI Compute instances. Region metadata lookup does not discover metadata for other regions.
+
+Supply metadata for other regions through
+`~/.oci/regions-config.json` or `OCI_REGION_METADATA`.
+
+Set `storage.oci.enableIMDS` to `false` to disable IMDS lookup for region metadata. Restart the agents for the change to take effect.
+The option does not disable instance-principal authentication.
+An agent restart also clears cached region metadata.
+
+See [Custom regions and realms](../details/oci-storage.md#custom-regions-and-realms) for setup instructions.
 
 ### storage.oci.namespace
 
@@ -824,7 +837,6 @@ storage:
     uploadPartSize: <int>
     maxUploadParts: <int>
     connectTimeout: 5s
-    maxObjSizeGB: 48700
     retryer:
       maxAttempts: 5
       maxBackoff: 300s
