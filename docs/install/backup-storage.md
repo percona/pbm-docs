@@ -28,6 +28,10 @@ Percona Backup for MongoDB needs its own dedicated S3 bucket exclusively for bac
 
     === ":simple-minio: S3-compatible (MinIO)"    
 
+        !!! admonition "Version added: [2.12.0](../release-notes/2.12.0.md)"
+
+            The `minio` storage type requires PBM 2.12.0 or later. For earlier versions, use `type: s3` with a `storage.s3` configuration block. Set [`storage.s3.endpointUrl`](../reference/configuration-options.md#storages3endpointurl) to your MinIO endpoint URL. For a complete example, see [MinIO configuration for PBM versions before 2.12.0](../details/minio.md#pbm-versions-before-2120).
+
         ```yaml
         storage:
           type: minio
@@ -56,6 +60,8 @@ Percona Backup for MongoDB needs its own dedicated S3 bucket exclusively for bac
         ```
 
     === ":material-microsoft-azure: Microsoft Azure Blob Storage"    
+
+        This example uses a storage account key. To authenticate without a key on Azure VMs or Azure Kubernetes Service (AKS), see [Authenticate with an Azure identity](../details/azure.md#authenticate-with-an-azure-identity).
 
         ```yaml
         storage:
