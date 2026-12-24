@@ -47,9 +47,6 @@ theme:
 # Theme features
 
   features:
-    - search.highlight
-    - search.share
-    - search.suggest
     - navigation.top
     - navigation.tracking
     - navigation.instant.progress
@@ -73,12 +70,14 @@ extra_css:
   - css/nocopy.css
   - css/rating.css
   - css/kapa.css
+  - css/algolia.css
 
 extra_javascript:
   - js/promptremover.js
   - js/consent.js
   - js/rating.js
   - js/kapa.js
+  - js/init-algolia.js
 
 extra:
   version:
@@ -126,8 +125,6 @@ markdown_extensions:
 #Mkdocs plugins
 plugins:
   section-index: {}
-  search:
-    separator: '[\s\-,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
   open-in-new-tab: {}
   git-revision-date-localized:
     enable_creation_date: true
@@ -183,6 +180,9 @@ plugins:
       all Percona products, see https://docs.percona.com/llms.txt.
     sections: {}
   percona-llmstxt: {}
+
+not_in_nav: |
+  /search-results.md
 
 nav:
   - Home: index.md
