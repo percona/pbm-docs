@@ -100,8 +100,8 @@ After the restore is complete, do the following:
 
 5. Start the balancer and start `mongos` nodes.
 
-6. We recommend to make a fresh backup to serve as the new base for future restores.
-7. [Enable point-in-time recovery](../features/point-in-time-recovery.md#enable-point-in-time-recovery) if required.
+6. Make a fresh backup to serve as the new base for future restores.
+7. If you use PITR, [enable it](../features/point-in-time-recovery.md#enable-point-in-time-recovery) after the backup completes. See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
      
 
 ## Define a `mongod` binary location

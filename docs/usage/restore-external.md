@@ -75,7 +75,7 @@ After the restore is complete, do the following:
     
 5. Start the balancer and start `mongos` nodes.
 
-6. Make a fresh backup to serve as the new base for future restores. 
+6. Make a fresh logical, physical, or incremental backup in the main backup storage. PBM can't use an external snapshot as the base for point-in-time recovery. If you use PITR, [enable it](../features/point-in-time-recovery.md#enable-point-in-time-recovery) after the backup completes. See [Oplog slices after a restore](../features/point-in-time-recovery.md#oplog-slices-after-a-restore).
 
 ### Recover to a point in time with native oplog replay
 

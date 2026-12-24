@@ -74,6 +74,10 @@ If you [unshard a collection :octicons-link-external-16:](https://www.mongodb.co
 
 If you [reshard :octicons-link-external-16:](https://www.mongodb.com/docs/manual/core/sharding-reshard-a-collection/) a collection, make a fresh backup and re-enable point-in-time recovery oplog slicing to prevent data inconsistency and restore failure.
 
+## Oplog slices after a restore
+
+A restore doesn't remove the oplog slices saved before it, and `pbm list` can still show their ranges. PBM doesn't record which version of your data a slice belongs to. After a physical, incremental, or external restore, replaying old slices on the restored cluster can bring back writes that the restore rolled back. See [Oplog slices after a restore](point-in-time-recovery.md#oplog-slices-after-a-restore) for an example and how to resume point-in-time recovery.
+
 ## Oplog replay from arbitrary start time
 
 The oplog replay fails if you rename the entire database or a collection.
