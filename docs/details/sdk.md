@@ -2,11 +2,11 @@
 
 Percona Backup for MongoDB includes a Go package, `sdk`, that lets you work with PBM from your own Go programs. The `pbm` CLI is built on the same package, so the SDK sees exactly what `pbm` sees.
 
-The SDK talks to PBM the same way the CLI does: it reads and writes the [PBM control collections](control-collections.md). It doesn't talk to `pbm-agent` processes directly. Read operations return data straight from these collections. Operations that change something, like a resync or a backup deletion, send a command to the agents and return its [OPID](../reference/glossary.md#opid). The agents then do the work in the background.
+The SDK reads and writes the [PBM control collections](control-collections.md), the same way the CLI does. It doesn't talk to `pbm-agent` processes directly. Read operations return data straight from these collections. Some methods, such as `SetConfig()`, update the configuration directly. For storage resyncs and backup deletions, the SDK submits a command and returns its [OPID](../reference/glossary.md#opid). The `pbm-agent` processes then run the command in the background.
 
 Use the SDK when you want to build monitoring, reporting, or automation tools around PBM without parsing the `pbm` CLI output.
 
-!!! warning "Things to keep in mind"
+!!! warning "SDK limitations"
 
     * The SDK has no separate versioning or compatibility guarantees. Its API can change between PBM releases. Use the SDK from the same PBM release as the `pbm-agent` processes in your cluster.
     * You can't start backups or restores with the SDK yet. The `RunLogicalBackup()`, `RunPhysicalBackup()`, `RunIncrementalBackup()`, and `Restore()` methods return `sdk.ErrNotImplemented`. Use the [`pbm backup`](../reference/pbm-commands.md#pbm-backup) and [`pbm restore`](../reference/pbm-commands.md#pbm-restore) commands instead.
@@ -21,6 +21,12 @@ You can find the source code in the [`sdk` :octicons-link-external-16:](https://
 * Connection to a `mongod` node. You can't connect through `mongos`.
 
 ## Add the SDK to your project
+
+If you start in an empty directory, create a Go module first. Skip this step if you already have a `go.mod` file:
+
+```bash
+go mod init example.com/pbm-demo
+```
 
 The PBM module path doesn't have a `/v2` suffix. This means you can't add it with a release tag like `@v2.17.1`. Go rejects it with the `module path must match major version` error.
 
@@ -38,19 +44,17 @@ Instead, use a branch name or a commit hash. Go converts it into a pseudo-versio
     go get github.com/percona/percona-backup-mongodb@8d843e5
     ```
 
-??? example "Sample output"
+??? example "Sample output for PBM 2.17.1"
 
     ```{.text .no-copy}
     go: added github.com/percona/percona-backup-mongodb v1.8.1-0.20261210125828-8d843e5010bd
     ```
 
-The `v1.8.1-0...` pseudo-version is expected. It points to the PBM 2.17.1 code. Both commands give the same result while 2.17.1 is the latest release. Then import the `sdk` package in your code and run `go mod tidy`.
+The `v1.8.1-0...` pseudo-version is expected. Go builds it from the commit, and it points to the PBM 2.17.1 code. Then import the `sdk` package in your code and run `go mod tidy`.
 
 !!! note
 
     Always pass the branch or commit as shown above. If you run `go mod tidy` or `go get` without a version and before the module is in your `go.mod` file, Go picks the latest tagged version, which is the old PBM 1.8.1. It doesn't have the `sdk` package.
-
-The SDK imports the clients for all storage types that PBM supports. Expect your binary to grow by several dozen megabytes.
 
 ## Connect to PBM
 
@@ -91,7 +95,7 @@ func main() {
 
 Most SDK calls are one or a few queries to MongoDB. Pass a context with a timeout to every call, especially to the `WaitFor*` functions. They wait until the operation ends or the context is canceled.
 
-## What's available
+## Available SDK functions and methods
 
 ### Cluster and agents
 
@@ -101,7 +105,7 @@ Most SDK calls are one or a few queries to MongoDB. Pass a context with a timeou
 | `sdk.AgentStatuses(ctx, client)` | Returns the status of every `pbm-agent`: node, replica set, node state, agent and MongoDB versions, health checks, and the last heartbeat. |
 | `sdk.ClusterTime(ctx, client)` | Returns the current cluster time. Compare it with agent or lock heartbeats. |
 | `sdk.IsHeartbeatStale(clusterTime, heartbeat)` | Reports whether a heartbeat is older than 30 seconds. PBM uses this threshold to mark an agent as lost. |
-| `cli.ClusterStatus(ctx, client, cli.RSConfGetter(uri))` | Returns the same per-node view as the `Cluster` section of [`pbm status`](../reference/pbm-commands.md#pbm-status): role, agent version, health, and backup and PITR priorities. Lives in the `sdk/cli` package. |
+| `cli.ClusterStatus(ctx, client, cli.RSConfGetter(uri))` | Returns the same per-node view as the `Cluster` section of [`pbm status`](../reference/pbm-commands.md#pbm-status): role, agent version, health, and backup and PITR priorities. Import the `sdk/cli` package to use this function. |
 | `sdk.Diagnostic(ctx, client, opid)` | Collects the cluster time, MongoDB version, FCV, the command, cluster members, agent statuses, and locks into one report. It's the same data that [`pbm diagnostic`](../reference/pbm-commands.md#pbm-diagnostic) collects. |
 
 `cli.ClusterStatus()` connects to every replica set to read its configuration. Your program needs network access to all members, and the connection string must have credentials that work on every replica set.
@@ -123,9 +127,9 @@ Most SDK calls are one or a few queries to MongoDB. Pass a context with a timeou
 
 | Method | Description |
 | ------ | ----------- |
-| `GetAllBackups(ctx)` | Returns the metadata of all backups in the main storage, the newest first. |
+| `GetAllBackups(ctx)` | Returns metadata for all backups in the PBM catalog, newest first. |
 | `GetBackupByName(ctx, name, opts)`, `GetBackupByOpID(ctx, opid, opts)` | Return one backup. Set `FetchIncrements` to load the whole chain of an incremental base backup. Set `FetchFilelist` to load the list of files for physical backups. It reads from the storage. |
-| `GetAllRestores(ctx, nil, opts)` | Returns the restores, the newest first. Set `opts.Limit` to limit the number of results. The second argument isn't used, pass `nil`. |
+| `GetAllRestores(ctx, nil, opts)` | Returns the restores, the newest first. Set `opts.Limit` to limit the number of results. Pass `nil` as the second argument. |
 | `GetRestoreByName(ctx, name)`, `GetRestoreByOpID(ctx, opid)` | Return one restore. |
 | `CancelBackup(ctx)` | Cancels the running backup. |
 
@@ -165,9 +169,9 @@ Use `sdk.ParseDeleteBackupType()` to turn a string like `logical` or `physical` 
 | `sdk.WaitForCommandWithErrorLog(ctx, client, opid)` | Waits for a command to finish and returns the last error from its log, if any. |
 | `sdk.WaitForErrorLog(ctx, client, cmd)` | Waits for the first error logged for the command type after the command was sent, and returns its message. |
 
-The `WaitFor*` functions check the operation lock every second. They return when the lock is gone, or with an error when its heartbeat is older than 30 seconds. If no agent picks up the command, for example because all agents are down, they return without an error. Check the result of the operation afterwards.
+The lock-based helpers are `sdk.WaitForAddProfile()`, `sdk.WaitForRemoveProfile()`, `sdk.WaitForCommandWithErrorLog()`, `sdk.WaitForCleanup()`, `sdk.WaitForDeleteBackup()`, and `sdk.WaitForDeleteOplogRange()`. They check the operation lock every second. They return when the lock is gone, or with an error when its heartbeat is older than 30 seconds. If no agent picks up the command, for example because all agents are down, they return without an error. A missing lock alone doesn't confirm that the operation succeeded, so check its result afterwards.
 
-The exception is `sdk.WaitForResync()`. It waits for the success or error message in the PBM log. If no agent runs the resync, it waits until the context is canceled.
+`sdk.WaitForResync()` and `sdk.WaitForErrorLog()` don't use locks. They follow the PBM log. `sdk.WaitForResync()` waits for the success or error message of the resync. If no agent runs the resync, it waits until the context is canceled. `sdk.WaitForErrorLog()` waits for an error message, so it can keep waiting after a successful operation. Always pass a context with a timeout to both.
 
 ### Errors
 
@@ -187,11 +191,11 @@ Use `errors.Is()` to check for these errors:
 
 ## Examples
 
-The examples below are fragments. Each one goes into the `main()` function from [Connect to PBM](#connect-to-pbm), in place of the `GetConfig()` call, and uses its `ctx` and `client` variables. Add the imports that an example needs to the `import` block of that program.
+The examples below are fragments. Each one replaces the whole block in the `main()` function from [Connect to PBM](#connect-to-pbm), from `cfg, err := client.GetConfig(ctx)` through the `fmt.Printf(...)` line. The fragments use the `ctx` and `client` variables from that function. Each example lists the imports to add to the `import` block. Remove the imports that the example doesn't use, because Go doesn't compile unused imports.
 
 ### Check agent health
 
-This example prints the state of every agent in the cluster, the same way as the `Cluster` section of `pbm status`. Add the `github.com/percona/percona-backup-mongodb/sdk/cli` package to the imports.
+This example prints the state of every agent in the cluster, the same way as the `Cluster` section of `pbm status`. Add `github.com/percona/percona-backup-mongodb/sdk/cli` to the imports. This example uses `fmt`, `log`, and `os` as well.
 
 ```go
 uri := os.Getenv("PBM_MONGODB_URI")
@@ -220,7 +224,7 @@ for rs, nodes := range status {
 
 ### List backups and running operations
 
-Add the `errors` package to the imports.
+Add the standard `errors` package to the imports. This example uses `fmt` and `log` as well.
 
 ```go
 backups, err := client.GetAllBackups(ctx)
@@ -250,7 +254,13 @@ for _, l := range locks {
 
 ### Resync the storage and delete a backup
 
-A resync can take a while on a storage with many backups, so this example gives it a separate timeout. The timeout also limits how long `sdk.WaitForResync()` waits if no agent runs the resync. Without it, the call can block forever.
+This example doesn't use `fmt`, so remove it from the imports. It needs `context`, `log`, `time`, and `sdk`, which are already there.
+
+A resync can take a while on a storage with many backups, so this example gives it a separate timeout. The timeout also limits how long `sdk.WaitForResync()` waits if no agent runs the resync. Without it, the call can block forever. The deletion has its own timeout too, so a long resync doesn't leave it with an expired context.
+
+!!! warning
+
+    This example deletes a backup from the storage. Use a disposable test backup. Replace the sample name with the name of that backup, and check the name before you run the program, for example with `pbm list`.
 
 ```go
 resyncCtx, resyncCancel := context.WithTimeout(context.Background(), 5*time.Minute)
@@ -264,11 +274,16 @@ if err := sdk.WaitForResync(resyncCtx, client, cid); err != nil {
 	log.Fatalf("wait for resync: %v", err)
 }
 
-cid, err = client.DeleteBackupByName(ctx, "2026-12-15T13:07:00Z")
+deleteCtx, deleteCancel := context.WithTimeout(context.Background(), time.Minute)
+defer deleteCancel()
+
+cid, err = client.DeleteBackupByName(deleteCtx, "2026-12-15T13:07:00Z")
 if err != nil {
 	log.Fatalf("delete backup: %v", err)
 }
-if err := sdk.WaitForCommandWithErrorLog(ctx, client, cid); err != nil {
+if err := sdk.WaitForCommandWithErrorLog(deleteCtx, client, cid); err != nil {
 	log.Fatalf("wait for delete: %v", err)
 }
 ```
+
+After the wait returns, verify that the backup is gone. Run `pbm list`, or call `client.GetAllBackups()` and check that the name isn't in the result.
