@@ -1,0 +1,8 @@
+dirs:
+  - docs
+
+excludedFiles:
+  - docs/release-notes/0.5.0.md
+
+ignorePatterns:
+  - pattern: "#__tabbed_[0-9]+_[0-9]+$"
