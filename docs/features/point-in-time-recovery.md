@@ -283,6 +283,6 @@ catchup: no backup found after the restored <backup_name>, a new backup is requi
 
     * After [`pbm config --force-resync`](../reference/pbm-commands.md#pbm-config), PBM no longer has a record of past logical restores.
     * With [`pitr.oplogOnly`](../usage/oplog-replay.md) enabled, PBM saves slices without a base backup. Before you replay slices manually, make sure the backup and the whole replay interval come from the same history.
-    * If two clusters save slices to the same backup storage, for example when you restore into a test cluster and enable point-in-time recovery there, PBM can't tell their slices apart.
+    * If two clusters save slices to the same backup storage, for example when you restore into a test cluster and enable point-in-time recovery there, PBM can't tell their slices apart. We recommend configuring PBM to use a different storage prefix for each cluster.
 
 [Known limitations](known-limitations.md#oplog-slices-after-a-restore){.md-button}
