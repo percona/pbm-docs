@@ -11,11 +11,11 @@ Use the SDK when you want to build monitoring, reporting, or automation tools ar
     * The SDK has no separate versioning or compatibility guarantees. Its API can change between PBM releases. Use the SDK from the same PBM release as the `pbm-agent` processes in your cluster.
     * You can't start backups or restores with the SDK yet. The `RunLogicalBackup()`, `RunPhysicalBackup()`, `RunIncrementalBackup()`, and `Restore()` methods return `sdk.ErrNotImplemented`. Use the [`pbm backup`](../reference/pbm-commands.md#pbm-backup) and [`pbm restore`](../reference/pbm-commands.md#pbm-restore) commands instead.
 
-You can find the source code in the [`sdk` :octicons-link-external-16:](https://github.com/percona/percona-backup-mongodb/tree/dev/sdk) directory of the PBM repository. The generated API reference is on [pkg.go.dev :octicons-link-external-16:](https://pkg.go.dev/github.com/percona/percona-backup-mongodb/sdk).
+You can find the source code in the [`sdk` :octicons-link-external-16:](https://github.com/percona/percona-backup-mongodb/tree/main/sdk) directory of the PBM repository. The generated API reference is on [pkg.go.dev :octicons-link-external-16:](https://pkg.go.dev/github.com/percona/percona-backup-mongodb/sdk).
 
 ## Requirements
 
-* A Go toolchain that matches the `go` directive in the PBM `go.mod` file of the release you use.
+* A Go toolchain that matches the `go` directive in the PBM `go.mod` file of the release you use. PBM 2.18.0 needs Go 1.27.5. If your `go.mod` file has an older `go` directive, `go get` raises it.
 * A MongoDB user with the same privileges as the PBM user. See [Configure authentication in MongoDB](../install/configure-authentication.md).
 * A connection string that uses the `mongodb://` scheme. The SDK doesn't support `mongodb+srv://` connection strings.
 * Connection to a `mongod` node. You can't connect through `mongos`.
@@ -28,7 +28,7 @@ If you start in an empty directory, create a Go module first. Skip this step if 
 go mod init example.com/pbm-demo
 ```
 
-The PBM module path doesn't have a `/v2` suffix. This means you can't add it with a release tag like `@v2.17.1`. Go rejects it with the `module path must match major version` error.
+The PBM module path doesn't have a `/v2` suffix. This means you can't add it with a release tag like `@v2.18.0`. Go rejects it with the `module path must match major version` error.
 
 Instead, use a branch name or a commit hash. Go converts it into a pseudo-version for you.
 
@@ -38,19 +38,19 @@ Instead, use a branch name or a commit hash. Go converts it into a pseudo-versio
     go get github.com/percona/percona-backup-mongodb@main
     ```
 
-* To get a specific PBM release, use the commit that its tag points to. You can see the commit on the release page on GitHub, or get it with `git ls-remote https://github.com/percona/percona-backup-mongodb refs/tags/v2.17.1`. A short hash is enough. For example, for PBM 2.17.1:
+* To get a specific PBM release, use the commit that its tag points to. You can see the commit on the release page on GitHub, or get it with `git ls-remote https://github.com/percona/percona-backup-mongodb refs/tags/v2.18.0`. A short hash is enough. For example, for PBM 2.18.0:
 
     ```bash
-    go get github.com/percona/percona-backup-mongodb@8d843e5
+    go get github.com/percona/percona-backup-mongodb@6680fea
     ```
 
-??? example "Sample output for PBM 2.17.1"
+??? example "Sample output for PBM 2.18.0"
 
     ```{.text .no-copy}
-    go: added github.com/percona/percona-backup-mongodb v1.8.1-0.20261210125828-8d843e5010bd
+    go: added github.com/percona/percona-backup-mongodb v1.8.1-0.20261221123701-6680fea6789c
     ```
 
-The `v1.8.1-0...` pseudo-version is expected. Go builds it from the commit, and it points to the PBM 2.17.1 code. Then import the `sdk` package in your code and run `go mod tidy`.
+The `v1.8.1-0...` pseudo-version is expected. Go builds it from the commit, and it points to the PBM 2.18.0 code. Then import the `sdk` package in your code and run `go mod tidy`.
 
 !!! note
 
@@ -219,7 +219,7 @@ for rs, nodes := range status {
 ??? example "Sample output"
 
     ```{.text .no-copy}
-    rs0 mongo1:27017 role=P agent=v2.17.1 ok=true lost=false
+    rs0 mongo1:27017 role=P agent=v2.18.0 ok=true lost=false
     ```
 
 ### List backups and running operations
@@ -254,7 +254,7 @@ for _, l := range locks {
 
 ### Resync the storage and delete a backup
 
-This example doesn't use `fmt`, so remove it from the imports. It needs `context`, `log`, `time`, and `sdk`, which are already there.
+Add the standard `errors` package to the imports and remove `fmt`, which this example doesn't use. It needs `context`, `log`, `os`, `time`, and `sdk`, which are already there.
 
 A resync can take a while on a storage with many backups, so this example gives it a separate timeout. The timeout also limits how long `sdk.WaitForResync()` waits if no agent runs the resync. Without it, the call can block forever. The deletion has its own timeout too, so a long resync doesn't leave it with an expired context.
 
@@ -284,6 +284,11 @@ if err != nil {
 if err := sdk.WaitForCommandWithErrorLog(deleteCtx, client, cid); err != nil {
 	log.Fatalf("wait for delete: %v", err)
 }
+
+_, err = client.GetBackupByName(deleteCtx, "2026-12-15T13:07:00Z", sdk.GetBackupByNameOptions{})
+if !errors.Is(err, sdk.ErrNotFound) {
+	log.Fatalf("backup is still there or can't be checked: %v", err)
+}
 ```
 
-After the wait returns, verify that the backup is gone. Run `pbm list`, or call `client.GetAllBackups()` and check that the name isn't in the result.
+The last check matters because `WaitForCommandWithErrorLog()` returns when the operation lock is gone. That alone doesn't prove the backup was deleted. You can also run `pbm list` to check.
