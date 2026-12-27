@@ -1,0 +1,70 @@
+name: PBM Claude editorial review
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Open draft documentation PR number
+        required: true
+        type: string
+      expected_head:
+        description: Original commit of a newly published standalone automation draft
+        required: false
+        type: string
+      source_review:
+        description: Review against Jira and implementation evidence without requiring automatic edits
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  checks: read
+  statuses: read
+  pull-requests: write
+
+concurrency:
+  group: claude-editorial-review-${{ inputs.pr_number }}
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main' && vars.PBM_EDITORIAL_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Create a repository-scoped token for editorial commits
+        id: editorial-app
+        if: inputs.expected_head != '' && vars.PBM_EDITORIAL_AUTO_APPLY == 'true'
+        continue-on-error: true
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.PBM_DOCS_APP_ID }}
+          private-key: ${{ secrets.PBM_DOCS_APP_PRIVATE_KEY }}
+          owner: percona
+          repositories: pbm-docs
+          permission-contents: write
+      - name: Install pinned Vale CLI for automatic application
+        if: ${{ steps.editorial-app.outputs.token != '' }}
+        continue-on-error: true
+        run: |
+          go install github.com/vale-cli/vale/v3/cmd/vale@v3.24.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Wait for PR checks, review documentation, and update the comment
+        env:
+          PR_NUMBER: ${{ inputs.pr_number }}
+          GH_TOKEN: ${{ github.token }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          EDITORIAL_EXPECTED_HEAD: ${{ inputs.expected_head }}
+          EDITORIAL_SOURCE_REVIEW: ${{ inputs.source_review }}
+          EDITORIAL_WRITE_TOKEN: ${{ steps.editorial-app.outputs.token }}
+          EDITORIAL_APP_SLUG: ${{ steps.editorial-app.outputs.app-slug }}
+          JIRA_EMAIL: ${{ secrets.PBM_JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.PBM_JIRA_API_TOKEN }}
+          PBM_PILOT_ISSUES: ${{ vars.PBM_PILOT_ISSUES }}
+          PBM_RELEASE_BRANCHES: ${{ vars.PBM_RELEASE_BRANCHES }}
+          PBM_SOURCE_TOKEN: ${{ secrets.PBM_SOURCE_TOKEN }}
+        run: python3 .github/scripts/claude_editorial_review.py

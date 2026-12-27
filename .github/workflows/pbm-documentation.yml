@@ -1,0 +1,164 @@
+name: PBM documentation pilot
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/pbm-documentation.yml'
+      - '.github/workflows/claude-editorial-review.yml'
+      - '.github/scripts/claude_editorial_review.py'
+      - 'automation/pbm_docs/**'
+  workflow_dispatch:
+    inputs:
+      event_json:
+        description: Rendered PBM Jira transition event (JSON)
+        required: false
+        default: '{}'
+        type: string
+      mode:
+        description: Validate Jira or process a documentation event
+        type: choice
+        default: validate
+        options:
+          - validate
+          - process
+
+permissions:
+  contents: read
+
+env:
+  PBM_PILOT_BOARD_ID: ${{ vars.PBM_PILOT_BOARD_ID }}
+  PBM_BOARD_FILTER_ID: ${{ vars.PBM_BOARD_FILTER_ID }}
+  PBM_PILOT_STATUSES: ${{ vars.PBM_PILOT_STATUSES }}
+  PBM_NEEDS_DOC_FIELD_ID: ${{ vars.PBM_NEEDS_DOC_FIELD_ID }}
+  PBM_NEEDS_DOC_YES_OPTION_ID: ${{ vars.PBM_NEEDS_DOC_YES_OPTION_ID }}
+  PBM_RELEASE_BRANCHES: ${{ vars.PBM_RELEASE_BRANCHES }}
+  PBM_PILOT_ISSUES: ${{ vars.PBM_PILOT_ISSUES }}
+
+jobs:
+  self-test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test without service credentials or external writes
+        run: python -m unittest discover -s automation/pbm_docs -p 'test_*.py'
+
+  validate:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test event and publication guards
+        run: python -m unittest discover -s automation/pbm_docs -p 'test_*.py'
+      - name: Verify event against Jira and the release branch
+        env:
+          PBM_EVENT_JSON: ${{ inputs.event_json }}
+          JIRA_EMAIL: ${{ secrets.PBM_JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.PBM_JIRA_API_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: python automation/pbm_docs/worker.py validate
+
+  process:
+    needs: validate
+    if: inputs.mode == 'process'
+    # One writer per ticket, including replay cleanup.
+    # Ref reads and deletes are separate API calls, so they need this serialization.
+    concurrency:
+      group: pbm-documentation-${{ fromJSON(inputs.event_json).issue_key }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      editorial_prs: ${{ steps.publish.outputs.editorial_prs }}
+    steps:
+      - name: Require explicit activation
+        env:
+          ENABLED: ${{ vars.PBM_DOCS_PILOT_ENABLED }}
+        run: |
+          if [ "$ENABLED" != true ]; then
+            echo 'Processing is disabled. Configure and verify service credentials before activation.'
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install worker dependencies
+        run: python -m pip install --disable-pip-version-check 'openai>=2.8,<3'
+      - name: Install pinned Vale CLI
+        run: |
+          go install github.com/vale-cli/vale/v3/cmd/vale@v3.24.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Create repository-scoped installation token
+        id: app
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.PBM_DOCS_APP_ID }}
+          private-key: ${{ secrets.PBM_DOCS_APP_PRIVATE_KEY }}
+          owner: percona
+          repositories: pbm-docs
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Research, draft, validate, and publish
+        id: publish
+        env:
+          PBM_EVENT_JSON: ${{ inputs.event_json }}
+          PBM_DOCS_PILOT_ENABLED: ${{ vars.PBM_DOCS_PILOT_ENABLED }}
+          PBM_MODE: ${{ inputs.mode }}
+          PBM_DOCS_MODEL: ${{ vars.PBM_DOCS_MODEL }}
+          JIRA_EMAIL: ${{ secrets.PBM_JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.PBM_JIRA_API_TOKEN }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          PBM_GITHUB_APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          PBM_SOURCE_TOKEN: ${{ secrets.PBM_SOURCE_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.PBM_OPENAI_API_KEY }}
+        run: python automation/pbm_docs/worker.py "$PBM_MODE"
+
+  queue-editorial-review:
+    needs: process
+    if: vars.PBM_EDITORIAL_ENABLED == 'true' && needs.process.result == 'success' && needs.process.outputs.editorial_prs != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      actions: write
+    steps:
+      - name: Queue Claude review for published drafts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBERS: ${{ needs.process.outputs.editorial_prs }}
+        shell: bash
+        run: |
+          read -r -a drafts <<< "$PR_NUMBERS"
+          result=0
+          for entry in "${drafts[@]}"; do
+            if ! [[ "$entry" =~ ^([1-9][0-9]*)(:([0-9a-f]{40}))?$ ]]; then
+              echo "::warning::Invalid documentation draft target. Editorial review was not queued."
+              result=1
+              continue
+            fi
+            pr=${BASH_REMATCH[1]}
+            args=(-f "pr_number=$pr" -f source_review=true)
+            if [[ -n ${BASH_REMATCH[3]} ]]; then
+              args+=(-f "expected_head=${BASH_REMATCH[3]}")
+            fi
+            if ! gh workflow run claude-editorial-review.yml --repo "$GITHUB_REPOSITORY" --ref main "${args[@]}"; then
+              echo "::warning::Could not queue Claude review for PR #$pr. The draft and Jira backlink are available."
+              result=1
+            fi
+          done
+          exit "$result"
