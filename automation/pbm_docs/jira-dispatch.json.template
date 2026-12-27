@@ -1,0 +1,7 @@
+{
+  "ref": "main",
+  "inputs": {
+    "mode": "process",
+    "event_json": {{eventPayload.asJsonString}}
+  }
+}

@@ -1,0 +1,52 @@
+## Minimal Styling Rule: Pass 2 only
+
+Apply these rules only during Pass 2, which performs revision and final cleanup. Apply the rules
+only to text added or edited in the documentation. Do not rewrite unchanged text to satisfy them.
+Do not apply these rules during Pass 1. Keep the technical meaning unchanged. If a compliant edit
+would change the meaning, leave the text unchanged and flag the issue for the reviewer.
+
+### Sentence structure and voice
+
+- Use no more than 20 words per sentence. Keep one idea in each sentence.
+- Use active voice, simple present tense, and standard subject-verb-object order.
+- Do not use “there is” or “there are”. Do not use self-referential language such as “This section explains”.
+- Do not use directional terms such as “above”, “below”, “left”, and “right”. Use “the following”.
+
+### Vocabulary
+
+- Do not use idioms or phrasal verbs. Use “configure” instead of “set up”. Use “encounter” instead of “run into”.
+- Do not use Latin abbreviations or phrases such as “i.e.”, “e.g.”, “etc.”, “vs.”, “vice versa”, and “status quo”.
+- Avoid “-ing” words when possible. Never use “easily”, “simply”, or “because”.
+- Avoid relative time markers such as “currently”, “now”, “new”, “current”, “recent”, “latest”, and “later”.
+- Use precise terms. Use one term for each concept. Never use a standalone “it” or an ambiguous standalone “this”. A noun after “this” makes the reference specific.
+
+### Formatting and lists
+
+- Put code, filenames, and variable names in backticks.
+- Spell out zero through nine. Use numerals for 10 and higher, such as “10 GB”.
+- Put a blank line between list items. Capitalize the first word of each item.
+- Put a colon after an introductory phrase. Use numbered lists only for sequential steps.
+- Do not end list items with semicolons or commas.
+
+### Testable definitions
+
+- Count words separated by spaces. A sentence may contain no more than 20 words.
+- One sentence holds one action or condition. Two independent clauses or two actions joined by “and”, “but”, “or”, or a semicolon count as two ideas.
+- A compound subject or object counts as one idea, such as “Install `a` and `b`”.
+- One subordinate time or condition clause that starts with “when”, “if”, “before”, or “until” belongs to the main idea.
+- A restrictive relative clause without commas belongs to the main idea.
+- A comma-delimited phrase that adds a claim counts as a second idea. This includes “which” clauses, appositives with their own article, such as “the node with the most recent state”, participial phrases, and trailing comparisons.
+- Clause rules apply only to full sentences. List formatting rules also apply to fragments.
+- Active voice means the subject performs the action. Imperatives are active. “Be” plus an adjective, such as “is necessary”, is not passive.
+- To fix a passive sentence, name an actor only when the product or a component appears in the same or adjacent sentence, or when the reader performs the action. Otherwise, leave the sentence and flag it.
+- Use simple present tense. Flag past tense, “will”, “would”, perfect forms such as “has expired”, and progressive forms such as “is running”. If past tense marks an event before the main action, leave it and flag it.
+- Fix a banned word only when the replacement preserves the meaning. Otherwise, leave the text and flag it.
+- Flag standalone “it” and “this”. “This” plus a noun is allowed.
+- Use one term for each concept. A second noun for the same concept counts as a synonym, such as “operation”, “task”, or “process” for the same workflow. Definition sentences, such as “A reset is a procedure”, are exempt. If two terms might name different concepts, leave them and flag them for the SME.
+- A phrasal verb combines a verb and particle with a non-literal meaning, such as “catch up”, “set up”, or “send over”. Literal prepositional verbs, such as “depends on”, are allowed.
+- Flag verb forms ending in “-ing”, such as “providing”, “halting”, and “ensuring”, and any “-ing” phrase after a comma. An “-ing” adjective directly before a noun is allowed, such as “joining node”, “missing transactions”, and “caching mechanism”. The version phrases “Starting with Percona Server for MySQL <version>,” and “Starting with Percona Backup for MongoDB <version>,” are allowed.
+- Flag directional and positional references such as “above”, “below”, “left”, “right”, “the second part”, “the previous step”, and “as mentioned above”.
+- Fix in-scope typos and grammar only when the correction cannot change meaning. List each correction under “Change Log” > “Typos fixed”.
+- Put typo lists and unresolved style flags in the model response `summary`, which becomes the PR summary. Use a “Change Log” heading and a “Typos fixed” entry when the revision fixes typos. Put unsafe or unresolved rule violations under “Style items for SME review”. Never put style notes in documentation edits or SME clarification questions.
+- Do not convert prose into lists or split sentences into steps. If a sentence hides sequential actions, leave it and flag it.
+- Recheck every edit against every rule, including the word count. If no compliant edit preserves the meaning, leave the text and flag it.
